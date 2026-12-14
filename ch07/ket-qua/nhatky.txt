@@ -1,0 +1,8 @@
+1. Alice chuyển 70 token cho Bob, khối 2 được tạo:
+  +1131 µs  khối 2 a6dd2c4c  removed=false  Transfer(Alice -> Bob, 70)
+2. Đổi nhánh: lớp đồng thuận đưa đầu chuỗi về khối 1, khối 2 bị gỡ:
+  + 251 µs  khối 2 a6dd2c4c  removed=true   Transfer(Alice -> Bob, 70)
+  + 300 µs  khối 1 d9950dce  removed=false  Transfer(0x000000 -> Alice, 1000)
+3. Khối 2 mới trên khối 1; lệnh chuyển đã trở lại hàng đợi nên vào khối này:
+  +1275 µs  khối 2 31aa993d  removed=false  Transfer(Alice -> Bob, 70)
+đầu chuỗi: khối 2; số dư token: Alice 930, Bob 70

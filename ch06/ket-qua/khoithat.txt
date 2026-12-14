@@ -1,0 +1,34 @@
+trạng thái trước: 144 tài khoản, 164 slot
+  giao dịch 0, pc 0fcc KECCAK256 giá 42
+  giao dịch 0, pc 0fcd SLOAD  0x1b9b29473da9... giá 2100
+  giao dịch 0, pc 1083 KECCAK256 giá 42
+  giao dịch 0, pc 1088 SSTORE 0x1b9b29473da9... = 0x4af034b634112cfad377 giá 2900
+  giao dịch 0, pc 1092 KECCAK256 giá 42
+  giao dịch 0, pc 1094 SLOAD  0x22dc1026d01f... giá 2100
+  giao dịch 0, pc 1098 SSTORE 0x22dc1026d01f... = 0xc9c391f28c61516f1bd giá 2900
+  giao dịch 0, pc 10d1 LOG3 giá 1756
+gas đã dùng 3336401 header ghi 3336401 true
+gốc biên nhận 0x1fe30b82c19b878b6e393459a21f867eb150bec1bb9c47f95ff63ef89410b1b3 true
+Bloom true
+giao dịch 0: 68 byte dữ liệu, 35 byte 0; nhóm lệnh map[SLOAD:4200 SSTORE:5800 sự kiện:1756 tính toán, ngăn xếp, bộ nhớ, nhảy:905] map[SLOAD:2 SSTORE:2 sự kiện:1 tính toán, ngăn xếp, bộ nhớ, nhảy:233]; gas 34329
+tổng trước hoàn và giá sàn 3496631 chênh với gas đã dùng 160230
+hoàn gas 160230 bù theo giá sàn 0 ở 0 giao dịch; kiểm tra true
+  gas nội tại                           1559632 gas  44.6%       0 lần
+  SSTORE                                 756700 gas  21.6%     119 lần
+  SLOAD                                  479000 gas  13.7%     470 lần
+  tính toán, ngăn xếp, bộ nhớ, nhảy      303504 gas   8.7%   83478 lần
+  gọi, tạo hợp đồng                      243434 gas   7.0%     116 lần
+  sự kiện                                 92217 gas   2.6%      52 lần
+  lưu mã hợp đồng mới                     44000 gas   1.3%       0 lần
+  hợp đồng tiền biên dịch                 15444 gas   0.4%       9 lần
+  đọc tài khoản khác                       2700 gas   0.1%       2 lần
+số lệnh 84237 số khung 177 độ sâu lớn nhất 7
+  SLOAD giá 100        254 lần
+  SLOAD giá 2100       216 lần
+  SSTORE giá 100       32 lần
+  SSTORE giá 20000     23 lần
+  SSTORE giá 2200      1 lần
+  SSTORE giá 22100     5 lần
+  SSTORE giá 2900      52 lần
+  SSTORE giá 5000      6 lần
+chạy lại 61 giao dịch: 3.40 ms, 980 triệu gas mỗi giây (dữ liệu nằm sẵn trong bộ nhớ, người gửi đã khôi phục từ trước)

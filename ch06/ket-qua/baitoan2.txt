@@ -1,0 +1,45 @@
+== bằng chứng biên nhận
+gốc 0x1fe30b82c19b878b6e393459a21f867eb150bec1bb9c47f95ff63ef89410b1b3 true
+biên nhận 0: khóa 80, 2 nút [179 433], 612 byte; kiểm tra <nil>, đúng giá trị true
+biên nhận 30: khóa 1e, 3 nút [179 532 433], 1144 byte; kiểm tra <nil>, đúng giá trị true
+biên nhận 60: khóa 3c, 3 nút [179 276 436], 891 byte; kiểm tra <nil>, đúng giá trị true
+tổng dữ liệu biên nhận 24717 byte; header 642
+sự kiện 0: địa chỉ 0x57e114B691Db790C35207b2e685D4A43181e6061
+  chủ đề 0 ddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef
+  chủ đề 1 0000000000000000000000003230fb3453d1522a64603516c84d6e6c00c3838e
+  chủ đề 2 0000000000000000000000000d48d1012b33500f7fbd0c620884c2b79b3387c1
+  dữ liệu 000000000000000000000000000000000000000000000c9c391f28c60f6d5c00 = 59550205923350000000000
+  keccak ddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef
+== theo loại giao dịch
+loại 0: 20 giao dịch,  548641 gas, 3363098 giới hạn, 6 sự kiện
+loại 2: 34 giao dịch, 1741012 gas, 3304842 giới hạn, 29 sự kiện
+loại 3:  4 giao dịch,  409891 gas,  527965 giới hạn, 1 sự kiện
+loại 4:  3 giao dịch,  636857 gas, 1016982 giới hạn, 16 sự kiện
+  vị trí 57 loại 4 gas 450511 giới hạn  708336 dữ liệu  9156 byte sự kiện 14
+  vị trí 50 loại 2 gas 371469 giới hạn  379701 dữ liệu   196 byte sự kiện 1
+  vị trí 22 loại 3 gas 346891 giới hạn  464965 dữ liệu  4772 byte sự kiện 1
+  vị trí 33 loại 4 gas 149530 giới hạn  212646 dữ liệu   964 byte sự kiện 2
+  vị trí 26 loại 2 gas 100243 giới hạn  121468 dữ liệu   132 byte sự kiện 1
+== tập đã truy cập khi khung con hoàn tác
+  khung 0 SLOAD    2100
+  khung 1 SLOAD    2100
+  khung 1 BALANCE  2600
+  khung 1 SLOAD    100
+  khung 1 BALANCE  100
+  khung 0 BALANCE  100
+  khung 0 SLOAD    100
+kết thúc khung con 00 tổng 9969 <nil>
+  khung 0 SLOAD    2100
+  khung 1 SLOAD    2100
+  khung 1 BALANCE  2600
+  khung 1 SLOAD    2100
+  khung 1 BALANCE  2600
+  khung 0 BALANCE  2600
+  khung 0 SLOAD    100
+kết thúc khung con 5f5ffd tổng 16977 <nil>
+== hoàn gas và giá sàn
+thêm    0 byte: thẻ     5, trước hoàn  46300, sau hoàn  37040, sàn  21050, biên nhận  37040
+thêm  500 byte: thẻ  2005, trước hoàn  54300, sau hoàn  43440, sàn  41050, biên nhận  43440
+thêm 1000 byte: thẻ  4005, trước hoàn  62300, sau hoàn  49840, sàn  61050, biên nhận  61050
+thêm 1500 byte: thẻ  6005, trước hoàn  70300, sau hoàn  56240, sàn  81050, biên nhận  81050
+thêm 2000 byte: thẻ  8005, trước hoàn  78300, sau hoàn  62640, sàn 101050, biên nhận 101050

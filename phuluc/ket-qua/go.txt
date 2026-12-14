@@ -1,0 +1,6 @@
+<nil>
+chuyển 50 từ bob: không đủ số dư true
+70 30 0
+[alice bob] 2 true false
+257 0xffffffff 42
+tổng bình phương: 14

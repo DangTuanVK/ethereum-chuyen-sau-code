@@ -1,0 +1,6 @@
+vắng mặt 34%: | đạt 2/3 ở epoch 509 (2.3 ngày), số dư hiệu dụng của nhóm vắng mặt 31 ETH
+vắng mặt 36%:  ngày 5: 64.7% | đạt 2/3 ở epoch 1899 (8.4 ngày), số dư hiệu dụng của nhóm vắng mặt 28 ETH
+vắng mặt 40%:  ngày 5: 60.8%  ngày 10: 64.0% | đạt 2/3 ở epoch 2945 (13.1 ngày), số dư hiệu dụng của nhóm vắng mặt 24 ETH
+vắng mặt 45%:  ngày 5: 55.8%  ngày 10: 59.2%  ngày 15: 63.0% | đạt 2/3 ở epoch 4040 (18.0 ngày), số dư hiệu dụng của nhóm vắng mặt 19 ETH
+vắng mặt 50%:  ngày 5: 50.8%  ngày 10: 54.2%  ngày 15: 58.2%  ngày 20: 65.3% | đạt 2/3 ở epoch 4682 (20.8 ngày), số dư hiệu dụng của nhóm vắng mặt 16 ETH
+vắng mặt 60%:  ngày 5: 40.8%  ngày 10: 44.1%  ngày 15: 48.1%  ngày 20: 55.7% | đạt 2/3 ở epoch 6089 (27.1 ngày), số dư hiệu dụng của nhóm vắng mặt 10 ETH

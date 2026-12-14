@@ -1,0 +1,9 @@
+slot 15859341 | khối 26618941 | 61 giao dịch, 26372 byte | 16 lệnh rút
+transactionsRoot 0x2485d90e0413ad64ab3cf6df25ad7e67564b9324258d83140979ebc7163466f6
+withdrawalsRoot  0x3b67a84904d0f1fa73e8a99add57ca0493b1412c1cc42e2f1b120611993da76c
+hash tính lại    0x44029bf6cab571797ab73cd400c74d29d0dcc0fd654cc27fe05d03413a1281fb
+block_hash       0x44029bf6cab571797ab73cd400c74d29d0dcc0fd654cc27fe05d03413a1281fb true
+chứng thực cho slot 15859340: 64 ủy ban, 22429 chữ ký, 2814 byte bit
+chứng thực cho slot 15859340: 1 ủy ban, 1 chữ ký, 45 byte bit
+chứng thực cho slot 15859340: 1 ủy ban, 1 chữ ký, 45 byte bit
+ủy ban đồng bộ: 510 trên 512

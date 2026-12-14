@@ -1,0 +1,14 @@
+ý định: Alice chuyển 70 token cho Bob; hợp đồng 0x72665d3e94Cb4f374b7728F1ab21A3115C4D50Eb
+1. nonce                  1
+2. dữ liệu gọi            68 byte: a9059cbb 000000000000000000000000b595b18c... 00000046
+3. gas ước lượng          51891
+4. base fee 875000000, phí ưu tiên 1000000, phí tối đa 2b + t = 1751000000 wei
+5. nội dung RLP 111 byte; hash để ký f22447ca6b881c8d5daac4b4b3d45172895dbef38f5088c364654c6bad9620d3
+6. chữ ký: y_parity 0
+     r db63890e25e38ef8bd3d4b367c33b6159ab9a47aeb48fecff73cb832d1b12dbc
+     s 567966cb31c63b36ac4acc1d150c5a6b9ba0f4a94bcad540cc00eff448b2cea0
+7. giao dịch 179 byte: 02f8b0820539...48b2cea0
+     hash 0xbcce3e557695a0e25ae6678c413891f3a4827545c66e3297f52dbe298b207da3
+   trùng với SignNewTx của Geth: true true
+8. biên nhận: khối 2, trạng thái 1, gas dùng 51498 trên 51891, giá thực trả 768026904 wei, phí 39551849502192 wei
+   số dư token của Bob: 70

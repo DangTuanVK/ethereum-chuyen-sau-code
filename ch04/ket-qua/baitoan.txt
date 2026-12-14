@@ -1,0 +1,18 @@
+== 1. giao dịch loại 4
+204 byte 04f8c90107843b9aca008504a817c80082ea6094b595b18c88b1f651ca387489067f855b5c8e67208080c0f85cf85a019472665d3e94cb4f374b7728f1ab21a3115c4d50eb8080a0c83562d20ede75586c1595d7805c4199b6a10d501393d03ee8a03d47004aef21a0490dcddd0c4e2eb1b5fa090df0e68faa3a9a574c1e41620c697d0b0e92692aac80a0f83487aa2d929df47ae866aae692bad9d6686f3b781c75ec48845633e6f40994a0195bb3abd194877589cdb4180e0569c0f6f4c79deaa4cf3c717cfcb4b6e2879d
+hash ae9f85a5672db6ba91a846a3986f24ac1f0901b859290627eab917f1e9e387c4
+hash ủy quyền 782b0ed0d1be37bf83154c00155c9ed1b59ffc5d1db74bcea24f463242f50496 người ủy quyền 0xb595B18c88b1f651cA387489067f855b5C8E6720
+== 2. hạch toán phí
+base fee 767026904 giá thực trả 2767026904 gas 51498
+Alice mất 142496351502192 bên tạo khối nhận 102996000000000 bị đốt 39500351502192 cân bằng true
+Bob chuyển 500: trạng thái 0 gas 24305 nonce Bob 1 số sự kiện 0
+== 3. tự ủy quyền
+nonce giao dịch 2, nonce ủy quyền 2: gas 46000, mã , nonce sau 3
+nonce giao dịch 3, nonce ủy quyền 4: gas 36800, mã ef010072665d3e94cb4f374b7728f1ab21a3115c4d50eb, nonce sau 5
+== 4. kiểm nghiệm cách chọn phí tối đa trên khối thật
+F = 1.000 b:  k=1 48.8%  k=5 22.7%  k=10 15.1%  k=25 7.5%  k=50 4.5%
+F = 1.050 b:  k=1 83.1%  k=5 56.0%  k=10 41.1%  k=25 23.9%  k=50 15.5%
+F = 1.125 b:  k=1 100.0%  k=5 83.7%  k=10 70.5%  k=25 53.7%  k=50 40.8%
+F = 1.250 b:  k=1 100.0%  k=5 98.2%  k=10 95.2%  k=25 86.3%  k=50 80.2%
+F = 1.500 b:  k=1 100.0%  k=5 100.0%  k=10 99.9%  k=25 99.4%  k=50 99.4%
+F = 2.000 b:  k=1 100.0%  k=5 100.0%  k=10 100.0%  k=25 100.0%  k=50 100.0%

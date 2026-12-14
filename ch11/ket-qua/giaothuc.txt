@@ -1,0 +1,19 @@
+== phiên đúng
+Hello: Geth/v1.17.11-stable-8f1cb155, [eth/69 eth/70 eth/71 eth/72 snap/1 snap/2 webtx/1], 169 byte
+Status của Geth: eth/69, mạng 1337, nhánh b34000f6/0, khối 0 đến 64, 84 byte
+GetBlockHeaders(1, 64)             trả về  40869 byte, sau nén   9784 byte, 0.76 ms
+  64 header nối đúng parentHash: true | header cuối là đầu chuỗi: true
+GetBlockBodies(64 khối)            trả về  29827 byte, sau nén  19538 byte, 0.55 ms
+GetReceipts(64 khối)               trả về   1927 byte, sau nén    127 byte, 0.40 ms
+GetBlockHeaders(5, 4, skip 15)     trả về   2561 byte, sau nén    864 byte, 0.08 ms
+  khối 5  khối 21  khối 37  khối 53
+Transactions: 1 giao dịch, hash đúng: true, 118 byte, sau nén 121 byte
+== sai khối gốc
+Hello: Geth/v1.17.11-stable-8f1cb155, [eth/69 eth/70 eth/71 eth/72 snap/1 snap/2 webtx/1], 169 byte
+  bị ngắt kết nối, mã lý do c110
+== sai mã nhánh
+Hello: Geth/v1.17.11-stable-8f1cb155, [eth/69 eth/70 eth/71 eth/72 snap/1 snap/2 webtx/1], 169 byte
+  bị ngắt kết nối, mã lý do c110
+== sai mã mạng
+Hello: Geth/v1.17.11-stable-8f1cb155, [eth/69 eth/70 eth/71 eth/72 snap/1 snap/2 webtx/1], 169 byte
+  bị ngắt kết nối, mã lý do c110

@@ -1,0 +1,40 @@
+== 64 validator, 32 ETH mỗi bên; 50 đủ ba cờ, 6 sai đầu chuỗi, 2 chỉ đúng nguồn, 6 vắng mặt
+phần thưởng cơ sở mỗi ETH: 44721 gwei
+validator  0: thay đổi +1036966 gwei, điểm 0
+validator 50: thay đổi +792399 gwei, điểm 0
+validator 56: thay đổi -297675 gwei, điểm 0
+validator 58: thay đổi -894420 gwei, điểm 0
+đang rò rỉ, sau 3 epoch:
+validator  0: thay đổi +0 gwei, điểm 0
+validator 50: thay đổi +0 gwei, điểm 0
+validator 56: thay đổi -1755562 gwei, điểm 12
+validator 58: thay đổi -2694703 gwei, điểm 12
+== mạng chính, tổng cọc suy ra từ phần thưởng của ủy ban đồng bộ
+thưởng mỗi thành viên 25683 gwei, số thành viên ký 511 , phần của người đề xuất cho mỗi chữ ký 3669
+tổng cọc từ 44293713 đến 44452008 ETH
+phần thưởng cơ sở mỗi ETH: 303 gwei; cho 32 ETH: 9696
+  cờ 0: 2121 gwei mỗi epoch
+  cờ 1: 3939 gwei mỗi epoch
+  cờ 2: 2121 gwei mỗi epoch
+chứng thực đầy đủ: 8181 gwei mỗi epoch, 0.6723 ETH mỗi năm (2.10%)
+toàn bộ trọng số: 2.49% mỗi năm; phát hành 1104925 ETH mỗi năm
+người đề xuất từ chứng thực, tối đa: 50643713 gwei
+số slot chờ trung bình để đề xuất với 32 ETH: 1386652 (193 ngày)
+== rò rỉ: số dư của validator vắng mặt, 32 ETH
+sau 225 epoch (1.0 ngày): 31.950 ETH, xấp xỉ 32·exp(-e²/2^25) = 31.952
+sau 1000 epoch (4.4 ngày): 31.062 ETH, xấp xỉ 32·exp(-e²/2^25) = 31.060
+sau 2000 epoch (8.9 ngày): 28.421 ETH, xấp xỉ 32·exp(-e²/2^25) = 28.404
+sau 4000 epoch (17.8 ngày): 19.941 ETH, xấp xỉ 32·exp(-e²/2^25) = 19.864
+bị loại sau 4682 epoch (20.8 ngày), số dư 16.749
+== cắt giảm 32 ETH trên tổng 44372860
+cùng bị cắt        32 ETH (0.0001%): phạt ngay 0.007812, phạt tương quan 0.000069 ETH
+cùng bị cắt    100000 ETH (0.2254%): phạt ngay 0.007812, phạt tương quan 0.216348 ETH
+cùng bị cắt    443728 ETH (1.0000%): phạt ngay 0.007812, phạt tương quan 0.959999 ETH
+cùng bị cắt   4437286 ETH (10.0000%): phạt ngay 0.007812, phạt tương quan 9.600000 ETH
+cùng bị cắt  14790953 ETH (33.3333%): phạt ngay 0.007812, phạt tương quan 31.999999 ETH
+cùng bị cắt  22186430 ETH (50.0000%): phạt ngay 0.007812, phạt tương quan 32.000000 ETH
+== ngưỡng trễ của số dư hiệu dụng
+số dư 31800000000 gwei, hiệu dụng 32, trần 32 -> 32
+số dư 31749999999 gwei, hiệu dụng 32, trần 32 -> 31
+số dư 33000000000 gwei, hiệu dụng 32, trần 2048 -> 32
+số dư 33250000001 gwei, hiệu dụng 32, trần 2048 -> 33

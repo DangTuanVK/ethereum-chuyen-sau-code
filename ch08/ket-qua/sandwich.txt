@@ -1,0 +1,7 @@
+không bị kẹp: Bob nhận 9066.108938801 ETH (đơn vị token)
+trượt giá   0%: mua trước 0 ETH        Bob nhận 9066.108938801 ETH     mất  0.00%, lợi nhuận 0 ETH
+trượt giá   1%: mua trước 0.52 ETH     Bob nhận 8976.901188864 ETH     mất  0.98%, lợi nhuận 0.104373644 ETH
+trượt giá   5%: mua trước 2.6 ETH      Bob nhận 8632.928604305 ETH     mất  4.78%, lợi nhuận 0.504802929 ETH
+trượt giá  10%: mua trước 5.6 ETH      Bob nhận 8170.623986204 ETH     mất  9.88%, lợi nhuận 1.037961919 ETH
+trượt giá  50%: mua trước 42 ETH       Bob nhận 4624.177342501 ETH     mất 48.99%, lợi nhuận 4.940256786 ETH
+trượt giá 100%: mua trước 120 ETH      Bob nhận 1973.842692078 ETH     mất 78.23%, lợi nhuận 7.635232187 ETH

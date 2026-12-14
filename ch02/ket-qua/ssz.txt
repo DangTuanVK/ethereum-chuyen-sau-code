@@ -1,0 +1,23 @@
+tầng 0 nút 0 (chỉ số  8): 8dfef100
+tầng 0 nút 1 (chỉ số  9): 7da91b00
+tầng 0 nút 2 (chỉ số 10): 772d4eff
+tầng 0 nút 3 (chỉ số 11): 2e3cf788
+tầng 0 nút 4 (chỉ số 12): e5defe7a
+tầng 0 nút 5 (chỉ số 13): 00000000
+tầng 0 nút 6 (chỉ số 14): 00000000
+tầng 0 nút 7 (chỉ số 15): 00000000
+tầng 1 nút 0 (chỉ số  4): 28a83018
+tầng 1 nút 1 (chỉ số  5): a9352ad3
+tầng 1 nút 2 (chỉ số  6): d97e08d3
+tầng 1 nút 3 (chỉ số  7): f5a5fd42
+tầng 2 nút 0 (chỉ số  2): 1b5b1aa9
+tầng 2 nút 1 (chỉ số  3): 4dc7ae86
+tầng 3 nút 0 (chỉ số  1): 3b71dbae
+gốc: 3b71dbae99d514677bf6cd4904d748970e6f80410949ac55be494f6d474ce8ec
+khớp gốc khối trên mạng: true
+chỉ số 11, nút anh em 10: 772d4eff
+chỉ số  5, nút anh em  4: 28a83018
+chỉ số  2, nút anh em  3: 4dc7ae86
+bằng chứng đúng: true
+gốc danh sách [1,2,3]: 8c0cd61afd522875dc93f9cfd0d3514d3bc6f60271d00ec8fb0c10881159b3b9
+gốc danh sách [1,2,3,0]: 7068390508044ff1d76246d484246adfe4d541bc73bb4532b9d328104bf6fdba

@@ -1,0 +1,8 @@
+hai nút đã kết nối; khối nguyên thủy giống nhau: true
+50 lần đo, micro giây: trung vị (nhỏ nhất - lớn nhất)
+  eth_sendRawTransaction trả về hash                       132  (115 - 265)  từ lúc gửi
+  nút A: NewTxsEvent tới bên nghe                          122  (107 - 261)  từ lúc gửi
+  nút B: NewTxsEvent, giao dịch đã vào hàng đợi của B      278  (252 - 498)  từ lúc gửi
+  nút A: ChainHeadEvent tới bên nghe                       850  (768 - 2145)  từ lúc gọi Commit
+  nút A: nhóm chạy được của hàng đợi về 0                  947  (819 - 2155)  từ lúc gọi Commit
+cuối cùng: nút A ở khối 50, hàng đợi 0 chạy được và 0 chờ; nút B ở khối 0, hàng đợi 50 chạy được và 0 chờ

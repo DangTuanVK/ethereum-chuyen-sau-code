@@ -1,0 +1,16 @@
+quy tắc k = 1
+H = 2: 8 tập liên kết mỗi nhánh; 4 cặp cùng chốt hai nhánh; 0 cặp không có vi phạm
+H = 3: 64 tập liên kết mỗi nhánh; 784 cặp cùng chốt hai nhánh; 0 cặp không có vi phạm
+H = 4: 1024 tập liên kết mỗi nhánh; 379456 cặp cùng chốt hai nhánh; 0 cặp không có vi phạm
+H = 5: 32768 tập liên kết mỗi nhánh; 572166400 cặp cùng chốt hai nhánh; 0 cặp không có vi phạm
+quy tắc k = 1 và k = 2
+H = 2: 8 tập liên kết mỗi nhánh; 4 cặp cùng chốt hai nhánh; 0 cặp không có vi phạm
+H = 3: 64 tập liên kết mỗi nhánh; 900 cặp cùng chốt hai nhánh; 0 cặp không có vi phạm
+H = 4: 1024 tập liên kết mỗi nhánh; 425104 cặp cùng chốt hai nhánh; 0 cặp không có vi phạm
+H = 5: 32768 tập liên kết mỗi nhánh; 633025600 cặp cùng chốt hai nhánh; 0 cặp không có vi phạm
+liên kết dài 2, không kiểm tra điểm giữa
+H = 2: 8 tập liên kết mỗi nhánh; 4 cặp cùng chốt hai nhánh; 0 cặp không có vi phạm
+H = 3: 64 tập liên kết mỗi nhánh; 1156 cặp cùng chốt hai nhánh; 0 cặp không có vi phạm
+  phản ví dụ: [{0 1} {1 3}] và [{0 2} {2 4}]
+H = 4: 1024 tập liên kết mỗi nhánh; 524176 cặp cùng chốt hai nhánh; 36 cặp không có vi phạm
+H = 5: 32768 tập liên kết mỗi nhánh; 727273024 cặp cùng chốt hai nhánh; 912 cặp không có vi phạm

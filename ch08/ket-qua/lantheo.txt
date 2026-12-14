@@ -1,0 +1,16 @@
+# Chạy trong code/ (Geth v1.17.11):
+# go run ./thuchanh/vet -ham 'eth/tracers/native.(*callTracer).OnEnter' -lan 2 ./ch08/tainhap
+theo dõi eth/tracers/native.(*callTracer).OnEnter tại eth/tracers/native/call.go:174
+
+Ngăn xếp tại eth/tracers/native.(*callTracer).OnEnter (từ ngoài vào trong):
+ 1. main.main                                                  tainhap/main.go:32
+ 2. ethbook/ch08/thu.(*E).Trace                                thu/thu.go:109
+ 3. core/vm/runtime.Call                                       core/vm/runtime/runtime.go:224
+ 4. core/vm.(*EVM).Call                                        core/vm/evm.go:322
+ 5. core/vm.(*EVM).Run                                         core/vm/interpreter.go:134
+ 6. core/vm.(*EVM).execTraced                                  core/vm/interpreter.go:247
+ 7. core/vm.opCall                                             core/vm/instructions.go:759
+ 8. core/vm.(*EVM).Call                                        core/vm/evm.go:279
+ 9. core/vm.(*EVM).captureBegin                                core/vm/evm.go:744
+10. core/tracing.(*Hooks).EmitEnter                            core/tracing/hooks.go:419
+11. eth/tracers/native.(*callTracer).OnEnter                   eth/tracers/native/call.go:174

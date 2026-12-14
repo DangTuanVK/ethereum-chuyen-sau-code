@@ -1,0 +1,10 @@
+bảng định tuyến: ít nhất 17, trung vị 29, nhiều nhất 62 mục
+bảng định tuyến: ít nhất 37, trung vị 51, nhiều nhất 63 mục
+bảng định tuyến: ít nhất 39, trung vị 56, nhiều nhất 69 mục
+40 lần tra cứu: tìm thấy 40, trung bình 535 ms
+  Ping          57.4 gói mỗi tra cứu,  132 byte mỗi gói
+  Pong          57.4 gói mỗi tra cứu,  154 byte mỗi gói
+  FindNode      16.4 gói mỗi tra cứu,  171 byte mỗi gói
+  Neighbors     32.9 gói mỗi tra cứu,  725 byte mỗi gói
+  ENRRequest    22.8 gói mỗi tra cứu,  104 byte mỗi gói
+  ENRResponse   22.8 gói mỗi tra cứu,  273 byte mỗi gói

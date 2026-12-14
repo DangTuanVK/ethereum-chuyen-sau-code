@@ -1,0 +1,4 @@
+trạng thái trước: 144 tài khoản, 164 slot
+gas 3336401 true
+gốc biên nhận 0x1fe30b82c19b878b6e393459a21f867eb150bec1bb9c47f95ff63ef89410b1b3 true
+thay đổi số dư của địa chỉ nhận phí 1281650478867801

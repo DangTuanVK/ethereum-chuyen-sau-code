@@ -1,0 +1,9 @@
+phát lúc 0.0 giây: phiếu 100.0%, đến muộn với người kế tiếp   0.0%, được phép loại   0.0%
+phát lúc 1.0 giây: phiếu  99.7%, đến muộn với người kế tiếp   0.5%, được phép loại   0.0%
+phát lúc 2.0 giây: phiếu  97.8%, đến muộn với người kế tiếp   2.2%, được phép loại   0.0%
+phát lúc 2.5 giây: phiếu  92.8%, đến muộn với người kế tiếp   8.0%, được phép loại   0.0%
+phát lúc 3.0 giây: phiếu  75.4%, đến muộn với người kế tiếp  23.0%, được phép loại   0.0%
+phát lúc 3.5 giây: phiếu  26.3%, đến muộn với người kế tiếp  74.2%, được phép loại  24.5%
+phát lúc 4.0 giây: phiếu   0.0%, đến muộn với người kế tiếp 100.0%, được phép loại 100.0%
+phát lúc 5.0 giây: phiếu   0.0%, đến muộn với người kế tiếp 100.0%, được phép loại 100.0%
+phát lúc 6.0 giây: phiếu   0.0%, đến muộn với người kế tiếp 100.0%, được phép loại 100.0%

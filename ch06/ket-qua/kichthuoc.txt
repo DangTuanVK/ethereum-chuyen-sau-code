@@ -1,0 +1,26 @@
+ # trường                     nội dung   mã hóa
+ 1 parent_hash                      32       33
+ 2 ommers_hash                      32       33
+ 3 coinbase                         20       21
+ 4 state_root                       32       33
+ 5 transactions_root                32       33
+ 6 receipt_root                     32       33
+ 7 bloom                           256      259
+ 8 difficulty                        0        1
+ 9 number                            4        5
+10 gas_limit                         4        5
+11 gas_used                          3        4
+12 timestamp                         4        5
+13 extra_data                       18       19
+14 prev_randao                      32       33
+15 nonce                             8        9
+16 base_fee_per_gas                  4        5
+17 withdrawals_root                 32       33
+18 blob_gas_used                     3        4
+19 excess_blob_gas                   4        5
+20 parent_beacon_block_root         32       33
+21 requests_hash                    32       33
+tổng các trường 639 ; tiền tố danh sách 3 ; header 642 byte
+giao dịch: 61 tổng 26372 byte; nhỏ nhất 101 lớn nhất 9547 trung bình 432
+lệnh rút: 16 danh sách RLP 564 byte; một lệnh 35 byte
+cả khối RLP: 27675 byte; hash khớp: true

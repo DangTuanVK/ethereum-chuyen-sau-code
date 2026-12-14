@@ -1,0 +1,13 @@
+CLZ(2^254), Osaka : kết quả 1, lỗi <nil>
+CLZ(2^254), Prague: lỗi invalid opcode: CLZ
+độ dài bytecode khi chạy: 442
+x             clz | timNhiPhan    bangTra    lenhClz       rong
+0             256 |        300        455        282        233
+1             255 |        831        455        282        233
+255           248 |        912        455        282        233
+2^128         127 |        858        455        282        233
+2^256-1         0 |       1047        455        282        233
+số giá trị đã thử: 20514 ; gas hàm rỗng 233
+  timNhiPhan  gas 300..1047, trừ hàm rỗng 67..814
+  bangTra     gas 455..455, trừ hàm rỗng 222..222
+  lenhClz     gas 282..282, trừ hàm rỗng 49..49

@@ -1,0 +1,17 @@
+== DauGia
+1. Carol đặt 1 ETH từ hợp đồng không nhận tiền; Bob đặt 5 ETH: execution reverted
+2. Carol đặt 3 ETH cho phiên của mình, gọi close bốn lần: nhận 12 ETH | hợp đồng còn 0 ETH | đang giữ hộ Bob 9 ETH
+3. Alice gọi một hàm của hợp đồng KeXau, hàm này gọi cancel(0): <nil> | hợp đồng còn 0 ETH
+4. cancel gọi lại ba lần: <nil> | Carol nhận 12 ETH | hợp đồng còn 0 ETH
+5. trong cùng khối: Carol close, Bob đặt 5 ETH, Carol close lần nữa: <nil> | Carol nhận thêm 5 ETH
+== DauGiaDung
+1. Carol đặt 1 ETH từ hợp đồng không nhận tiền; Bob đặt 5 ETH: <nil>
+2. Carol đặt 3 ETH cho phiên của mình, gọi close bốn lần: nhận 3 ETH | hợp đồng còn 9 ETH | đang giữ hộ Bob 9 ETH
+3. Alice gọi một hàm của hợp đồng KeXau, hàm này gọi cancel(0): execution reverted | hợp đồng còn 5 ETH
+4. cancel gọi lại ba lần: execution reverted | Carol nhận 0 ETH | hợp đồng còn 12 ETH
+5. trong cùng khối: Carol close, Bob đặt 5 ETH, Carol close lần nữa: execution reverted | Carol nhận thêm 0 ETH
+== xổ số theo blockhash
+Carol thử 80 khối: chơi và thắng 7, không chơi 73, lãi 56 ETH
+Bob chơi thẳng 80 lượt: lãi -8 ETH
+== đổi hạn mức approve
+Carol có 150

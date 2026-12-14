@@ -1,0 +1,12 @@
+ECADD: 150  ECMUL: 6000
+ghép cặp 1 cặp: 79000
+ghép cặp 2 cặp: 113000
+ghép cặp 3 cặp: 147000
+ghép cặp 4 cặp: 181000
+ghép cặp 5 cặp: 215000
+ 1 đầu vào công khai: hợp đồng tiền biên dịch 187150, gọi 300, calldata 288 byte = 4608 gas, cộng 21000: 213058
+ 2 đầu vào công khai: hợp đồng tiền biên dịch 193300, gọi 500, calldata 320 byte = 5120 gas, cộng 21000: 219920
+ 5 đầu vào công khai: hợp đồng tiền biên dịch 211750, gọi 1100, calldata 416 byte = 6656 gas, cộng 21000: 240506
+20 đầu vào công khai: hợp đồng tiền biên dịch 304000, gọi 4100, calldata 896 byte = 14336 gas, cộng 21000: 343436
+KZG point evaluation: 50000
+ghép cặp BLS12-381, 4 cặp: 168100

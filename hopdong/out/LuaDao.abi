@@ -1,0 +1,1 @@
+[{"inputs":[{"internalType":"contract ViOrigin","name":"vi","type":"address"}],"name":"claim","outputs":[],"stateMutability":"nonpayable","type":"function"},{"stateMutability":"payable","type":"receive"}]

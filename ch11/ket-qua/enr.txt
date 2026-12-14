@@ -1,0 +1,17 @@
+ví dụ trong đặc tả: 134 byte; id a448f24c6d18e575453db13171562b71999873db5b286df957af199ec94617f7 ; ip 127.0.0.1 ; udp 30303 ; seq 1
+bản ghi tự tạo: 141 byte enr:-Iu4QIbvnpFHvDoCdqod08A1goo0aYtKMQ9n...
+khoảng cách logarit giữa hai nút: 254
+enrtree://AKA3AM6LPBYEUDMVNU3BSVQJ5AD45Y7YPOHJLEF6W26QOE4VTUDPE@all.mainnet.ethdisco.net
+1000 nút, seq 1797158024, tải trong 80 giây
+  mã nhánh 07c9462e/0: 1000 nút
+có mục snap: 662; có IPv6: 118; kích thước trung bình 166 byte
+  khoảng cách 256: 499 nút (kỳ vọng 500.0)
+  khoảng cách 255: 226 nút (kỳ vọng 250.0)
+  khoảng cách 254: 133 nút (kỳ vọng 125.0)
+  khoảng cách 253: 25 nút (kỳ vọng 62.5)
+  khoảng cách 252: 67 nút (kỳ vọng 31.2)
+  khoảng cách 251: 28 nút (kỳ vọng 15.6)
+  khoảng cách 250: 8 nút (kỳ vọng 7.8)
+  khoảng cách 249: 3 nút (kỳ vọng 3.9)
+  khoảng cách 248: 8 nút (kỳ vọng 2.0)
+  khoảng cách 247: 3 nút (kỳ vọng 1.0)

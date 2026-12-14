@@ -1,0 +1,2 @@
+chọn nhánh: 300/300 cây trùng cả trọng số và đầu chuỗi
+biện minh và chốt: 4096/4096 dãy trùng

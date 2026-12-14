@@ -1,0 +1,227 @@
+"""Gắn nguồn cho các khối mã trích trong 13 chương: tìm mỗi khối minted (go, python,
+solidity) trong các kho mã ở đúng phiên bản của sách và chèn ngay sau khối một dòng
+
+    \\nguonma{kho}{đường dẫn}{dòng bắt đầu}
+
+Chạy từ thư mục gốc của sách:
+
+    python3 code/phuluc/nguonma.py          # chèn hoặc cập nhật
+    python3 code/phuluc/nguonma.py --kiem   # chỉ báo cáo, không sửa tệp
+
+Chương trình xóa các dòng \\nguonma cũ trước khi chèn, nên chạy lại được sau khi đổi phiên
+bản Geth hoặc sửa nội dung chương. Khối không tìm được nguồn được liệt kê ở cuối."""
+import collections, glob, os, re, sys
+
+CHECK = "--kiem" in sys.argv
+E = "code-ethereum"
+# kho -> (thư mục gốc, mẫu tệp, các tiền tố bỏ qua)
+REPOS = {
+    "geth": (f"{E}/go-ethereum", ["**/*.go"], ("tests/", "build/")),
+    "exec": (f"{E}/execution-specs", ["src/ethereum/forks/osaka/**/*.py", "src/ethereum/forks/amsterdam/**/*.py", "src/ethereum/*.py"], ()),
+    "cons": (f"{E}/consensus-specs", ["specs/**/*.md"], ("specs/_features/",)),
+    "sach": ("code", ["**/*.go", "**/*.sol", "**/*.py"], ("thuchanh/",)),
+}
+LANG_REPOS = {"go": ("geth", "sach"), "python": ("exec", "cons", "sach"), "solidity": ("sach",)}
+
+
+def norm(line, lang):
+    """Chuẩn hóa một dòng mã: bỏ chú thích cuối dòng và khoảng trắng thừa."""
+    s = line.replace("\t", " ")
+    cut = "#" if lang == "python" else "//"
+    i = s.find(cut)
+    if i >= 0 and (lang != "python" or s[:i].count('"') % 2 == 0):
+        s = s[:i]
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def significant(s):
+    if s.startswith(("pragma ", "package ", "import ")) or "SPDX-License" in s:
+        return False  # dòng khuôn mẫu, tệp nào cũng có
+    return len(s) >= 10 and "..." not in s and not re.fullmatch(r"[{}()\[\];, ]*", s)
+
+
+index = collections.defaultdict(lambda: collections.defaultdict(list))  # kho -> dòng -> [(tệp, số dòng)]
+for repo, (root, pats, skip) in REPOS.items():
+    for pat in pats:
+        for path in glob.glob(f"{root}/{pat}", recursive=True):
+            rel = path[len(root) + 1:]
+            if rel.startswith(skip) or rel.endswith("_test.go"):
+                continue
+            lang = "python" if rel.endswith((".py", ".md")) else "go"
+            try:
+                lines = open(path, encoding="utf8").read().split("\n")
+            except UnicodeDecodeError:
+                continue
+            for n, line in enumerate(lines, 1):
+                s = norm(line, lang)
+                if significant(s):
+                    index[repo][s].append((rel, n))
+
+
+def locate(block, lang):
+    sig = [s for s in (norm(l, lang) for l in block) if significant(s)]
+    if len(sig) < 2:
+        return None, sig
+    best = None
+    for repo in LANG_REPOS[lang]:
+        idx = index[repo]
+        per_file = collections.Counter()
+        for s in set(sig):
+            for f in {f for f, _ in idx.get(s, [])}:
+                per_file[f] += 1
+        for f, cnt in per_file.most_common(3):
+            # vị trí bắt đầu: lần xuất hiện của dòng khớp đầu tiên có nhiều dòng sau đó nằm gần nhất
+            first = next(s for s in sig if any(g == f for g, _ in idx.get(s, [])))
+            cand = [n for g, n in idx[first] if g == f]
+            others = [[n for g, n in idx.get(s, []) if g == f] for s in set(sig)]
+            score, start = max((sum(any(p <= n <= p + 400 for n in o) for o in others), -p) for p in cand)
+            key = (score, repo == LANG_REPOS[lang][0])
+            if best is None or key > best[0]:
+                best = (key, repo, f, -start, score)
+    if best is None:
+        return None, sig
+    _, repo, f, start, score = best
+    if score < max(2, (len(set(sig)) + 1) // 2):
+        return None, sig
+    return (repo, f, start, score, len(set(sig))), sig
+
+
+# Khối bị rút gọn, ngắt dòng lại, hoặc có dòng đầu quá ngắn để dò tự động:
+# (chương, đoạn văn bản có trong khối) -> [(kho, tệp, dấu hiệu, độ dời so với dòng chứa dấu hiệu)].
+TAY = {
+    (1, "pool.newHeadSub = chain"): [("geth", "core/txpool/txpool.go", "pool.newHeadSub = chain", 0),
+                                     ("geth", "core/blockchain.go", "chainHeadFeed.Send(ChainHeadEvent{Header: block", 0)],
+    (2, "var DefaultBaseDerivationPath"): [("geth", "accounts/hd.go", "var DefaultBaseDerivationPath", 0)],
+    (2, "msgdata   = (*C.uchar)"): [("geth", "crypto/secp256k1/secp256.go", "msgdata   = (*C.uchar)", -1)],
+    (2, "case b < 0x80:"): [("geth", "rlp/decode.go", "case b < 0x80:", -1)],
+    (2, "func container("): [("sach", "ch02/chukykhoi/main.go", "func container(", 0)],
+    (3, "fullNode struct {"): [("geth", "trie/node.go", "fullNode struct {", -1)],
+    (4, "func suitableCallbacks("): [("geth", "rpc/service.go", "func suitableCallbacks(", 0)],
+    (4, "func (h *handler) handleCall("): [("geth", "rpc/handler.go", "func (h *handler) handleCall(", 0)],
+    (4, "func (api *TransactionAPI) SendRawTransaction("): [("geth", "internal/ethapi/api.go", ") SendRawTransaction(ctx", 0)],
+    (4, "data := hopdong.NewToken().PackTransfer("): [("sach", "ch04/namloai/main.go", "data := hopdong.NewToken().PackTransfer(", 0)],
+    (4, "types.SignSetCode(bobKey"): [("sach", "ch04/uyquyen/main.go", "// Bob ký ủy quyền; Alice gửi", 0)],
+    (5, "op = contract.GetOp(pc)"): [("geth", "core/vm/interpreter.go", "op = contract.GetOp(pc)", -7)],
+    (5, "SstoreSentryGasEIP2200"): [("geth", "core/vm/operations_acl.go", "func makeGasSStoreFunc(", 2)],
+    (6, "func bloomFilter("): [("geth", "eth/filters/filter.go", "func bloomFilter(", 0)],
+    (6, "f := []any{h.ParentHash"): [("sach", "ch06/hashkhoi/main.go", "f := []any{h.ParentHash", 0)],
+    (7, "contract BoDem {"): [("sach", "hopdong/UyNhiem.sol", "contract BoDem {", 0)],
+    (7, "uint64 constant E = 7;"): [("sach", "hopdong/BoTri.sol", "uint8 a = 0x11;", 0)],
+    (7, "contract Cuoi is Trai, Phai"): [("sach", "hopdong/KeThua.sol", "contract Goc", 0)],
+    (7, "contract Shop is Owned {"): [("sach", "hopdong/Shop.sol", "contract Shop is Owned {", 0)],
+    (7, "event Listed(uint256 indexed id, address indexed seller,\n"): [("sach", "hopdong/Shop.sol", "event Listed(", 0)],
+    (7, "func (arguments Arguments) Pack("): [("geth", "accounts/abi/argument.go", "func (arguments Arguments) Pack(", 0)],
+    (7, "basefeeWiggleMultiplier"): [("geth", "accounts/abi/bind/v2/base.go", "func (c *BoundContract) createDynamicTx(", 0)],
+    (7, "case ev := <-es.logsCh:"): [("geth", "eth/filters/filter_system.go", "case ev := <-es.txsCh:", -2)],
+    (7, "alice := bind.NewKeyedTransactor("): [("sach", "ch07/cuahang/main.go", "bind.NewKeyedTransactor(mang.AliceKey", 0)],
+    (7, "bind.FilterEvents(shop"): [("sach", "ch07/cuahang/main.go", "bind.FilterEvents(shop", 0)],
+    (7, "prep  func(e *env)"): [("sach", "ch07/kiemthu/shop_test.go", "range []struct {", 0)],
+    (8, "func (t *callTracer) OnEnter("): [("geth", "eth/tracers/native/call.go", "func (t *callTracer) OnEnter(", 0)],
+    (8, "func (e *E) Call(from"): [("sach", "ch08/thu/thu.go", "func (e *E) Call(from", 0)],
+    (8, 'typedData.HashStruct("EIP712Domain"'): [("geth", "signer/core/apitypes/types.go", 'typedData.HashStruct("EIP712Domain"', 0)],
+    (8, "func digest(domain"): [("sach", "ch08/chuky/main.go", "func digest(domain", 0)],
+    (8, "struct Phien {"): [("sach", "hopdong/DauGia.sol", "struct Phien {", 0)],
+    (11, "maxReplacements = 10"): [("geth", "p2p/discover/table.go", "bucketSize      = 16", -1)],
+    (11, '"engine_getPayloadV5"'): [("sach", "ch11/nut/nut.go", "r := n.Fcu(head", 0)],
+    (12, "func BlobToCommitment("): [("geth", "crypto/kzg4844/kzg4844.go", "func BlobToCommitment(", 0)],
+    (12, "func Step("): [("sach", "ch12/rollup/main.go", "func Step(", 0)],
+    (12, "function submit("): [("sach", "hopdong/RollupNho.sol", "function submit(", 0)],
+    (13, "func (c *ChainConfig) IsAmsterdam("): [("geth", "params/config.go", "func (c *ChainConfig) IsAmsterdam(", 0)],
+    (13, "type AccountAccess struct"): [("geth", "core/types/bal/bal_encoding.go", "type AccountAccess struct", 0)],
+}
+da_dung = set()
+
+
+def manual(ch, block):
+    text = "\n".join(block)
+    for (c, mark), srcs in TAY.items():
+        if c != ch or mark not in text:
+            continue
+        da_dung.add((c, mark))
+        res = []
+        for repo, f, m, d in srcs:
+            for n, line in enumerate(open(f"{REPOS[repo][0]}/{f}", encoding="utf8"), 1):
+                if m in line:
+                    res.append((repo, f, n + d))
+                    break
+            else:
+                print(f"không tìm được dấu hiệu: ch{ch} {f} {m}", file=sys.stderr)
+        return res
+    return None
+
+
+begin = re.compile(r"\\begin\{minted\}(?:\[[^\]]*\])?\{(\w+)\}")
+tag = re.compile(r"^\\nguonma\{[^}]*\}\{[^}]*\}\{\d+\}\n", re.M)
+total = found = 0
+missing = []
+for ch in range(1, 14):
+    path = f"chapters/ch{ch}/main.tex"
+    text = tag.sub("", open(path, encoding="utf8").read())
+    lines = text.split("\n")
+    out, i = [], 0
+    while i < len(lines):
+        m = begin.search(lines[i])
+        out.append(lines[i])
+        if not m or m.group(1) not in LANG_REPOS:
+            i += 1
+            continue
+        j = i + 1
+        while "\\end{minted}" not in lines[j]:
+            out.append(lines[j])
+            j += 1
+        out.append(lines[j])
+        total += 1
+        tay = manual(ch, lines[i + 1:j])
+        if tay:
+            found += 1
+            for repo, f, start in tay:
+                out.append(f"\\nguonma{{{repo}}}{{{f}}}{{{start}}}")
+                if CHECK:
+                    print(f"ch{ch}:{i + 1:5d} {repo:4} {f}:{start}  (ánh xạ tay)")
+            i = j + 1
+            continue
+        loc, sig = locate(lines[i + 1:j], m.group(1))
+        if loc:
+            found += 1
+            repo, f, start, score, n = loc
+            out.append(f"\\nguonma{{{repo}}}{{{f}}}{{{start}}}")
+            if CHECK:
+                print(f"ch{ch}:{i + 1:5d} {repo:4} {f}:{start}  ({score}/{n} dòng khớp)")
+        else:
+            missing.append((ch, i + 1, m.group(1), sig[0] if sig else "(khối quá ngắn)"))
+        i = j + 1
+    if not CHECK:
+        open(path, "w", encoding="utf8").write("\n".join(out))
+# Giả mã: \nguonalg{kho}{tệp}{dấu hiệu}{dòng}. Tìm lại dòng đầu tiên chứa dấu hiệu và cập nhật số dòng.
+ROOTS = {k: v[0] for k, v in REPOS.items()}
+ROOTS["eips"] = f"{E}/EIPs"
+ROOTS["ssz"] = f"{E}/ssz-specs"
+for k in TAY:
+    if k not in da_dung:
+        print(f"ánh xạ tay không dùng tới: {k}", file=sys.stderr)
+alg = re.compile(r"\\nguonalg\{(\w+)\}\{([^}]*)\}\{([^}]*)\}\{(\d+)\}")
+nalg = 0
+for ch in range(1, 14):
+    path = f"chapters/ch{ch}/main.tex"
+    text = open(path, encoding="utf8").read()
+
+    def fix(m):
+        global nalg
+        repo, f, mark, old = m.groups()
+        key = mark.replace("\\_", "_")
+        for n, line in enumerate(open(f"{ROOTS[repo]}/{f}", encoding="utf8"), 1):
+            if key in line:
+                nalg += 1
+                if str(n) != old:
+                    print(f"ch{ch}: {f} {mark}: dòng {old} -> {n}", file=sys.stderr)
+                return "\\nguonalg{" + repo + "}{" + f + "}{" + mark + "}{" + str(n) + "}"
+        print(f"không tìm được dấu hiệu: ch{ch} {f} {mark}", file=sys.stderr)
+        return m.group(0)
+
+    new = alg.sub(fix, text)
+    if new != text and not CHECK:
+        open(path, "w", encoding="utf8").write(new)
+print(f"{nalg} giả mã có dòng nguồn", file=sys.stderr)
+print(f"{found}/{total} khối có nguồn", file=sys.stderr)
+for ch, n, lang, first in missing:
+    print(f"không tìm được: ch{ch}:{n} ({lang}) {first[:70]}", file=sys.stderr)

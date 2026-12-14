@@ -1,0 +1,11 @@
+D 0x1999BEC693CfC3FFa9727070f9e2B8091EC563Bf số dư 1000000000000000 base fee khối cuối 875000000
+A gas 20000              lỗi: intrinsic gas too low: have 20000, want 21000 | vào khối: false
+B 1000 byte, gas 40000   lỗi: insufficient gas for floor data gas cost: have 40000, want 61000 | vào khối: false
+C t = 5 > F = 2          lỗi: max priority fee per gas higher than max fee per gas | vào khối: false
+D gas 100000, F = 10     lỗi: insufficient funds for gas * price + value: balance 1000000000000000, tx cost 1100000000000000, overshot 100000000000000 | vào khối: false
+E chuỗi khác             lỗi: invalid sender: invalid chain id for signer: have 11155111 want 1337 | vào khối: false
+F gas 2^24+1             lỗi: transaction gas limit too high (cap: 16777216, tx: 16777217) | vào khối: false
+G nonce 2                lỗi: <nil> | vào khối: false
+H F = 0,1                lỗi: <nil> | vào khối: false
+I thay H, F = 10         lỗi: <nil> | vào khối: true
+nonce cuối 1 base fee 263101887

@@ -1,0 +1,27 @@
+CALL          lỗi <nil>, kết quả ở M 1, số dư M 2, L 3
+   bộ nhớ của aaaa: slot0 0, slot1 0, slot2 0
+   bộ nhớ của bbbb: slot0 M, slot1 3, slot2 L
+CALLCODE      lỗi <nil>, kết quả ở M 1, số dư M 5, L 0
+   bộ nhớ của aaaa: slot0 M, slot1 3, slot2 M
+   bộ nhớ của bbbb: slot0 0, slot1 0, slot2 0
+DELEGATECALL  lỗi <nil>, kết quả ở M 1, số dư M 5, L 0
+   bộ nhớ của aaaa: slot0 Alice, slot1 5, slot2 M
+   bộ nhớ của bbbb: slot0 0, slot1 0, slot2 0
+STATICCALL    lỗi <nil>, kết quả ở M 0, số dư M 5, L 0
+   bộ nhớ của aaaa: slot0 0, slot1 0, slot2 0
+   bộ nhớ của bbbb: slot0 0, slot1 0, slot2 0
+== khung con kết thúc theo các cách khác nhau, cấp 50000 gas
+STOP                   kết quả 1, gas khung con     0, returndata 0 byte, slot0 của L 0, lỗi <nil>
+REVERT                 kết quả 0, gas khung con     4, returndata 0 byte, slot0 của L 0, lỗi <nil>
+INVALID                kết quả 0, gas khung con 50000, returndata 0 byte, slot0 của L 0, lỗi <nil>
+mã không tồn tại       kết quả 0, gas khung con 50000, returndata 0 byte, slot0 của L 0, lỗi <nil>
+ghi slot rồi REVERT    kết quả 0, gas khung con 22122, returndata 32 byte, slot0 của L 0, lỗi <nil>
+ghi slot rồi INVALID   kết quả 0, gas khung con 50000, returndata 0 byte, slot0 của L 0, lỗi <nil>
+== độ sâu tối đa khi một hợp đồng tự gọi với toàn bộ gas
+gas           100000: khung sâu nhất  171 (khung ngoài cùng là 0), lỗi <nil>
+gas          1000000: khung sâu nhất  314 (khung ngoài cùng là 0), lỗi <nil>
+gas         10000000: khung sâu nhất  459 (khung ngoài cùng là 0), lỗi <nil>
+gas         16756216: khung sâu nhất  492 (khung ngoài cùng là 0), lỗi <nil>
+gas         60000000: khung sâu nhất  573 (khung ngoài cùng là 0), lỗi <nil>
+gas    1000000000000: khung sâu nhất 1025 (khung ngoài cùng là 0), lỗi <nil>
+gas 1000000000000000: khung sâu nhất 1025 (khung ngoài cùng là 0), lỗi <nil>

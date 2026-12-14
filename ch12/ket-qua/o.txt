@@ -1,0 +1,11 @@
+blob 131072 byte; cam kết 8f2f3af1ec20a24f... (3.8 ms)
+versioned hash 016e0b853082928a2aec5a13febbf68c5eda9905a8311f6503a6b742487d7c3e...
+128 bằng chứng ô, mỗi bằng chứng 48 byte (145.1 ms)
+128 ô, mỗi ô 2048 byte (5.4 ms)
+64 ô đầu trùng với dữ liệu gốc của blob: true
+kiểm tra một ô: true 2.3 ms
+kiểm tra cả 128 ô một lượt: true 16.8 ms
+ô bị sửa một bit: can't verify opening proof
+đúng ô nhưng sai vị trí: can't verify opening proof
+khôi phục từ 64 ô ngẫu nhiên: true 23.0 ms
+khôi phục từ 63 ô: not enough cells to perform reconstruction

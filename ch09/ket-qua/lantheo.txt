@@ -1,0 +1,41 @@
+# Chạy trong code/, sau khi nạp ethereum-tools/env.sh:
+# go run ./thuchanh/vet -ham 'trie.(*StackTrie).insert' -ham 'trie.(*StackTrie).hash' \
+#   -ham 'core/types.(*Header).EncodeRLP' ./ch09/header $ETH_TOOLS/dulieu/ch09/khoi.json
+
+Ngăn xếp tại trie.(*StackTrie).insert (từ ngoài vào trong):
+ 1. main.main                                                  header/main.go:79
+ 2. core/types.DeriveSha                                       core/types/hashing.go:127
+ 3. trie.(*StackTrie).Update                                   trie/stacktrie.go:97
+ 4. trie.(*StackTrie).update                                   trie/stacktrie.go:120
+ 5. trie.(*StackTrie).insert                                   trie/stacktrie.go:207
+
+Ngăn xếp tại trie.(*StackTrie).hash (từ ngoài vào trong):
+ 1. main.main                                                  header/main.go:79
+ 2. core/types.DeriveSha                                       core/types/hashing.go:127
+ 3. trie.(*StackTrie).Update                                   trie/stacktrie.go:97
+ 4. trie.(*StackTrie).update                                   trie/stacktrie.go:120
+ 5. trie.(*StackTrie).insert                                   trie/stacktrie.go:320
+ 6. trie.(*StackTrie).hash                                     trie/stacktrie.go:352
+
+Ngăn xếp tại core/types.(*Header).EncodeRLP (từ ngoài vào trong):
+ 1. main.main                                                  header/main.go:94
+ 2. core/types.(*Header).Hash                                  core/types/block.go:128
+ 3. core/types.rlpHash                                         core/types/hashing.go:61
+ 4. rlp.Encode                                                 rlp/encode.go:70
+ 5. rlp.(*encBuffer).encode                                    rlp/encbuffer.go:206
+ 6. rlp.makePtrWriter.func1                                    rlp/encode.go:426
+ 7. rlp.makeEncoderWriter.func2                                rlp/encode.go:447
+ 8. core/types.(*Header).EncodeRLP                             core/types/gen_header_rlp.go:8
+
+# Việc tự kiểm: go run ./thuchanh/vet -ham 'trie.(*StackTrie).Update' -lan 16 (và -lan 17) \
+#   ./ch09/header $ETH_TOOLS/dulieu/ch09/khoi.json
+
+Ngăn xếp tại trie.(*StackTrie).Update (từ ngoài vào trong), -lan 16:
+ 1. main.main                                                  header/main.go:79
+ 2. core/types.DeriveSha                                       core/types/hashing.go:132
+ 3. trie.(*StackTrie).Update                                   trie/stacktrie.go:91
+
+Ngăn xếp tại trie.(*StackTrie).Update (từ ngoài vào trong), -lan 17:
+ 1. main.main                                                  header/main.go:85
+ 2. core/types.DeriveSha                                       core/types/hashing.go:127
+ 3. trie.(*StackTrie).Update                                   trie/stacktrie.go:91

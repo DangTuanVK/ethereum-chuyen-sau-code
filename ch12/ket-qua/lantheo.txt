@@ -1,0 +1,40 @@
+# Chạy trong code/ (Geth v1.17.11):
+# go run ./thuchanh/vet -ham 'crypto/kzg4844.gokzgVerifyCells' ./ch12/hopdong12
+theo dõi crypto/kzg4844.gokzgVerifyCells tại crypto/kzg4844/kzg4844_gokzg.go:153
+
+Ngăn xếp tại crypto/kzg4844.gokzgVerifyCells (từ ngoài vào trong):
+ 1. rpc.(*handler).startCallProc.func1                         rpc/handler.go:447
+ 2. rpc.(*handler).handleMsg.func1.1                           rpc/handler.go:303
+ 3. rpc.(*handler).handleNonBatchCall                          rpc/handler.go:343
+ 4. rpc.(*handler).handleCallMsg                               rpc/handler.go:532
+ 5. rpc.(*handler).handleCall                                  rpc/handler.go:589
+ 6. rpc.(*handler).runMethod                                   rpc/handler.go:670
+ 7. rpc.(*callback).call                                       rpc/service.go:209
+ 8. internal/ethapi.(*TransactionAPI).SendRawTransaction       internal/ethapi/api.go:1782
+ 9. internal/ethapi.SubmitTransaction                          internal/ethapi/api.go:1676
+10. eth.(*EthAPIBackend).SendTx                                eth/api_backend.go:362
+11. core/txpool.(*TxPool).Add                                  core/txpool/txpool.go:353
+12. core/txpool/blobpool.(*BlobPool).Add                       core/txpool/blobpool/blobpool.go:2082
+13. core/txpool.ValidateCells                                  core/txpool/validation.go:205
+14. core/txpool.validateCellsOsaka                             core/txpool/validation.go:217
+15. crypto/kzg4844.VerifyCells                                 crypto/kzg4844/kzg4844.go:262
+16. crypto/kzg4844.gokzgVerifyCells                            crypto/kzg4844/kzg4844_gokzg.go:153
+
+# Lần chạy thứ hai, cho việc tự kiểm ở cuối tiểu mục:
+# go run ./thuchanh/vet -ham 'core/txpool/blobpool.(*BlobPool).addLocked' ./ch12/hopdong12
+
+Ngăn xếp tại core/txpool/blobpool.(*BlobPool).addLocked (từ ngoài vào trong):
+ 1. rpc.(*handler).startCallProc.func1                         rpc/handler.go:447
+ 2. rpc.(*handler).handleMsg.func1.1                           rpc/handler.go:303
+ 3. rpc.(*handler).handleNonBatchCall                          rpc/handler.go:343
+ 4. rpc.(*handler).handleCallMsg                               rpc/handler.go:532
+ 5. rpc.(*handler).handleCall                                  rpc/handler.go:589
+ 6. rpc.(*handler).runMethod                                   rpc/handler.go:670
+ 7. rpc.(*callback).call                                       rpc/service.go:209
+ 8. internal/ethapi.(*TransactionAPI).SendRawTransaction       internal/ethapi/api.go:1782
+ 9. internal/ethapi.SubmitTransaction                          internal/ethapi/api.go:1676
+10. eth.(*EthAPIBackend).SendTx                                eth/api_backend.go:362
+11. core/txpool.(*TxPool).Add                                  core/txpool/txpool.go:353
+12. core/txpool/blobpool.(*BlobPool).Add                       core/txpool/blobpool/blobpool.go:2086
+13. core/txpool/blobpool.(*BlobPool).AddPooledTx               core/txpool/blobpool/blobpool.go:2115
+14. core/txpool/blobpool.(*BlobPool).addLocked                 core/txpool/blobpool/blobpool.go:2121

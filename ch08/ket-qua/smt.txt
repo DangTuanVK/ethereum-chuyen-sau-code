@@ -1,0 +1,25 @@
+Warning: CHC: Assertion violation happens here.
+Counterexample:
+a = 0, b = 1, total = 0
+
+Transaction trace:
+HaiSoDuLoi.constructor(0)
+State: a = 0, b = 0, total = 0
+HaiSoDuLoi.chuyenAB(1)
+State: a = 0, b = 1, total = 0
+HaiSoDuLoi.batBien()
+  --> hopdong/BatBien.sol:26:40:
+   |
+26 |     function batBien() external view { assert(a + b == total); }
+   |                                        ^^^^^^^^^^^^^^^^^^^^^^
+
+Info: Contract invariant(s) for hopdong/BatBien.sol:HaiSoDu:
+((!((b + a + (-1 * total)) <= -1) && !((b + a + (-1 * total)) >= 1)) || true)
+
+
+Info: CHC: Assertion violation check is safe!
+  --> hopdong/BatBien.sol:14:40:
+   |
+14 |     function batBien() external view { assert(a + b == total); }
+   |                                        ^^^^^^^^^^^^^^^^^^^^^^
+

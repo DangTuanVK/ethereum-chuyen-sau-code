@@ -1,0 +1,17 @@
+== ví dụ Mail của EIP-712
+phân miền f2cee375fa42b42143804025fc449deafd50cc031ca257e0b194a650a912090f
+thông điệp c52c0ee5d84264471806290a3f2c4cecfc5490626bf912d01f240d7a274b371e
+giá trị ký be609aee343fb3c4b28e1df9e632fca64fcfaede20f02e86244efddf30957bd2
+người ký khôi phục từ chữ ký trong EIP: 0xCD2a3d9F938E13CD947Ec05AbC7FE734Df8DD826 true
+Geth tính be609aee343fb3c4b28e1df9e632fca64fcfaede20f02e86244efddf30957bd2 true <nil>
+== permit
+giá trị phân miền khớp với hợp đồng: true
+  ký cho chuỗi 10                    từ chối, *hopdong.GiayPhepBadSignature
+  ký cho hợp đồng khác               từ chối, *hopdong.GiayPhepBadSignature
+  ký với nonce 1                     từ chối, *hopdong.GiayPhepBadSignature
+  ký đúng, Carol gửi hộ              chấp nhận
+  gửi lại chữ ký vừa dùng            từ chối, *hopdong.GiayPhepBadSignature
+  quá hạn                            từ chối, *hopdong.GiayPhepExpired
+allowance[Alice][Bob] = 70 | gas khung của permit 49406
+== chữ ký không có nonce
+Alice ký một lần rút 1 ETH; Carol dùng được 5 lần, nhận 5 ETH

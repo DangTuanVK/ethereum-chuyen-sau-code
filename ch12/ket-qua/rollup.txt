@@ -1,0 +1,10 @@
+lô 1024 giao dịch; gốc trước e341a83f, gốc đúng 1f4c15fd, gốc được nộp c462310b
+  vòng  1: đoạn [0, 1024], so sánh gốc ở bước 512: giống nhau true
+  vòng  2: đoạn [512, 1024], so sánh gốc ở bước 768: giống nhau false
+  vòng  3: đoạn [512, 768], so sánh gốc ở bước 640: giống nhau false
+  vòng  9: đoạn [616, 620], so sánh gốc ở bước 618: giống nhau false
+  vòng 10: đoạn [616, 618], so sánh gốc ở bước 617: giống nhau true
+sau 10 vòng: bất đồng ở giao dịch 617 (từ 0)
+lớp 1 chạy lại giao dịch 617: lỗi <nil>, gốc tính được 7d128341, gốc được nộp 5148de0b -> bên nộp lô sai: true
+hàm kiểm tra một bước khớp với chuỗi đúng: 1024/1024
+dữ liệu mỗi giao dịch trong lô: 10 byte; bằng chứng một bước: 224 byte

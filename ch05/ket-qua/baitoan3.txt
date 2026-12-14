@@ -1,0 +1,29 @@
+== lời gọi có gửi 1 wei tới L (đã tồn tại, chưa truy cập), yêu cầu toàn bộ gas
+  vào khung 0 CALL aaaa gas 100000 dữ liệu 0 byte
+  khung 0 pc 09 GAS        gas 99986 giá 2
+  khung 0 pc 0a CALL       gas 99984 giá 98603
+  vào khung 1 CALL bbbb gas 89303 dữ liệu 0 byte
+  ra khung 1 dùng 0, 0 byte, lỗi <nil>
+  ra khung 0 dùng 9318, 0 byte, lỗi <nil>
+gas còn 90682 <nil>
+== đọc balanceOf của token từ hợp đồng khác
+46 byte: 6370a082315f523360205260205f6024601c7372665d3e94cb4f374b7728f1ab21a3115c4d50eb5afa5060205ff3
+  vào khung 0 CALL aaaa gas 100000 dữ liệu 0 byte
+  khung 0 pc 27 GAS        gas 99964 giá 2
+  khung 0 pc 28 STATICCALL gas 99962 giá 98441
+  vào khung 1 STATICCALL 50eb gas 95841 dữ liệu 36 byte
+  khung 1 pc 153 KECCAK256  gas 95514 giá 42
+  khung 1 pc 154 SLOAD      gas 95472 giá 2100
+  khung 1 pc 101 MLOAD      gas 93357 giá 3
+  khung 1 pc cd MLOAD      gas 93318 giá 3
+  khung 1 pc d2 RETURN     gas 93303 giá 0
+  ra khung 1 dùng 2538, 32 byte, lỗi <nil>
+  khung 0 pc 2d RETURN     gas 94817 giá 0
+  ra khung 0 dùng 5183, 32 byte, lỗi <nil>
+kết quả 1000 gas còn 94817 <nil>
+== đọc balanceOf[CALLER] trong chính hợp đồng (ánh xạ ở slot 1)
+19 byte, kết quả 930 gas 2179 <nil>
+== lời gọi con thiếu gas nhưng khung ngoài thành công
+từ 20000 gas: khung ngoài false, khung con false (khung ngoài dùng 20000)
+từ 24860 gas: khung ngoài true, khung con false (khung ngoài dùng 24860)
+từ 75540 gas: khung ngoài true, khung con true (khung ngoài dùng 74749)

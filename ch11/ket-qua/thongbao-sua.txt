@@ -1,0 +1,22 @@
+Nút A có 9 peer, tất cả dùng eth/69
+== 1. A phát một giao dịch nhận qua JSON-RPC
+Transactions (0x02):               3 peer: P2 P3 P4
+NewPooledTransactionHashes (0x08): 6 peer: P9 P1 P5 P6 P7 P8
+  thông báo: loại 2, kích thước 112 byte, hash đúng: true; bản tin 38 byte
+  P9 hỏi 2 hash (1 hash không tồn tại): PooledTransactions có request-id 11,
+     1 giao dịch, 119 byte, sau 0.20 ms
+== 2. P1 thông báo một giao dịch mà A chưa có
+A gửi GetPooledTransactions sau 101 ms: 1 hash, hash đúng: true
+  trước khi trả lời, giao dịch có trong hàng đợi của A: false
+  sau khi trả lời, giao dịch có trong hàng đợi của A: true
+  A phát tiếp: Transactions cho 3 peer: P4 P3 P2; thông báo cho 5 peer
+  P1 nhận lại giao dịch hoặc thông báo: false
+== 3. Hai peer thông báo, peer được hỏi trước không trả lời
+A hỏi P3 sau 101 ms; P3 im lặng
+A hỏi P2 sau 5102 ms
+  giao dịch có trong hàng đợi của A: true
+== 4. P4 thông báo sai kích thước
+kích thước thật 112 byte, thông báo 212 byte
+  A ngắt kết nối: true, mã lý do 0x03, sau 0.5 ms
+  giao dịch có trong hàng đợi của A: true
+  số peer còn lại của A: 8

@@ -1,0 +1,12 @@
+== 7a. gọi thẳng token: Alice chuyển 1 cho Bob
+không có danh sách 34398 có danh sách 36598 chênh 2200 trạng thái 1 1
+== 7b. gọi gián tiếp qua mã ủy quyền của Bob: Bob chuyển 1 cho Carol
+không có danh sách 39887 có danh sách 39587 chênh -300 trạng thái 1 1
+== 8. giá sàn dữ liệu (gửi tới Carol, không có mã)
+    0 byte khác 0,     0 byte 0: thẻ     0, thường  21000, sàn  21000, biên nhận  21000
+ 1000 byte khác 0,     0 byte 0: thẻ  4000, thường  37000, sàn  61000, biên nhận  61000
+10000 byte khác 0,     0 byte 0: thẻ 40000, thường 181000, sàn 421000, biên nhận 421000
+    0 byte khác 0, 10000 byte 0: thẻ 10000, thường  61000, sàn 121000, biên nhận 121000
+ 5000 byte khác 0,  5000 byte 0: thẻ 25000, thường 121000, sàn 271000, biên nhận 271000
+transfer thẳng: 68 byte, thẻ 143, sàn 22430, đã dùng 34398
+qua mã ủy quyền: 324 byte, thẻ 486, sàn 25860, đã dùng 39887

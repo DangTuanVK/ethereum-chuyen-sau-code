@@ -1,0 +1,8 @@
+khối 26617942 tới 26618941: 1000 header, 256000 byte Bloom
+gas trung bình mỗi khối: 30.2 triệu
+số bit 1: nhỏ nhất 0, trung vị 1411, lớn nhất 2043; 265 khối có trên 80% bit 1
+xác suất báo nhầm trung bình của một phần tử: 39.1%
+token của Chương 1 (địa chỉ)           qua  526 khối, có thật  280 khối ( 627 sự kiện), nhầm  246
+token của Chương 1 + Transfer          qua  526 khối, có thật  259 khối ( 497 sự kiện), nhầm  267
+Transfer tới Alice (3 phần tử)         qua  259 khối, có thật    0 khối (   0 sự kiện), nhầm  259
+địa chỉ của Alice (không phát sự kiện) qua  311 khối, có thật    0 khối (   0 sự kiện), nhầm  311

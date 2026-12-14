@@ -1,0 +1,8 @@
+miền 8 điểm 9^i: [1 9 13 15 16 8 4 2]
+dữ liệu [3 14 1 6] tại [1 13 16 4] -> hệ số [6 0 13 1]
+từ mã: [3 3 14 16 1 7 6 15]
+còn lại vị trí [1 2 4 7] giá trị [3 14 1 15] -> hệ số [6 0 13 1]
+vị trí thiếu [0 3 5 6] đa thức triệt tiêu [4 5 1 6 1]
+E·Z tại 8 điểm: [0 11 10 0 12 0 0 6] -> đa thức P·Z [7 13 7 3 7 11 2 1]
+chia tại các điểm dịch [3 10 5 11] : [14 11 14 3] -> hệ số [6 0 13 1]
+mọi tập 4 vị trí: khôi phục đúng 70/70; với 3 vị trí: 56/56 tập có đủ 17 đa thức phù hợp

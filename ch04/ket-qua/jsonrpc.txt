@@ -1,0 +1,97 @@
+Alice 0x9d8A62f656a8d1615C1294fd71e9CFb3E4855A4F | Bob 0xb595B18c88b1f651cA387489067f855b5C8E6720 | hợp đồng token 0x72665d3e94Cb4f374b7728F1ab21A3115C4D50Eb
+
+== 1. Lời gọi đơn ==
+--> {"jsonrpc":"2.0","id":1,"method":"eth_chainId","params":[]}
+<-- [HTTP 200] {"jsonrpc":"2.0","id":1,"result":"0x539"}
+--> {"jsonrpc":"2.0","id":"a-2","method":"eth_getTransactionCount","params":["0x9d8A62f656a8d1615C1294fd71e9CFb3E4855A4F","pending"]}
+<-- [HTTP 200] {"jsonrpc":"2.0","id":"a-2","result":"0x1"}
+--> {"jsonrpc":"2.0","id":3,"method":"eth_getBalance","params":["0xb595B18c88b1f651cA387489067f855b5C8E6720","latest"]}
+<-- [HTTP 200] {"jsonrpc":"2.0","id":3,"result":"0x56bc75e2d63100000"}
+--> {"jsonrpc":"2.0","id":4,"method":"rpc_modules","params":[]}
+<-- [HTTP 200] {"jsonrpc":"2.0","id":4,"result":{"eth":"1.0","net":"1.0","rpc":"1.0","web3":"1.0"}}
+
+== 2. Một lô bốn lời gọi ==
+--> [{"jsonrpc":"2.0","id":10,"method":"eth_getTransactionCount","params":["0x9d8A62f656a8d1615C1294fd71e9CFb3E4855A4F","pending"]},{"jsonrpc":"2.0","id":11,"method":"eth_estimateGas","params":[{"from":"0x9d8A62f656a8d1615C1294fd71e9CFb3E4855A4F","to":"0x72665d3e94Cb4f374b7728F1ab21A3115C4D50Eb","data":"0xa9059cbb00000000…00000046 (68 byte)"}]},{"jsonrpc":"2.0","id":12,"method":"eth_maxPriorityFeePerGas","params":[]},{"jsonrpc":"2.0","id":13,"method":"eth_getBlockByNumber","params":["latest",false]}]
+<-- [HTTP 200] [{"jsonrpc":"2.0","id":10,"result":"0x1"},{"jsonrpc":"2.0","id":11,"result":"0xcab3"},{"jsonrpc":"2.0","id":12,"result":"0xf4240"},{"jsonrpc":"2.0","id":13,"result":{"baseFeePerGas":"0x342770c0","blobGasUsed":"0x0","difficulty":"0x0","excessBlobGas":"0x0","extraData":"0xd98301110b846765746889676f312e32362e3132856c696e7578","gasL… (cắt bớt, tổng 1511 ký tự)
+    đọc được: nonce 1, gas 51891, phí ưu tiên 1000000, khối 1 có base fee 875000000; chọn F = 2b + t = 1751000000
+
+== 3. Các lỗi ==
+--> {"jsonrpc":"2.0","id":20,"method":"eth_khongCo","params":[]}
+<-- [HTTP 200] {"jsonrpc":"2.0","id":20,"error":{"code":-32601,"message":"the method eth_khongCo does not exist/is not available"}}
+--> {"jsonrpc":"2.0","id":21,"method":"txpool_status","params":[]}
+<-- [HTTP 200] {"jsonrpc":"2.0","id":21,"error":{"code":-32601,"message":"the method txpool_status does not exist/is not available"}}
+--> {"jsonrpc":"2.0","id":22,"method":"eth_getBalance","params":["0x1234","latest"]}
+<-- [HTTP 200] {"jsonrpc":"2.0","id":22,"error":{"code":-32602,"message":"invalid argument 0: hex string has length 4, want 40 for common.Address"}}
+--> {"jsonrpc":"2.0","id":23,"method":"eth_getBlockByNumber","params":["0x01",false]}
+<-- [HTTP 200] {"jsonrpc":"2.0","id":23,"error":{"code":-32602,"message":"invalid argument 0: hex number with leading zero digits"}}
+--> {"jsonrpc":"2.0","id":24,"method":"eth_chainId","params":[}
+<-- [HTTP 200] {"jsonrpc":"2.0","id":null,"error":{"code":-32700,"message":"parse error"}}
+--> {"id":25,"params":[]}
+<-- [HTTP 200] {"jsonrpc":"2.0","id":25,"error":{"code":-32600,"message":"invalid request"}}
+--> []
+<-- [HTTP 200] {"jsonrpc":"2.0","id":null,"error":{"code":-32600,"message":"empty batch"}}
+--> [{"jsonrpc":"2.0","id":32,"method":"eth_blockNumber"},{"jsonrpc":"2.0","id":33,"method":"eth_khongCo"},{"jsonrpc":"2.0","method":"eth_blockNumber"}]
+<-- [HTTP 200] [{"jsonrpc":"2.0","id":32,"result":"0x1"},{"jsonrpc":"2.0","id":33,"error":{"code":-32601,"message":"the method eth_khongCo does not exist/is not available"}}]
+--> {"jsonrpc":"2.0","id":26,"method":"eth_subscribe","params":["newHeads"]}
+<-- [HTTP 200] {"jsonrpc":"2.0","id":26,"error":{"code":-32601,"message":"notifications not supported"}}
+--> {"jsonrpc":"2.0","id":27,"method":"eth_call","params":[{"from":"0xb595B18c88b1f651cA387489067f855b5C8E6720","to":"0x72665d3e94Cb4f374b7728F1ab21A3115C4D50Eb","data":"0xa9059cbb00000000…00000005 (68 byte)"},"latest"]}
+<-- [HTTP 200] {"jsonrpc":"2.0","id":27,"error":{"code":3,"message":"execution reverted","data":"0xcf47918100000000…00000005 (68 byte)"}}
+--> {"jsonrpc":"2.0","id":28,"method":"eth_sendRawTransaction","params":["0x02f86b8205398083…bc156f39 (110 byte)"]}
+<-- [HTTP 200] {"jsonrpc":"2.0","id":28,"error":{"code":-32000,"message":"nonce too low: next nonce 1, tx nonce 0"}}
+--> {"jsonrpc":"2.0","id":29,"method":"eth_sendRawTransaction","params":["0x02f86d8205390183…28470ab2 (112 byte)"]}
+<-- [HTTP 200] {"jsonrpc":"2.0","id":29,"error":{"code":-32000,"message":"tx fee (2.00 ether) exceeds the configured cap (1.00 ether)"}}
+--> {"jsonrpc":"2.0","id":30,"method":"eth_sendRawTransaction","params":["0xf8630184685e23c0…5991434c (101 byte)"]}
+<-- [HTTP 200] {"jsonrpc":"2.0","id":30,"error":{"code":-32000,"message":"only replay-protected (EIP-155) transactions allowed over RPC"}}
+--> {"jsonrpc":"2.0","id":31,"method":"eth_sendRawTransaction","params":["0x02f8b0"]}
+<-- [HTTP 200] {"jsonrpc":"2.0","id":31,"error":{"code":-32000,"message":"rlp: value size exceeds available input length"}}
+
+== 4. Đăng ký newHeads qua WebSocket, gửi giao dịch, chờ khối ==
+ws --> {"jsonrpc":"2.0","id":40,"method":"eth_subscribe","params":["newHeads"]}
+ws <-- {"jsonrpc":"2.0","id":40,"result":"0x919929a664402a99836ea745b294ce30"}
+--> {"jsonrpc":"2.0","id":41,"method":"eth_sendRawTransaction","params":["0x02f8b08205390183…48b2cea0 (179 byte)"]}
+<-- [HTTP 200] {"jsonrpc":"2.0","id":41,"result":"0xbcce3e557695a0e25ae6678c413891f3a4827545c66e3297f52dbe298b207da3"}
+--> {"jsonrpc":"2.0","id":42,"method":"eth_getTransactionReceipt","params":["0xbcce3e557695a0e25ae6678c413891f3a4827545c66e3297f52dbe298b207da3"]}
+<-- [HTTP 200] {"jsonrpc":"2.0","id":42,"result":null}
+--> {"jsonrpc":"2.0","id":43,"method":"eth_getTransactionCount","params":["0x9d8A62f656a8d1615C1294fd71e9CFb3E4855A4F","latest"]}
+<-- [HTTP 200] {"jsonrpc":"2.0","id":43,"result":"0x1"}
+--> {"jsonrpc":"2.0","id":44,"method":"eth_getTransactionCount","params":["0x9d8A62f656a8d1615C1294fd71e9CFb3E4855A4F","pending"]}
+<-- [HTTP 200] {"jsonrpc":"2.0","id":44,"result":"0x2"}
+--> {"jsonrpc":"2.0","id":45,"method":"eth_sendRawTransaction","params":["0x02f8b08205390183…48b2cea0 (179 byte)"]}
+<-- [HTTP 200] {"jsonrpc":"2.0","id":45,"error":{"code":-32000,"message":"already known"}}
+ws <-- {"jsonrpc":"2.0","method":"eth_subscription","params":{"subscription":"0x919929a664402a99836ea745b294ce30","result":{"parentHash":"0x9cc7a7a0d556a0854b311f745d0d4a55c6a5fdb54b1424dc1097187345436e2c","sha3Uncles":"0x1dcc4de8dec75d7aab85b567b6ccd41ad312451b948a7413f0a142fd40d49347","miner":"0x00000000000000000000000000000000000000… (cắt bớt, tổng 1376 ký tự)
+    thông báo 1852 byte: method eth_subscription, subscription 0x919929a664402a99836ea745b294ce30
+       result: number 0x2, hash 0x7234f92604a63e914da493eda3867d70c8d4695592eb180616c363fc6417d1a1, parentHash 0x9cc7a7a0d556a0854b311f745d0d4a55c6a5fdb54b1424dc1097187345436e2c,
+       gasUsed 0xc92a, baseFeePerGas 0x2db7e6d8, và 19 trường khác
+--> {"jsonrpc":"2.0","id":46,"method":"eth_getTransactionReceipt","params":["0xbcce3e557695a0e25ae6678c413891f3a4827545c66e3297f52dbe298b207da3"]}
+<-- [HTTP 200] {"jsonrpc":"2.0","id":46,"result":{"blockHash":"0x7234f92604a63e914da493eda3867d70c8d4695592eb180616c363fc6417d1a1","blockNumber":"0x2","contractAddress":null,"cumulativeGasUsed":"0xc92a","effectiveGasPrice":"0x2dc72918","from":"0x9d8a62f656a8d1615c1294fd71e9cfb3e4855a4f","gasUsed":"0xc92a","logs":[{"address":"0x72665d3e94cb4f37… (cắt bớt, tổng 1172 ký tự)
+    biên nhận 1648 byte: blockNumber 0x2, status 0x1, gasUsed 0xc92a, effectiveGasPrice 0x2dc72918, type 0x2, số log 1
+
+== 5. Tham số khối ==
+--> {"jsonrpc":"2.0","id":50,"method":"eth_getBlockByNumber","params":["earliest",false]}
+<-- [HTTP 200] {"jsonrpc":"2.0","id":50,"result":{"baseFeePerGas":"0x3b9aca00","blobGasUsed":"0x0","difficulty":"0x0","excessBlobGas":"0x0","extraData":"0x","gasLimit":"0x3938700","gasUsed":"0x0","hash":"0x8b26867e7f25c456569d494c2daab8e580b7ee0a625426d8e900b1d59ef14102","logsBloom":"0x0000000000000000…00000000 (256 byte)","miner":"0x000000000… (cắt bớt, tổng 1248 ký tự)
+    earliest  -> khối 0x0, hash 0x8b26867e7f25c456569d494c2daab8e580b7ee0a625426d8e900b1d59ef14102
+--> {"jsonrpc":"2.0","id":51,"method":"eth_getBlockByNumber","params":["finalized",false]}
+<-- [HTTP 200] {"jsonrpc":"2.0","id":51,"result":{"baseFeePerGas":"0x3b9aca00","blobGasUsed":"0x0","difficulty":"0x0","excessBlobGas":"0x0","extraData":"0x","gasLimit":"0x3938700","gasUsed":"0x0","hash":"0x8b26867e7f25c456569d494c2daab8e580b7ee0a625426d8e900b1d59ef14102","logsBloom":"0x0000000000000000…00000000 (256 byte)","miner":"0x000000000… (cắt bớt, tổng 1248 ký tự)
+    finalized -> khối 0x0, hash 0x8b26867e7f25c456569d494c2daab8e580b7ee0a625426d8e900b1d59ef14102
+--> {"jsonrpc":"2.0","id":52,"method":"eth_getBlockByNumber","params":["safe",false]}
+<-- [HTTP 200] {"jsonrpc":"2.0","id":52,"result":{"baseFeePerGas":"0x2db7e6d8","blobGasUsed":"0x0","difficulty":"0x0","excessBlobGas":"0x0","extraData":"0xd98301110b846765746889676f312e32362e3132856c696e7578","gasLimit":"0x3938700","gasUsed":"0xc92a","hash":"0x7234f92604a63e914da493eda3867d70c8d4695592eb180616c363fc6417d1a1","logsBloom":"0x000… (cắt bớt, tổng 1378 ký tự)
+    safe      -> khối 0x2, hash 0x7234f92604a63e914da493eda3867d70c8d4695592eb180616c363fc6417d1a1
+--> {"jsonrpc":"2.0","id":53,"method":"eth_getBlockByNumber","params":["latest",false]}
+<-- [HTTP 200] {"jsonrpc":"2.0","id":53,"result":{"baseFeePerGas":"0x2db7e6d8","blobGasUsed":"0x0","difficulty":"0x0","excessBlobGas":"0x0","extraData":"0xd98301110b846765746889676f312e32362e3132856c696e7578","gasLimit":"0x3938700","gasUsed":"0xc92a","hash":"0x7234f92604a63e914da493eda3867d70c8d4695592eb180616c363fc6417d1a1","logsBloom":"0x000… (cắt bớt, tổng 1378 ký tự)
+    latest    -> khối 0x2, hash 0x7234f92604a63e914da493eda3867d70c8d4695592eb180616c363fc6417d1a1
+--> {"jsonrpc":"2.0","id":54,"method":"eth_getBlockByNumber","params":["pending",false]}
+<-- [HTTP 200] {"jsonrpc":"2.0","id":54,"result":{"baseFeePerGas":"0x28036ce6","blobGasUsed":"0x0","difficulty":"0x0","excessBlobGas":"0x0","extraData":"0xd98301110b846765746889676f312e32362e3132856c696e7578","gasLimit":"0x3938700","gasUsed":"0x0","hash":null,"logsBloom":"0x0000000000000000…00000000 (256 byte)","miner":null,"mixHash":"0x000000… (cắt bớt, tổng 1094 ký tự)
+    pending   -> khối 0x3, hash <nil>
+--> {"jsonrpc":"2.0","id":55,"method":"eth_getBlockByNumber","params":["0x2",false]}
+<-- [HTTP 200] {"jsonrpc":"2.0","id":55,"result":{"baseFeePerGas":"0x2db7e6d8","blobGasUsed":"0x0","difficulty":"0x0","excessBlobGas":"0x0","extraData":"0xd98301110b846765746889676f312e32362e3132856c696e7578","gasLimit":"0x3938700","gasUsed":"0xc92a","hash":"0x7234f92604a63e914da493eda3867d70c8d4695592eb180616c363fc6417d1a1","logsBloom":"0x000… (cắt bớt, tổng 1378 ký tự)
+    0x2       -> khối 0x2, hash 0x7234f92604a63e914da493eda3867d70c8d4695592eb180616c363fc6417d1a1
+--> {"jsonrpc":"2.0","id":56,"method":"eth_getBlockByNumber","params":["0x63",false]}
+<-- [HTTP 200] {"jsonrpc":"2.0","id":56,"result":null}
+--> {"jsonrpc":"2.0","id":60,"method":"eth_call","params":[{"to":"0x72665d3e94Cb4f374b7728F1ab21A3115C4D50Eb","data":"0x70a0823100000000…5c8e6720 (36 byte)"},"0x1"]}
+<-- [HTTP 200] {"jsonrpc":"2.0","id":60,"result":"0x0000000000000000000000000000000000000000000000000000000000000000"}
+--> {"jsonrpc":"2.0","id":61,"method":"eth_call","params":[{"to":"0x72665d3e94Cb4f374b7728F1ab21A3115C4D50Eb","data":"0x70a0823100000000…5c8e6720 (36 byte)"},"latest"]}
+<-- [HTTP 200] {"jsonrpc":"2.0","id":61,"result":"0x0000000000000000000000000000000000000000000000000000000000000046"}
+--> {"jsonrpc":"2.0","id":62,"method":"eth_call","params":[{"to":"0x72665d3e94Cb4f374b7728F1ab21A3115C4D50Eb","data":"0x70a0823100000000…5c8e6720 (36 byte)"},{"blockHash":"0x7234f92604a63e914da493eda3867d70c8d4695592eb180616c363fc6417d1a1"}]}
+<-- [HTTP 200] {"jsonrpc":"2.0","id":62,"result":"0x0000000000000000000000000000000000000000000000000000000000000046"}
+ws --> {"jsonrpc":"2.0","id":63,"method":"eth_unsubscribe","params":["0x919929a664402a99836ea745b294ce30"]}
+ws <-- {"jsonrpc":"2.0","id":63,"result":true}

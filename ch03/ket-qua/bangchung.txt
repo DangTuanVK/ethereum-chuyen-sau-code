@@ -1,0 +1,15 @@
+khối 26619486, state_root 7bfe3c1aeadff6792c6b86b8a45810b9c2809969deabd08f99a53be0a6351501
+tài khoản 0x57e114B691Db790C35207b2e685D4A43181e6061
+  khóa 7ee2836a5ce8ce6649f6342a713daa43cd0ec4883d915ac801bec0b2168f35ff
+  nonce 1, số dư 0 wei
+  storageRoot 3911c347c5a3e216a2db0fe800952bc68f3185f583645b566bb73391004c6347
+  codeHash 0da00342e67404f8e369602a4e3d60895f8d85a014242bf4effcb46b8079f00c
+slot 22dc1026d01fc1501d146cdaffd83ba2befb4d8e2f7d4880d9d2b17ad0588372
+  khóa 6f9591bccb308344eb584ea738c29635e9e38461fb666c69540d965d1df9ced2
+  giá trị 94999997
+bằng chứng tài khoản: 9 nút, độ dài 532 532 532 532 532 532 500 179 104, tổng 3975 byte
+bằng chứng ô nhớ: 7 nút, độ dài 532 532 532 500 179 83 38, tổng 2396 byte
+bằng chứng không tồn tại: 8 nút, độ dài 532 532 532 532 532 532 468 83, tổng 3743 byte
+tài khoản vắng mặt 0x11aDC013334520dA4C9fB7C6027325d4e3554Bb9: giá trị 
+  khóa 43a5fde387cfaeefc1b9b4f468647eca9c9e3dbb14d4c6ee1834521d2b8bfd8e, nút cuối có 17 phần tử
+đổi một bit của nút thứ tư: proof node 3 (hash dc3ba28067ef54cbe60f83abbb490c04966946dd5521f1279b947c160c39a24a) missing

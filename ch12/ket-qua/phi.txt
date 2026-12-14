@@ -1,0 +1,14 @@
+Cancun  mục tiêu  3, tối đa  6; khối đầy +12.50%, khối không blob -11.11%; dung lượng mục tiêu 32.8 KB/s, tối đa 65.5 KB/s
+Prague  mục tiêu  6, tối đa  9; khối đầy +8.17%, khối không blob -14.53%; dung lượng mục tiêu 65.5 KB/s, tối đa 98.3 KB/s
+Osaka   mục tiêu  6, tối đa  9; khối đầy +8.17%, khối không blob -14.53%; dung lượng mục tiêu 65.5 KB/s, tối đa 98.3 KB/s
+BPO1    mục tiêu 10, tối đa 15; khối đầy +8.17%, khối không blob -14.53%; dung lượng mục tiêu 109.2 KB/s, tối đa 163.8 KB/s
+BPO2    mục tiêu 14, tối đa 21; khối đầy +8.17%, khối không blob -14.53%; dung lượng mục tiêu 152.9 KB/s, tối đa 229.4 KB/s
+khối 26618941: excess 175545966 -> phí blob 3347124 wei mỗi blob gas; một blob 438714236928 wei
+giá sàn (base fee / 16): 3723823 wei
+excess của khối sau: 176245016 (thay đổi +699050 blob gas); phí 3553481 wei
+nếu chỉ dùng công thức EIP-4844: thay đổi +262144
+từ 1 wei tới 1 gwei với khối đầy liên tục (không có giá sàn): 264 khối, 53 phút
+base fee  0.06 gwei: calldata 0.000305 ETH (giá sàn) hoặc 0.000122 ETH (giá thường); blob ở giá sàn 0.000000 ETH; rẻ hơn 620 lần
+base fee  1.00 gwei: calldata 0.005079 ETH (giá sàn) hoặc 0.002032 ETH (giá thường); blob ở giá sàn 0.000008 ETH; rẻ hơn 620 lần
+base fee 10.00 gwei: calldata 0.050790 ETH (giá sàn) hoặc 0.020316 ETH (giá thường); blob ở giá sàn 0.000082 ETH; rẻ hơn 620 lần
+base fee 30.00 gwei: calldata 0.152371 ETH (giá sàn) hoặc 0.060948 ETH (giá thường); blob ở giá sàn 0.000246 ETH; rẻ hơn 620 lần

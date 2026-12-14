@@ -1,0 +1,17 @@
+== tx.origin
+Carol gọi thẳng pay: execution reverted
+CALL Alice -> LuaDao: 1e83409a
+  CALL LuaDao -> ViOrigin: c4076876
+    CALL ViOrigin -> LuaDao: nhận ETH, 5 ETH
+Alice gọi claim của LuaDao: <nil> | ví còn 0 ETH LuaDao có 5 ETH
+== tràn số
+Carol trước: 0
+batchTransfer([Carol, Bob], 2^255): <nil>; Carol có 2^255, Bob có 2^255
+== vòng lặp trả thưởng
+  10 người mới: gas khung    371019, <nil>, 37102 gas mỗi người
+ 100 người mới: gas khung   3688419, <nil>, 36884 gas mỗi người
+ 300 người mới: gas khung  11060419, <nil>, 36868 gas mỗi người
+một người nhận từ chối ETH: execution reverted
+== EIP-7702: khởi tạo bị chiếm
+bên thứ ba gửi ủy quyền của Bob kèm init(mình): trạng thái 1
+gọi run trên tài khoản của Bob: trạng thái 1 | Bob còn 1 ETH | người nhận được 99 ETH

@@ -1,0 +1,6 @@
+khối 1: 2212 byte, hash 0x3d2793530e0baa5ee9342ed9b87b321442d9254336f579365abde6c077477665, gas 384522/60000000, base fee 875000000, gốc trạng thái 0x22900a960b2e28e53cea2166edee65c9058cd52b3f61bd56804319a168f96313
+  giao dịch 0: trạng thái 1, gas 384522, cộng dồn 384522, sự kiện 1, biên nhận 427 byte
+khối 2: 1135 byte, hash 0xc3731c08f750ae8fb69ef1d4894c3fd00b7b797e530eeeccaf766586c31111c8, gas 96803/60000000, base fee 767026904, gốc trạng thái 0x16b8482a688c8631dc59a4494df0aeb3d714743a51fe5be44bc422294964c3f4
+  giao dịch 0: trạng thái 1, gas 51498, cộng dồn 51498, sự kiện 1, biên nhận 426 byte
+  giao dịch 1: trạng thái 0, gas 24305, cộng dồn 75803, sự kiện 0, biên nhận 269 byte
+  giao dịch 2: trạng thái 1, gas 21000, cộng dồn 96803, sự kiện 0, biên nhận 269 byte

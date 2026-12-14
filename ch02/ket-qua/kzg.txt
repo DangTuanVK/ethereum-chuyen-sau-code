@@ -1,0 +1,6 @@
+blob 131072 byte, cam kết 48 byte: 8a87884169f59dafc8f495c04acb1bd46f8bbc5adb28f65f18e60675b3f0b7997940ca09a1dbb4289384c5bc99b43706
+versioned hash: 019095cd810f389d3fe55300b51d88932661c5a4b60a65405bd2b0d90fd24c47
+f(2) = 42a17feba7196d7e8862afbf9b8b8dd00ab27d1966ec76c38abebc1be1472db6
+bằng chứng 48 byte, lỗi: <nil>
+đổi một bit của f(2): can't verify opening proof
+cam kết 1ms mở 5ms kiểm tra 2.48ms

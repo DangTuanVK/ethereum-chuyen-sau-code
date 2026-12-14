@@ -1,0 +1,43 @@
+== QuyLoi: trước tấn công có 10 ETH, gas khung của withdraw 17227
+CALL Carol -> TaiNhap: attack(uint256), 1 ETH
+  CALL TaiNhap -> QuyLoi: deposit(), 1 ETH
+  CALL TaiNhap -> QuyLoi: withdraw()
+    CALL QuyLoi -> TaiNhap: nhận ETH, 1 ETH
+      CALL TaiNhap -> QuyLoi: withdraw()
+        CALL QuyLoi -> TaiNhap: nhận ETH, 1 ETH
+          CALL TaiNhap -> QuyLoi: withdraw()
+            CALL QuyLoi -> TaiNhap: nhận ETH, 1 ETH
+              CALL TaiNhap -> QuyLoi: withdraw()
+                CALL QuyLoi -> TaiNhap: nhận ETH, 1 ETH
+kết quả: lỗi <nil>, quỹ còn 7 ETH, sổ ghi 7 ETH, bên tấn công có 4 ETH
+
+== QuyThuTu: trước tấn công có 10 ETH, gas khung của withdraw 17251
+CALL Carol -> TaiNhap: attack(uint256), 1 ETH
+  CALL TaiNhap -> QuyThuTu: deposit(), 1 ETH
+  CALL TaiNhap -> QuyThuTu: withdraw()
+    CALL QuyThuTu -> TaiNhap: nhận ETH, 1 ETH
+      CALL TaiNhap -> QuyThuTu: withdraw()
+        CALL QuyThuTu -> TaiNhap: nhận ETH
+          CALL TaiNhap -> QuyThuTu: withdraw()
+            CALL QuyThuTu -> TaiNhap: nhận ETH
+              CALL TaiNhap -> QuyThuTu: withdraw()
+                CALL QuyThuTu -> TaiNhap: nhận ETH
+kết quả: lỗi <nil>, quỹ còn 10 ETH, sổ ghi 10 ETH, bên tấn công có 1 ETH
+
+== QuyKhoaThieu: trước tấn công có 10 ETH, gas khung của withdraw 17806
+CALL Carol -> TaiNhap: attack(uint256), 1 ETH  [execution reverted]
+  CALL TaiNhap -> QuyKhoaThieu: deposit(), 1 ETH
+  CALL TaiNhap -> QuyKhoaThieu: withdraw()  [execution reverted]
+    CALL QuyKhoaThieu -> TaiNhap: nhận ETH, 1 ETH  [execution reverted]
+      CALL TaiNhap -> QuyKhoaThieu: withdraw()  [execution reverted]
+kết quả: lỗi execution reverted, quỹ còn 10 ETH, sổ ghi 10 ETH, bên tấn công có 0 ETH
+
+== tái nhập chéo qua move
+CALL Carol -> TaiNhapCheo: attack(), 1 ETH
+  CALL TaiNhapCheo -> QuyKhoaThieu: deposit(), 1 ETH
+  CALL TaiNhapCheo -> QuyKhoaThieu: withdraw()
+    CALL QuyKhoaThieu -> TaiNhapCheo: nhận ETH, 1 ETH
+      STATICCALL TaiNhapCheo -> QuyKhoaThieu: balanceOf(address)
+      CALL TaiNhapCheo -> QuyKhoaThieu: move(address,uint256)
+kết quả: lỗi <nil>, TaiNhapCheo có 1 ETH, Carol còn được rút 1 ETH
+sau khi Carol rút, quỹ còn 9 ETH trong khi Alice đã gửi 10 ETH

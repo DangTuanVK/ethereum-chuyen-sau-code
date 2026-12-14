@@ -1,0 +1,8 @@
+      N  độ sâu TB  log16 N  bằng chứng TB  nút ghi lại  ước lượng  m*(độ sâu)
+   1000       4.25     2.49           1340         1374       1471        4246
+  10000       5.05     3.32           1795         2185       2229        5053
+ 100000       5.87     4.15           2229         3003       3029        5865
+1000000       6.68     4.98           2652         3822       3824        6676
+Alice  khóa 97b57340ce9e8b67ec924a29f2310201901547a5aa1a7de69b1b112758e9f860, giá trị 78 byte, gốc 89fb079e181e35f1
+Bob    khóa c914adb94bfc1f1a197995efb70b8f67931012bd27f0562f4855444e240bc012, giá trị 78 byte, gốc 68e451b0358301ed
+token  khóa e9e86b2e4c5aa48f6e339350a5e31ba6cf95b9e085e997318ce789cd73c6100d, giá trị 70 byte, gốc 4744404421920ee8

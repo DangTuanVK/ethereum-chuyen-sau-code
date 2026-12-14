@@ -1,0 +1,11 @@
+$ go run ./thuchanh/vet -ham 'core/state.(*stateObject).SetState' -lan 3 ./ch05/token
+theo dõi core/state.(*stateObject).SetState tại core/state/state_object.go:228
+Ngăn xếp tại core/state.(*stateObject).SetState (từ ngoài vào trong):
+ 1. main.main                                                  token/main.go:84
+ 2. core/vm/runtime.Call                                       core/vm/runtime/runtime.go:224
+ 3. core/vm.(*EVM).Call                                        core/vm/evm.go:322
+ 4. core/vm.(*EVM).Run                                         core/vm/interpreter.go:134
+ 5. core/vm.(*EVM).execTraced                                  core/vm/interpreter.go:247
+ 6. core/vm.opSstore                                           core/vm/instructions.go:504
+ 7. core/state.(*StateDB).SetState                             core/state/statedb.go:501
+ 8. core/state.(*stateObject).SetState                         core/state/state_object.go:228

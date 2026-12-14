@@ -1,0 +1,8 @@
+  PUSH1        3
+  PUSH0        2
+  SSTORE   22100
+  PUSH1        3
+  PUSH0        2
+  RETURN       3
+gas đã dùng theo biên nhận: 22113 lỗi: <nil>
+tổng giá các lệnh: 22113 <nil>

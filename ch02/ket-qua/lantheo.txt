@@ -1,0 +1,22 @@
+$ go run ./thuchanh/vet -ham 'rlp.(*encBuffer).encodeStringHeader' ./ch02/rlp
+theo dõi rlp.(*encBuffer).encodeStringHeader tại rlp/encbuffer.go:209
+
+Ngăn xếp tại rlp.(*encBuffer).encodeStringHeader (từ ngoài vào trong):
+ 1. main.main                                                  rlp/main.go:107
+ 2. rlp.EncodeToBytes                                          rlp/encode.go:82
+ 3. rlp.(*encBuffer).encode                                    rlp/encbuffer.go:206
+ 4. rlp.makeSliceWriter.func2                                  rlp/encode.go:354
+ 5. rlp.writeInterface                                         rlp/encode.go:322
+ 6. rlp.writeString                                            rlp/encode.go:303
+ 7. rlp.(*encBuffer).encodeStringHeader                        rlp/encbuffer.go:209
+
+$ go run ./thuchanh/vet -ham 'rlp.(*encBuffer).encodeStringHeader' -lan 4 ./ch02/rlp
+theo dõi rlp.(*encBuffer).encodeStringHeader tại rlp/encbuffer.go:209
+
+Ngăn xếp tại rlp.(*encBuffer).encodeStringHeader (từ ngoài vào trong):
+ 1. main.main                                                  rlp/main.go:111
+ 2. rlp.EncodeToBytes                                          rlp/encode.go:82
+ 3. rlp.(*encBuffer).encode                                    rlp/encbuffer.go:206
+ 4. rlp.writeBytes                                             rlp/encode.go:255
+ 5. rlp.(*encBuffer).writeBytes                                rlp/encbuffer.go:140
+ 6. rlp.(*encBuffer).encodeStringHeader                        rlp/encbuffer.go:209

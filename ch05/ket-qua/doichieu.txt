@@ -1,0 +1,3 @@
+20000 chương trình, 983766 lệnh đã chạy, 108 mã lệnh khác nhau trên 108 mã được hỗ trợ
+kết thúc bình thường 8503, hoàn tác 1411, dừng bất thường 10086
+máy ảo nhỏ và Geth khớp trên mọi chương trình

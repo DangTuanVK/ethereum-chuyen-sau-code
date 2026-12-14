@@ -1,0 +1,24 @@
+== CREATE2: ví dụ trong EIP-1014
+0x4D1A2e2bB4F88F0250f26Ffff098B0b30B26BF38 true
+0xB928f69Bb1D91Cd65274e3c79d8986362984fDA3 true
+0x60f3f640a8508fC6a86d45DF051962668E1e8AC7 true
+== triển khai ví dụ tính tổng
+1 pc 00 mã 60 giá 3 ngăn xếp []
+2 pc 02 mã 80 giá 3 ngăn xếp [[28 0 0 0]]
+3 pc 03 mã 60 giá 3 ngăn xếp [[28 0 0 0] [28 0 0 0]]
+4 pc 05 mã 5f giá 2 ngăn xếp [[28 0 0 0] [28 0 0 0] [9 0 0 0]]
+5 pc 06 mã 39 giá 9 ngăn xếp [[28 0 0 0] [28 0 0 0] [9 0 0 0] [0 0 0 0]]
+6 pc 07 mã 5f giá 2 ngăn xếp [[28 0 0 0]]
+7 pc 08 mã f3 giá 0 ngăn xếp [[28 0 0 0] [0 0 0 0]]
+mã khởi tạo 601c8060095f395ff35f5f355b801560145780910190600190036003565b505f5260205ff3
+địa chỉ 0x72665d3e94Cb4f374b7728F1ab21A3115C4D50Eb = CREATE(Alice, 0) true; mã 28 byte; gas khung 5622; lỗi <nil>
+CREATE2 với salt 2026: 0x8e23aB25f7b21f0729bA8700600FB4466Fa9834a
+CREATE nonce 0 0x72665d3e94Cb4f374b7728F1ab21A3115C4D50Eb
+CREATE nonce 1 0x20bB3edD03cDB25B85F5e7e5F107c801869cC3AE
+CREATE nonce 2 0xe99eA44a1EF367aD8F5b82f257046260C12Cc55a
+== token: mã khởi tạo và mã chạy
+mã khởi tạo 1496 byte (kể cả 32 byte tham số), mã chạy 1308 byte, phí lưu mã 261600, tổng gas 384522
+== SELFDESTRUCT
+hợp đồng có từ trước: lỗi <nil>, mã còn 22 byte, số dư D 0, Carol 7
+trước khi kết thúc giao dịch: con 0xE5176a71F063744C55eC55e6D769e915E34FaD7D, mã 22 byte, kết quả gọi 1, lỗi <nil>
+sau khi kết thúc giao dịch: mã 0 byte, tồn tại false, Carol 7

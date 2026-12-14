@@ -1,0 +1,75 @@
+28 byte: 5f5f355b801560145780910190600190036003565b505f5260205ff3
+00  PUSH0
+01  PUSH0
+02  CALLDATALOAD
+03  JUMPDEST
+04  DUP1
+05  ISZERO
+06  PUSH1          14
+08  JUMPI
+09  DUP1
+0a  SWAP2
+0b  ADD
+0c  SWAP1
+0d  PUSH1          01
+0f  SWAP1
+10  SUB
+11  PUSH1          03
+13  JUMP
+14  JUMPDEST
+15  POP
+16  PUSH0
+17  MSTORE
+18  PUSH1          20
+1a  PUSH0
+1b  RETURN
+ 1  00  PUSH0         gas 100000  giá   2  bộ nhớ  0  []
+ 2  01  PUSH0         gas  99998  giá   2  bộ nhớ  0  [0x0]
+ 3  02  CALLDATALOAD  gas  99996  giá   3  bộ nhớ  0  [0x0 0x0]
+ 4  03  JUMPDEST      gas  99993  giá   1  bộ nhớ  0  [0x2 0x0]
+ 5  04  DUP1          gas  99992  giá   3  bộ nhớ  0  [0x2 0x0]
+ 6  05  ISZERO        gas  99989  giá   3  bộ nhớ  0  [0x2 0x2 0x0]
+ 7  06  PUSH1         gas  99986  giá   3  bộ nhớ  0  [0x0 0x2 0x0]
+ 8  08  JUMPI         gas  99983  giá  10  bộ nhớ  0  [0x14 0x0 0x2 0x0]
+ 9  09  DUP1          gas  99973  giá   3  bộ nhớ  0  [0x2 0x0]
+10  0a  SWAP2         gas  99970  giá   3  bộ nhớ  0  [0x2 0x2 0x0]
+11  0b  ADD           gas  99967  giá   3  bộ nhớ  0  [0x0 0x2 0x2]
+12  0c  SWAP1         gas  99964  giá   3  bộ nhớ  0  [0x2 0x2]
+13  0d  PUSH1         gas  99961  giá   3  bộ nhớ  0  [0x2 0x2]
+14  0f  SWAP1         gas  99958  giá   3  bộ nhớ  0  [0x1 0x2 0x2]
+15  10  SUB           gas  99955  giá   3  bộ nhớ  0  [0x2 0x1 0x2]
+16  11  PUSH1         gas  99952  giá   3  bộ nhớ  0  [0x1 0x2]
+17  13  JUMP          gas  99949  giá   8  bộ nhớ  0  [0x3 0x1 0x2]
+18  03  JUMPDEST      gas  99941  giá   1  bộ nhớ  0  [0x1 0x2]
+19  04  DUP1          gas  99940  giá   3  bộ nhớ  0  [0x1 0x2]
+20  05  ISZERO        gas  99937  giá   3  bộ nhớ  0  [0x1 0x1 0x2]
+21  06  PUSH1         gas  99934  giá   3  bộ nhớ  0  [0x0 0x1 0x2]
+22  08  JUMPI         gas  99931  giá  10  bộ nhớ  0  [0x14 0x0 0x1 0x2]
+23  09  DUP1          gas  99921  giá   3  bộ nhớ  0  [0x1 0x2]
+24  0a  SWAP2         gas  99918  giá   3  bộ nhớ  0  [0x1 0x1 0x2]
+25  0b  ADD           gas  99915  giá   3  bộ nhớ  0  [0x2 0x1 0x1]
+26  0c  SWAP1         gas  99912  giá   3  bộ nhớ  0  [0x3 0x1]
+27  0d  PUSH1         gas  99909  giá   3  bộ nhớ  0  [0x1 0x3]
+28  0f  SWAP1         gas  99906  giá   3  bộ nhớ  0  [0x1 0x1 0x3]
+29  10  SUB           gas  99903  giá   3  bộ nhớ  0  [0x1 0x1 0x3]
+30  11  PUSH1         gas  99900  giá   3  bộ nhớ  0  [0x0 0x3]
+31  13  JUMP          gas  99897  giá   8  bộ nhớ  0  [0x3 0x0 0x3]
+32  03  JUMPDEST      gas  99889  giá   1  bộ nhớ  0  [0x0 0x3]
+33  04  DUP1          gas  99888  giá   3  bộ nhớ  0  [0x0 0x3]
+34  05  ISZERO        gas  99885  giá   3  bộ nhớ  0  [0x0 0x0 0x3]
+35  06  PUSH1         gas  99882  giá   3  bộ nhớ  0  [0x1 0x0 0x3]
+36  08  JUMPI         gas  99879  giá  10  bộ nhớ  0  [0x14 0x1 0x0 0x3]
+37  14  JUMPDEST      gas  99869  giá   1  bộ nhớ  0  [0x0 0x3]
+38  15  POP           gas  99868  giá   2  bộ nhớ  0  [0x0 0x3]
+39  16  PUSH0         gas  99866  giá   2  bộ nhớ  0  [0x3]
+40  17  MSTORE        gas  99864  giá   6  bộ nhớ  0  [0x0 0x3]
+41  18  PUSH1         gas  99858  giá   3  bộ nhớ 32  []
+42  1a  PUSH0         gas  99855  giá   2  bộ nhớ 32  [0x20]
+43  1b  RETURN        gas  99853  giá   0  bộ nhớ 32  [0x0 0x20]
+n=2: trả về 0000000000000000000000000000000000000000000000000000000000000003, lỗi <nil>
+n=  0: tổng 0x0000  gas Geth    43  gas máy ảo nhỏ    43  cùng kết quả true
+n=  1: tổng 0x0001  gas Geth    95  gas máy ảo nhỏ    95  cùng kết quả true
+n=  2: tổng 0x0003  gas Geth   147  gas máy ảo nhỏ   147  cùng kết quả true
+n=  3: tổng 0x0006  gas Geth   199  gas máy ảo nhỏ   199  cùng kết quả true
+n= 10: tổng 0x0037  gas Geth   563  gas máy ảo nhỏ   563  cùng kết quả true
+n=100: tổng 0x13ba  gas Geth  5243  gas máy ảo nhỏ  5243  cùng kết quả true

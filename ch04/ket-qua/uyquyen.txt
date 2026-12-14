@@ -1,0 +1,11 @@
+token 0x72665d3e94Cb4f374b7728F1ab21A3115C4D50Eb 
+mã gộp 0x20bB3edD03cDB25B85F5e7e5F107c801869cC3AE
+trước khi ủy quyền:          nonce Bob 0, mã Bob  (tổng cung 1000)
+hash ủy quyền b11f58b23534b71426108fa7291881d5b90e58dacabaab725cbd5f6d1f6e0275, người ủy quyền 0xb595B18c88b1f651cA387489067f855b5C8E6720
+giao dịch ủy quyền: trạng thái 1 gas 36844
+sau khi ủy quyền:            nonce Bob 1, mã Bob ef010020bb3edd03cdb25b85f5e7e5f107c801869cc3ae (tổng cung 1000)
+giao dịch gộp: trạng thái 1 gas 67837 số sự kiện 2
+Alice gọi mã của Bob: trạng thái 0
+phát lại ủy quyền cũ: trạng thái 1 gas 46000
+sau khi phát lại:            nonce Bob 2, mã Bob ef010020bb3edd03cdb25b85f5e7e5f107c801869cc3ae (tổng cung 1000)
+sau khi hủy ủy quyền:        nonce Bob 3, mã Bob  (tổng cung 1000)

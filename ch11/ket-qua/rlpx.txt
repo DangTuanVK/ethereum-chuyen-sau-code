@@ -1,0 +1,7 @@
+B xác định được khóa của A: true
+  A gửi auth: 396 byte
+  B gửi ack: 407 byte
+thời gian bắt tay: 1.07 ms
+bản tin mã 0x11, 16 byte, sau nén 18 byte
+bản tin mã 0x11, 100000 byte, sau nén 4696 byte
+  [A gửi auth: 80 byte A gửi auth: 4752 byte]

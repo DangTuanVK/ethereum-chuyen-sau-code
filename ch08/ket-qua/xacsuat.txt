@@ -1,0 +1,4 @@
+giá trị biên       tìm thấy 2000/2000 lần (tối đa 5000 bước), trung bình 52.3 bước, trong 60 bước đầu: 67.3%
+lũy thừa của 2     tìm thấy 500/500 lần (tối đa 20000 bước), trung bình 1168.4 bước, trong 60 bước đầu: 5.0%
+đều trên 256 bit   tìm thấy 0/20 lần (tối đa 5000 bước), trung bình NaN bước, trong 60 bước đầu: 0.0%
+nhỏ, 0 tới 400     tìm thấy 0/20 lần (tối đa 5000 bước), trung bình NaN bước, trong 60 bước đầu: 0.0%

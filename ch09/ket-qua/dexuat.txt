@@ -1,0 +1,2 @@
+mô phỏng 20000 slot, 100 validator: nhóm 320 ETH đề xuất 54.07% (tỷ lệ cọc 52.63%), trung bình 32.8 ứng viên (tính 33.7)
+mô phỏng 20000 slot, 10000 validator: nhóm 320 ETH đề xuất 52.93% (tỷ lệ cọc 52.63%), trung bình 33.8 ứng viên (tính 33.7)

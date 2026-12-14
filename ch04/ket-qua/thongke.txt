@@ -1,0 +1,14 @@
+khối 26618800..26618999: 36984 giao dịch, trung bình 184.9 mỗi khối
+loại 0:   6032 (16.31%), trung bình 644 byte
+loại 1:      6 ( 0.02%), trung bình 1094 byte
+loại 2:  30135 (81.48%), trung bình 935 byte
+loại 3:    266 ( 0.72%), trung bình 937 byte
+loại 4:    545 ( 1.47%), trung bình 2136 byte
+tạo hợp đồng 310, chuyển ETH không kèm dữ liệu 11253 (30.4%), loại 0 không có EIP-155 4
+phân vị 10%: 0.0000 gwei
+phân vị 25%: 0.0024 gwei
+phân vị 50%: 0.0155 gwei
+phân vị 75%: 0.2000 gwei
+phân vị 90%: 1.0000 gwei
+phân vị 99%: 2.9999 gwei
+phí ưu tiên bằng 0: 1448 (3.9%)

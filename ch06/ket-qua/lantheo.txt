@@ -1,0 +1,17 @@
+$ go run ./thuchanh/vet -ham 'core.(*stateTransition).settleGas' -lan 2 ./ch06/dungkhoi
+theo dõi core.(*stateTransition).settleGas tại core/state_transition.go:1064
+Ngăn xếp tại core.(*stateTransition).settleGas (từ ngoài vào trong):
+ 1. main.main                                                  dungkhoi/main.go:42
+ 2. core.GenerateChainWithGenesis                              core/chain_makers.go:513
+ 3. core.GenerateChain                                         core/chain_makers.go:465
+ 4. core.GenerateChain.func1                                   core/chain_makers.go:393
+ 5. main.main.func2                                            dungkhoi/main.go:49
+ 6. main.main.func1                                            dungkhoi/main.go:40
+ 7. core.(*BlockGen).AddTx                                     core/chain_makers.go:148
+ 8. core.(*BlockGen).addTx                                     core/chain_makers.go:123
+ 9. core.ApplyTransaction                                      core/state_processor.go:366
+10. core.ApplyTransactionWithEVM                               core/state_processor.go:263
+11. core.applyTransactionWithEVM                               core/state_processor.go:292
+12. core.ApplyMessage                                          core/state_transition.go:406
+13. core.(*stateTransition).execute                            core/state_transition.go:781
+14. core.(*stateTransition).settleGas                          core/state_transition.go:1064

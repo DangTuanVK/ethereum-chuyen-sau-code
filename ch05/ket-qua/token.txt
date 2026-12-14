@@ -1,0 +1,37 @@
+token 0x72665d3e94Cb4f374b7728F1ab21A3115C4D50Eb
+slot Alice 0xdd42ad567ebd30f9b2eaaa5d9df2dc649f17f441bc22ce46b54e48c41bf13cc6 
+slot Bob   0x458e90c37335f3b722d0739ed7cfe41966bcddc067635b4fff5d4d5b06c0588a
+== chuyển 70 token
+bước 128 pc 2e4 KECCAK256 offset 0x0 size 0x40 giá 42
+bước 129 pc 2e5 SLOAD  0xdd42ad567e...              giá 2100
+bước 177 pc 333 KECCAK256 offset 0x0 size 0x40 giá 42
+bước 181 pc 337 SSTORE 0xdd42ad567e... = 0x3a2      giá 2900
+bước 189 pc 33f KECCAK256 offset 0x0 size 0x40 giá 42
+bước 191 pc 341 SLOAD  0x458e90c373...              giá 2100
+bước 223 pc 355 SSTORE 0x458e90c373... = 0x46       giá 20000
+bước 258 pc 3a3 LOG3      offset 0x80 size 0x20 giá 1756
+bước 291 pc 0d2 RETURN    offset 0x80 size 0x20 giá 0
+kết thúc: 32 byte trả về 0000000000000000..., gas khung 29926, lỗi <nil>
+291 bước, 285 vị trí mã khác nhau, ngăn xếp sâu nhất 19, bộ nhớ lớn nhất 160 byte, mã 1308 byte
+  SSTORE                        2 lệnh  22900 gas  76.5%
+  SLOAD                         2 lệnh   4200 gas  14.0%
+  LOG3                          1 lệnh   1756 gas   5.9%
+  ngăn xếp                    173 lệnh    494 gas   1.7%
+  nhảy                         47 lệnh    253 gas   0.8%
+  tính toán, so sánh, bit      43 lệnh    129 gas   0.4%
+  KECCAK256                     3 lệnh    126 gas   0.4%
+  bộ nhớ                       12 lệnh     51 gas   0.2%
+  ngữ cảnh, kết thúc            8 lệnh     17 gas   0.1%
+== chuyển 5000 token
+bước 128 pc 2e4 KECCAK256 offset 0x0 size 0x40 giá 42
+bước 129 pc 2e5 SLOAD  0xdd42ad567e...              giá 2100
+bước 166 pc 274 REVERT    offset 0x80 size 0x44 giá 0
+kết thúc: 68 byte trả về cf47918100000000..., gas khung 2721, lỗi execution reverted
+166 bước, 166 vị trí mã khác nhau, ngăn xếp sâu nhất 13, bộ nhớ lớn nhất 224 byte, mã 1308 byte
+  SLOAD                         1 lệnh   2100 gas  77.2%
+  ngăn xếp                     94 lệnh    272 gas  10.0%
+  nhảy                         28 lệnh    167 gas   6.1%
+  tính toán, so sánh, bit      26 lệnh     78 gas   2.9%
+  bộ nhớ                        8 lệnh     45 gas   1.7%
+  KECCAK256                     1 lệnh     42 gas   1.5%
+  ngữ cảnh, kết thúc            8 lệnh     17 gas   0.6%

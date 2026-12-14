@@ -1,0 +1,5 @@
+khớp Geth và crypto/sha3 với mọi độ dài 0..1000: true
+Keccak(Alice) = 81376b9868b292a46a1c486d344e427a3088657fda629b5f4a647822d329cd6a
+Keccak(Alicf) = 24e8f21164bc7cdeffe46e3479fc8621800dd69564bc8a23e6bc011d92cf8860
+số bit khác nhau: 132/256
+transfer(address,uint256): a9059cbb

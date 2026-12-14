@@ -1,0 +1,12 @@
+tỷ lệ stake 0.2: P[quá nửa PTC] = 2^-171.3; cần giữ thêm để chặn (>=256 im lặng) 2^-169.2
+tỷ lệ stake 0.25: P[quá nửa PTC] = 2^-112.1; cần giữ thêm để chặn (>=256 im lặng) 2^-110.5
+tỷ lệ stake 0.33: P[quá nửa PTC] = 2^-50.3; cần giữ thêm để chặn (>=256 im lặng) 2^-49.2
+tỷ lệ stake 1/3: P[quá nửa PTC] = 2^-48.4; cần giữ thêm để chặn (>=256 im lặng) 2^-47.3
+tỷ lệ stake 0.4: P[quá nửa PTC] = 2^-19.0; cần giữ thêm để chặn (>=256 im lặng) 2^-18.4
+tỷ lệ stake 0.45: P[quá nửa PTC] = 2^-6.6; cần giữ thêm để chặn (>=256 im lặng) 2^-6.3
+ATTESTATION cũ: 4.000 s
+AGGREGATE cũ: 8.000 s
+ATTESTATION mới: 3.000 s
+AGGREGATE mới: 6.000 s
+PAYLOAD_DUE: 6.000 s
+PAYLOAD_ATTESTATION_DUE: 9.000 s

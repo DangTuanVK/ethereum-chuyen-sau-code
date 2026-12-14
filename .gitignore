@@ -1,0 +1,8 @@
+*.log
+__pycache__/
+*.pyc
+go.work
+go.work.sum
+.DS_Store
+# tệp sinh khi chạy lại, bản lưu là tệp .gz cùng tên
+ch13/ket-qua/clz-geth.txt

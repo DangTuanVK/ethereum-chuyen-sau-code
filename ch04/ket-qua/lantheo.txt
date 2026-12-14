@@ -1,0 +1,28 @@
+# Chạy trong thư mục code/. Chỉ ghi phần ngăn xếp của đầu ra (Geth v1.17.11).
+$ go run ./thuchanh/vet -ham 'core/txpool/legacypool.(*list).Add' -lan 3 ./ch04/jsonrpc 
+Ngăn xếp tại core/txpool/legacypool.(*list).Add (từ ngoài vào trong):
+ 1. rpc.(*handler).startCallProc.func1                         rpc/handler.go:447
+ 2. rpc.(*handler).handleMsg.func1.1                           rpc/handler.go:303
+ 3. rpc.(*handler).handleNonBatchCall                          rpc/handler.go:343
+ 4. rpc.(*handler).handleCallMsg                               rpc/handler.go:532
+ 5. rpc.(*handler).handleCall                                  rpc/handler.go:589
+ 6. rpc.(*handler).runMethod                                   rpc/handler.go:670
+ 7. rpc.(*callback).call                                       rpc/service.go:209
+ 8. internal/ethapi.(*TransactionAPI).SendRawTransaction       internal/ethapi/api.go:1782
+ 9. internal/ethapi.SubmitTransaction                          internal/ethapi/api.go:1676
+10. eth.(*EthAPIBackend).SendTx                                eth/api_backend.go:362
+11. core/txpool.(*TxPool).Add                                  core/txpool/txpool.go:353
+12. core/txpool/legacypool.(*LegacyPool).Add                   core/txpool/legacypool/legacypool.go:937
+13. core/txpool/legacypool.(*LegacyPool).addTxsLocked          core/txpool/legacypool/legacypool.go:963
+14. core/txpool/legacypool.(*LegacyPool).add                   core/txpool/legacypool/legacypool.go:785
+15. core/txpool/legacypool.(*LegacyPool).enqueueTx             core/txpool/legacypool/legacypool.go:822
+16. core/txpool/legacypool.(*queue).add                        core/txpool/legacypool/queue.go:133
+17. core/txpool/legacypool.(*list).Add                         core/txpool/legacypool/list.go:303
+
+$ go run ./thuchanh/vet -ham 'core/txpool/legacypool.(*list).Add' -lan 4 ./ch04/jsonrpc 
+Ngăn xếp tại core/txpool/legacypool.(*list).Add (từ ngoài vào trong):
+ 1. core/txpool/legacypool.(*LegacyPool).runReorg              core/txpool/legacypool/legacypool.go:1253
+ 2. core/txpool/legacypool.(*LegacyPool).promoteExecutables    core/txpool/legacypool/legacypool.go:1411
+ 3. core/txpool/legacypool.(*LegacyPool).promoteTx             core/txpool/legacypool/legacypool.go:853
+ 4. core/txpool/legacypool.(*list).Add                         core/txpool/legacypool/list.go:303
+

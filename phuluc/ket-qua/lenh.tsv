@@ -1,0 +1,151 @@
+00	STOP	0		0	0	Frontier
+01	ADD	3		2	1	Frontier
+02	MUL	5		2	1	Frontier
+03	SUB	3		2	1	Frontier
+04	DIV	5		2	1	Frontier
+05	SDIV	5		2	1	Frontier
+06	MOD	5		2	1	Frontier
+07	SMOD	5		2	1	Frontier
+08	ADDMOD	8		3	1	Frontier
+09	MULMOD	8		3	1	Frontier
+0a	EXP	0	gasExpEIP158	2	1	Frontier
+0b	SIGNEXTEND	5		2	1	Frontier
+10	LT	3		2	1	Frontier
+11	GT	3		2	1	Frontier
+12	SLT	3		2	1	Frontier
+13	SGT	3		2	1	Frontier
+14	EQ	3		2	1	Frontier
+15	ISZERO	3		1	1	Frontier
+16	AND	3		2	1	Frontier
+17	OR	3		2	1	Frontier
+18	XOR	3		2	1	Frontier
+19	NOT	3		1	1	Frontier
+1a	BYTE	3		2	1	Frontier
+1b	SHL	3		2	1	Constantinople
+1c	SHR	3		2	1	Constantinople
+1d	SAR	3		2	1	Constantinople
+1e	CLZ	5		1	1	Osaka
+20	KECCAK256	30	gasKeccak256	2	1	Frontier
+30	ADDRESS	2		0	1	Frontier
+31	BALANCE	100	gasEip2929AccountCheck	1	1	Frontier
+32	ORIGIN	2		0	1	Frontier
+33	CALLER	2		0	1	Frontier
+34	CALLVALUE	2		0	1	Frontier
+35	CALLDATALOAD	3		1	1	Frontier
+36	CALLDATASIZE	2		0	1	Frontier
+37	CALLDATACOPY	3	init.memoryCopierGas.func3	3	0	Frontier
+38	CODESIZE	2		0	1	Frontier
+39	CODECOPY	3	init.memoryCopierGas.func4	3	0	Frontier
+3a	GASPRICE	2		0	1	Frontier
+3b	EXTCODESIZE	100	gasEip2929AccountCheck	1	1	Frontier
+3c	EXTCODECOPY	100	gasExtCodeCopyEIP2929	4	0	Frontier
+3d	RETURNDATASIZE	2		0	1	Byzantium
+3e	RETURNDATACOPY	3	init.memoryCopierGas.func7	3	0	Byzantium
+3f	EXTCODEHASH	100	gasEip2929AccountCheck	1	1	Constantinople
+40	BLOCKHASH	20		1	1	Frontier
+41	COINBASE	2		0	1	Frontier
+42	TIMESTAMP	2		0	1	Frontier
+43	NUMBER	2		0	1	Frontier
+44	DIFFICULTY	2		0	1	Frontier
+45	GASLIMIT	2		0	1	Frontier
+46	CHAINID	2		0	1	Istanbul
+47	SELFBALANCE	5		0	1	Istanbul
+48	BASEFEE	2		0	1	London
+49	BLOBHASH	3		1	1	Cancun
+4a	BLOBBASEFEE	2		0	1	Cancun
+50	POP	2		1	0	Frontier
+51	MLOAD	3	pureMemoryGascost	1	1	Frontier
+52	MSTORE	3	pureMemoryGascost	2	0	Frontier
+53	MSTORE8	3	pureMemoryGascost	2	0	Frontier
+54	SLOAD	0	gasSLoadEIP2929	1	1	Frontier
+55	SSTORE	0	init.makeGasSStoreFunc.func19	2	0	Frontier
+56	JUMP	8		1	0	Frontier
+57	JUMPI	10		2	0	Frontier
+58	PC	2		0	1	Frontier
+59	MSIZE	2		0	1	Frontier
+5a	GAS	2		0	1	Frontier
+5b	JUMPDEST	1		0	0	Frontier
+5c	TLOAD	100		1	1	Cancun
+5d	TSTORE	100		2	0	Cancun
+5e	MCOPY	3	init.memoryCopierGas.func5	3	0	Cancun
+5f	PUSH0	2		0	1	Shanghai
+60	PUSH1	3		0	1	Frontier
+61	PUSH2	3		0	1	Frontier
+62	PUSH3	3		0	1	Frontier
+63	PUSH4	3		0	1	Frontier
+64	PUSH5	3		0	1	Frontier
+65	PUSH6	3		0	1	Frontier
+66	PUSH7	3		0	1	Frontier
+67	PUSH8	3		0	1	Frontier
+68	PUSH9	3		0	1	Frontier
+69	PUSH10	3		0	1	Frontier
+6a	PUSH11	3		0	1	Frontier
+6b	PUSH12	3		0	1	Frontier
+6c	PUSH13	3		0	1	Frontier
+6d	PUSH14	3		0	1	Frontier
+6e	PUSH15	3		0	1	Frontier
+6f	PUSH16	3		0	1	Frontier
+70	PUSH17	3		0	1	Frontier
+71	PUSH18	3		0	1	Frontier
+72	PUSH19	3		0	1	Frontier
+73	PUSH20	3		0	1	Frontier
+74	PUSH21	3		0	1	Frontier
+75	PUSH22	3		0	1	Frontier
+76	PUSH23	3		0	1	Frontier
+77	PUSH24	3		0	1	Frontier
+78	PUSH25	3		0	1	Frontier
+79	PUSH26	3		0	1	Frontier
+7a	PUSH27	3		0	1	Frontier
+7b	PUSH28	3		0	1	Frontier
+7c	PUSH29	3		0	1	Frontier
+7d	PUSH30	3		0	1	Frontier
+7e	PUSH31	3		0	1	Frontier
+7f	PUSH32	3		0	1	Frontier
+80	DUP1	3		1	2	Frontier
+81	DUP2	3		2	3	Frontier
+82	DUP3	3		3	4	Frontier
+83	DUP4	3		4	5	Frontier
+84	DUP5	3		5	6	Frontier
+85	DUP6	3		6	7	Frontier
+86	DUP7	3		7	8	Frontier
+87	DUP8	3		8	9	Frontier
+88	DUP9	3		9	10	Frontier
+89	DUP10	3		10	11	Frontier
+8a	DUP11	3		11	12	Frontier
+8b	DUP12	3		12	13	Frontier
+8c	DUP13	3		13	14	Frontier
+8d	DUP14	3		14	15	Frontier
+8e	DUP15	3		15	16	Frontier
+8f	DUP16	3		16	17	Frontier
+90	SWAP1	3		2	2	Frontier
+91	SWAP2	3		3	3	Frontier
+92	SWAP3	3		4	4	Frontier
+93	SWAP4	3		5	5	Frontier
+94	SWAP5	3		6	6	Frontier
+95	SWAP6	3		7	7	Frontier
+96	SWAP7	3		8	8	Frontier
+97	SWAP8	3		9	9	Frontier
+98	SWAP9	3		10	10	Frontier
+99	SWAP10	3		11	11	Frontier
+9a	SWAP11	3		12	12	Frontier
+9b	SWAP12	3		13	13	Frontier
+9c	SWAP13	3		14	14	Frontier
+9d	SWAP14	3		15	15	Frontier
+9e	SWAP15	3		16	16	Frontier
+9f	SWAP16	3		17	17	Frontier
+a0	LOG0	0	newFrontierInstructionSet.makeGasLog.func2	2	0	Frontier
+a1	LOG1	0	newFrontierInstructionSet.makeGasLog.func4	3	0	Frontier
+a2	LOG2	0	newFrontierInstructionSet.makeGasLog.func6	4	0	Frontier
+a3	LOG3	0	newFrontierInstructionSet.makeGasLog.func8	5	0	Frontier
+a4	LOG4	0	newFrontierInstructionSet.makeGasLog.func10	6	0	Frontier
+f0	CREATE	32000	gasCreateEip3860	3	1	Frontier
+f1	CALL	100	gasCallEIP7702	7	1	Frontier
+f2	CALLCODE	100	init.makeCallVariantGasCallEIP7702.func23	7	1	Frontier
+f3	RETURN	0	pureMemoryGascost	2	0	Frontier
+f4	DELEGATECALL	100	init.makeCallVariantGasCallEIP7702.func21	6	1	Homestead
+f5	CREATE2	32000	gasCreate2Eip3860	4	1	Constantinople
+fa	STATICCALL	100	init.makeCallVariantGasCallEIP7702.func22	6	1	Byzantium
+fd	REVERT	0	pureMemoryGascost	2	0	Byzantium
+fe	INVALID	0		0	0	Frontier
+ff	SELFDESTRUCT	5000	init.makeSelfdestructGasFn.func17	1	0	Frontier
+# số lệnh: 150

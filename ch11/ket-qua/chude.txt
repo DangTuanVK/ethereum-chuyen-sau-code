@@ -1,0 +1,20 @@
+genesis_validators_root = 4b363db94e286120d76eb905340fdd4e54bfe9f06bf33ff6cf5ad27f511bfe95
+Phase 0    epoch      0  phiên bản 00000000  fork digest b5303f2a
+Altair     epoch  74240  phiên bản 01000000  fork digest afcaaba0
+Bellatrix  epoch 144896  phiên bản 02000000  fork digest 4a26c58b
+Capella    epoch 194048  phiên bản 03000000  fork digest bba4da96
+Deneb      epoch 269568  phiên bản 04000000  fork digest 6a95a1a9
+Electra    epoch 364032  phiên bản 05000000  fork digest ad532ceb
+Fulu       epoch 411392  phiên bản 06000000  fork digest cc2c5cdb
+BPO1       epoch 412672  phiên bản 06000000  fork digest cb0d1acc
+BPO2       epoch 419072  phiên bản 06000000  fork digest 8c9f62fe
+ENR của nút công khai: seq 199, mục eth2 = 8c9f62fe06000000ffffffffffffffff
+  fork digest 8c9f62fe (khớp với giá trị tính: true), next_fork_version 06000000, next_fork_epoch 18446744073709551615
+  attnets = 0000001800000000, mạng con dài hạn: 27 28
+chủ đề: /eth2/8c9f62fe/beacon_block/ssz_snappy (38 byte)
+khối ở slot 15859341: SSZ 67226 byte, sau nén Snappy 31490 byte
+  message-id = 13b59860e1b977e8d3639be5fe57c8bdc770ed05
+ủy ban mỗi slot 64, slot 15859341 (vị trí 13 trong epoch), ủy ban  5 -> mạng con 5
+ủy ban mỗi slot 64, slot 15859342 (vị trí 14 trong epoch), ủy ban 63 -> mạng con 63
+ủy ban mỗi slot  4, slot       13 (vị trí 13 trong epoch), ủy ban  3 -> mạng con 55
+ủy ban mỗi slot  4, slot       29 (vị trí 29 trong epoch), ủy ban  3 -> mạng con 55

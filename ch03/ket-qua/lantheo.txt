@@ -1,0 +1,41 @@
+# Chạy trong thư mục code/. Chỉ ghi phần ngăn xếp của đầu ra (Geth v1.17.11).
+$ go run ./thuchanh/vet -ham 'trie.(*Trie).insert' -lan 2 ./ch03/statedb 
+Ngăn xếp tại trie.(*Trie).insert (từ ngoài vào trong):
+ 1. main.main                                                  statedb/main.go:37
+ 2. core/state.(*StateDB).IntermediateRoot                     core/state/statedb.go:1107
+ 3. core/state.(*StateDB).updateStateObject                    core/state/statedb.go:582
+ 4. trie.(*StateTrie).UpdateAccount                            trie/secure_trie.go:243
+ 5. trie.(*Trie).Update                                        trie/trie.go:382
+ 6. trie.(*Trie).update                                        trie/trie.go:390
+ 7. trie.(*Trie).insert                                        trie/trie.go:405
+
+$ go run ./thuchanh/vet -ham 'trie.(*Trie).insert' ./ch03/statedb 
+Ngăn xếp tại trie.(*Trie).insert (từ ngoài vào trong):
+ 1. core/state.(*StateDB).IntermediateRoot.func2               core/state/statedb.go:1020
+ 2. core/state.(*stateObject).updateRoot                       core/state/state_object.go:392
+ 3. core/state.(*stateObject).updateTrie                       core/state/state_object.go:362
+ 4. trie.(*StateTrie).UpdateStorage                            trie/secure_trie.go:203
+ 5. trie.(*Trie).Update                                        trie/trie.go:382
+ 6. trie.(*Trie).update                                        trie/trie.go:390
+ 7. trie.(*Trie).insert                                        trie/trie.go:405
+
+$ go run ./thuchanh/vet -ham 'trie.(*Trie).insert' -lan 4 ./ch03/statedb 
+Ngăn xếp tại trie.(*Trie).insert (từ ngoài vào trong):
+ 1. main.main                                                  statedb/main.go:37
+ 2. core/state.(*StateDB).IntermediateRoot                     core/state/statedb.go:1107
+ 3. core/state.(*StateDB).updateStateObject                    core/state/statedb.go:582
+ 4. trie.(*StateTrie).UpdateAccount                            trie/secure_trie.go:243
+ 5. trie.(*Trie).Update                                        trie/trie.go:382
+ 6. trie.(*Trie).update                                        trie/trie.go:390
+ 7. trie.(*Trie).insert                                        trie/trie.go:427
+ 8. trie.(*Trie).insert                                        trie/trie.go:405
+
+$ go run ./thuchanh/vet -ham 'trie.(*hasher).hash' -lan 2 ./ch03/statedb 
+Ngăn xếp tại trie.(*hasher).hash (từ ngoài vào trong):
+ 1. main.main                                                  statedb/main.go:37
+ 2. core/state.(*StateDB).IntermediateRoot                     core/state/statedb.go:1130
+ 3. trie.(*StateTrie).Hash                                     trie/secure_trie.go:348
+ 4. trie.(*Trie).Hash                                          trie/trie.go:807
+ 5. trie.(*Trie).hashRoot                                      trie/trie.go:868
+ 6. trie.(*hasher).hash                                        trie/hasher.go:59
+

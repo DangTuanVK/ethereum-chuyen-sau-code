@@ -1,0 +1,6 @@
+phiếu ban đầu: G=320 A=320 B=96 C=64 D=32 E=192 F=64 H=96 -> đầu chuỗi H
+chuỗi dài nhất: D
+validator 5 đổi phiếu từ H sang F: G=320 A=320 B=96 C=64 D=32 E=192 F=96 H=64 -> đầu chuỗi F
+cộng 40 cho D: G=360 A=360 B=136 C=104 D=72 E=192 F=64 H=96 -> đầu chuỗi H
+cộng 100 cho D: G=420 A=420 B=196 C=164 D=132 E=192 F=64 H=96 -> đầu chuỗi D
+validator 6 và 7 bị phát hiện ký mâu thuẫn: G=256 A=256 B=96 C=64 D=32 E=128 F=64 H=32 -> đầu chuỗi F

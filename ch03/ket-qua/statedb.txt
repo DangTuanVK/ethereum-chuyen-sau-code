@@ -1,0 +1,8 @@
+gốc sau bước chuẩn bị:   5b91d061055cee9c
+trong khung gọi:  Alice 3000000000000000000 Bob 2000000000000000000 ô nhớ 7
+sau khi hoàn tác: Alice 5000000000000000000 Bob tồn tại: false ô nhớ 256
+gốc sau khi hoàn tác:    5b91d061055cee9c, không đổi: true
+gốc sau khi gửi 0 wei:   5b91d061055cee9c, không đổi: true
+storageRoot rỗng sau khi ghi 0: true
+gốc đã ghi:              74de8c37e3261571
+RLP tài khoản Alice (78 byte): f84c80884563918244f40000a056e81f171bcc55a6ff8345e692c0f86e5b48e01b996cadc001622fb5e363b421a0c5d2460186f7233c927e7db2dcc703c0e500b653ca82273b7bfad8045d85a470

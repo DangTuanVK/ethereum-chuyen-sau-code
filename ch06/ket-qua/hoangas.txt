@@ -1,0 +1,28 @@
+== lần đầu và lần sau
+SLOAD           SLOAD 2100 SLOAD 100 <nil>
+BALANCE         BALANCE 2600 BALANCE 100 <nil>
+EXTCODESIZE     EXTCODESIZE 2600 EXTCODESIZE 100 <nil>
+EXTCODEHASH     EXTCODEHASH 2600 EXTCODEHASH 100 <nil>
+CALL            CALL 2600 CALL 100 <nil>
+SSTORE 0->1->2  SSTORE 22100 SSTORE 100 <nil>
+TLOAD           TLOAD 100 TLOAD 100 <nil>
+== SSTORE: mọi trường hợp gốc v0, hiện tại v, mới v'
+v0=0 v=0 v'=0: giá   100, bộ đếm hoàn     +0, tổng bộ đếm 0 <nil>
+v0=0 v=0 v'=1: giá 20000, bộ đếm hoàn     +0, tổng bộ đếm 0 <nil>
+v0=1 v=1 v'=0: giá  2900, bộ đếm hoàn  +4800, tổng bộ đếm 4800 <nil>
+v0=1 v=1 v'=2: giá  2900, bộ đếm hoàn     +0, tổng bộ đếm 0 <nil>
+v0=0 v=1 v'=0: giá   100, bộ đếm hoàn +19900, tổng bộ đếm 19900 <nil>
+v0=0 v=1 v'=2: giá   100, bộ đếm hoàn     +0, tổng bộ đếm 0 <nil>
+v0=1 v=2 v'=1: giá   100, bộ đếm hoàn  +2800, tổng bộ đếm 2800 <nil>
+v0=1 v=2 v'=0: giá   100, bộ đếm hoàn  +4800, tổng bộ đếm 4800 <nil>
+v0=1 v=2 v'=3: giá   100, bộ đếm hoàn     +0, tổng bộ đếm 0 <nil>
+v0=1 v=0 v'=1: giá   100, bộ đếm hoàn  -2000, tổng bộ đếm 2800 <nil>
+v0=1 v=0 v'=2: giá   100, bộ đếm hoàn  -4800, tổng bộ đếm 0 <nil>
+== xóa k slot trong một giao dịch thật
+k=  1: ghi 0->1 dùng   43228; xóa 1->0 dùng  21316 (trạng thái 1 1)
+k=  2: ghi 0->1 dùng   65374; xóa 1->0 dùng  24930 (trạng thái 1 1)
+k=  5: ghi 0->1 dùng  131812; xóa 1->0 dùng  37040 (trạng thái 1 1)
+k= 10: ghi 0->1 dùng  242542; xóa 1->0 dùng  57224 (trạng thái 1 1)
+k= 20: ghi 0->1 dùng  464002; xóa 1->0 dùng  97592 (trạng thái 1 1)
+k= 50: ghi 0->1 dùng 1128382; xóa 1->0 dùng 218696 (trạng thái 1 1)
+k=100: ghi 0->1 dùng 2235682; xóa 1->0 dùng 420536 (trạng thái 1 1)

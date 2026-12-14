@@ -1,0 +1,19 @@
+== gas tới khi vào hàm của token
+name()                                   06fdde03: 30 lệnh, 119 gas, 1 phép EQ, kết thúc ở 094 JUMPDEST
+approve(address,uint256)                 095ea7b3: 35 lệnh, 141 gas, 2 phép EQ, kết thúc ở 0d3 JUMPDEST
+totalSupply()                            18160ddd: 40 lệnh, 163 gas, 3 phép EQ, kết thúc ở 0f6 JUMPDEST
+transferFrom(address,address,uint256)    23b872dd: 45 lệnh, 185 gas, 4 phép EQ, kết thúc ở 10c JUMPDEST
+decimals()                               313ce567: 29 lệnh, 118 gas, 1 phép EQ, kết thúc ở 11f JUMPDEST
+balanceOf(address)                       70a08231: 34 lệnh, 140 gas, 2 phép EQ, kết thúc ở 138 JUMPDEST
+symbol()                                 95d89b41: 39 lệnh, 162 gas, 3 phép EQ, kết thúc ở 157 JUMPDEST
+transfer(address,uint256)                a9059cbb: 44 lệnh, 184 gas, 4 phép EQ, kết thúc ở 179 JUMPDEST
+allowance(address,address)               dd62ed3e: 49 lệnh, 206 gas, 5 phép EQ, kết thúc ở 18c JUMPDEST
+khongCo()                                eb3b2e22: 51 lệnh, 210 gas, 5 phép EQ, kết thúc ở 062 REVERT
+== DELEGATECALL ghi đè slot 0
+slot 0 của M trước: Alice; sau: 7 | slot 0 của L: 0 <nil>
+== Alice -> M =DELEGATECALL=> L -> K
+K ghi nhận CALLER 0x000000000000000000000000000000000000aaaa ORIGIN 0x9d8A62f656a8d1615C1294fd71e9CFb3E4855A4F <nil>
+== ECRECOVER với chữ ký sai định dạng
+v=27: 32 byte 0000000000000000000000009d8a62f656a8d1615c1294fd71e9cfb3e4855a4f <nil>
+v=29: 0 byte  <nil>
+hợp đồng đọc được 0000000000000000000000000000000000000000000000000000000000000000 <nil>

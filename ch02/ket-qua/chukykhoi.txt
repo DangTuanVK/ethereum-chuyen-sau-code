@@ -1,0 +1,5 @@
+đề xuất khối, Fulu     miền 0000000082fae541... gốc ký 0907a8010aa88c24... hợp lệ: true
+chứng thực, Fulu       miền 0100000082fae541... gốc ký 52015a06800b0dc2... hợp lệ: false
+đề xuất khối, Electra  miền 00000000ad532ceb... gốc ký 18cd49155d2b2259... hợp lệ: false
+ký trực tiếp gốc khối, không có miền: false
+lá proposer_index: 7da91b0000000000

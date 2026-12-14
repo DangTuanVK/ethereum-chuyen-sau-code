@@ -1,0 +1,53 @@
+# Phiên bản mã nguồn dùng cho sách
+
+Ghi ngày 13/12/2026. Mọi trích dẫn mã và số dòng trong sách lấy theo các commit dưới đây.
+
+| Repo | Nhánh hoặc bản phát hành | Commit | Ngày commit |
+|---|---|---|---|
+| [go-ethereum](https://github.com/ethereum/go-ethereum) | `v1.17.11` | `8f1cb1550562e2066276b9b815af025758e03926` | 03/12/2026 |
+| [execution-specs](https://github.com/ethereum/execution-specs) | `forks/bogota` | `c6b189512483884d9cf10faef40bd186703a0803` | 12/12/2026 |
+| [consensus-specs](https://github.com/ethereum/consensus-specs) | `master` | `4285d8aeeb2da9b19fa0eb2c80240671601be2ba` | 10/12/2026 |
+| [EIPs](https://github.com/ethereum/EIPs) | `master` | `3af21509df4a2fa9f3fda3fcdd7950192d412535` | 13/12/2026 |
+| [ssz-specs](https://github.com/ethereum/ssz-specs) | nhánh mặc định | `8cfbcc8b1820ebfb6532ad6e454099746bfb6075` | 07/12/2026 |
+| [devp2p](https://github.com/ethereum/devp2p) | nhánh mặc định | `9a2eb4d5b9f652063eb28e55753fb877a311e07d` | 11/12/2026 |
+| [execution-apis](https://github.com/ethereum/execution-apis) | nhánh mặc định | `ea956d3f4e433b6896d5d7b23fd0e6f96aef424c` | 05/12/2026 |
+| [ERCs](https://github.com/ethereum/ERCs) | nhánh mặc định | `5e3b94f9487900962002d7daa7b3310e799a78e3` | 11/12/2026 |
+
+go-ethereum dùng bản phát hành v1.17.11 (phát hành ngày 03/12/2026), mới nhất lúc ghi. Các repo còn lại dùng commit mới nhất của nhánh mặc định.
+
+## Lấy lại đúng các phiên bản này
+
+Chạy trong một thư mục tên `code-ethereum`, đặt cạnh thư mục `code` (xem README):
+
+```bash
+[ -d go-ethereum ] || git clone https://github.com/ethereum/go-ethereum.git
+git -C go-ethereum checkout v1.17.11
+[ -d execution-specs ] || git clone https://github.com/ethereum/execution-specs.git
+git -C execution-specs checkout c6b189512483884d9cf10faef40bd186703a0803
+[ -d consensus-specs ] || git clone https://github.com/ethereum/consensus-specs.git
+git -C consensus-specs checkout 4285d8aeeb2da9b19fa0eb2c80240671601be2ba
+[ -d EIPs ] || git clone https://github.com/ethereum/EIPs.git
+git -C EIPs checkout 3af21509df4a2fa9f3fda3fcdd7950192d412535
+[ -d ssz-specs ] || git clone --filter=blob:none https://github.com/ethereum/ssz-specs.git
+git -C ssz-specs checkout 8cfbcc8b1820ebfb6532ad6e454099746bfb6075
+[ -d devp2p ] || git clone --filter=blob:none https://github.com/ethereum/devp2p.git
+git -C devp2p checkout 9a2eb4d5b9f652063eb28e55753fb877a311e07d
+[ -d execution-apis ] || git clone --filter=blob:none https://github.com/ethereum/execution-apis.git
+git -C execution-apis checkout ea956d3f4e433b6896d5d7b23fd0e6f96aef424c
+[ -d ERCs ] || git clone --filter=blob:none https://github.com/ethereum/ERCs.git
+git -C ERCs checkout 5e3b94f9487900962002d7daa7b3310e799a78e3
+```
+
+## Công cụ chạy ví dụ
+
+Đặt ở `../../ethereum-tools/` (khoảng 2,5 GB). Chạy `source env.sh` trong thư mục đó trước khi dùng.
+
+| Công cụ | Phiên bản | Nguồn |
+|---|---|---|
+| Go | 1.26.12 | go.dev, đã kiểm SHA-256 |
+| solc | 0.9.0+commit.e1c1dafd, mặc định `osaka` | binaries.soliditylang.org, đã kiểm SHA-256 |
+| geth, abigen, evm | 1.17.11 | build từ commit `go-ethereum` trong bảng trên |
+
+## Khi cập nhật
+
+Nếu chạy `git pull` ở repo nào thì sửa lại commit và ngày trong bảng, rồi kiểm tra lại các trích dẫn lấy từ repo đó.

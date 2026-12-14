@@ -1,0 +1,5 @@
+chuyển ETH                       giới hạn nhỏ nhất  21000, EstimateGas  21000, biên nhận  21000, trạng thái 1
+chuyển 70 token                  giới hạn nhỏ nhất  51498, EstimateGas  51891, biên nhận  51498, trạng thái 1
+xóa 5 slot                       giới hạn nhỏ nhất  46300, EstimateGas  46673, biên nhận  37040, trạng thái 1
+xóa 5 slot, 1000 byte thừa       giới hạn nhỏ nhất  62300, EstimateGas  62765, biên nhận  61050, trạng thái 1
+gọi hợp đồng con cần 50015 gas   giới hạn nhỏ nhất  74435, EstimateGas  74531, biên nhận  73656, trạng thái 1

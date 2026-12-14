@@ -1,0 +1,4 @@
+bỏ lệnh xóa đơn: TestBuyRejects TestBuyRejects/mua_hai_lần
+bỏ kiểm tra số tiền: TestBuyRejects TestBuyRejects/trả_thiếu TestBuyRejects/không_trả
+phần người bán làm tròn riêng: TestFeeSplit
+bỏ onlyOwner của setPaused: KHÔNG PHÁT HIỆN

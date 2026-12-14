@@ -1,0 +1,48 @@
+header: 23 trường, 643 byte; slot 2 ; gas đã dùng 195840
+hash danh sách trong header 0xb5282caa7e4ad89239faef94b5ad9113e3e9601f440f1bb82b27ba8fbb701cb1
+danh sách: 10 tài khoản, 536 byte RLP; keccak khớp: true
+0x00000961Ef480Eb55e80D19ad83579A64c007002 WithdrawalQueue
+    chỉ đọc slot 0x0
+    chỉ đọc slot 0x1
+    chỉ đọc slot 0x2
+    chỉ đọc slot 0x3
+0x000064D678505ad48F8cCb093BC65613800E8282 BuilderExit
+    chỉ đọc slot 0x0
+    chỉ đọc slot 0x1
+    chỉ đọc slot 0x2
+    chỉ đọc slot 0x3
+0x0000BBdDc7CE488642fb579F8B00f3a590007251 ConsolidationQueue
+    chỉ đọc slot 0x0
+    chỉ đọc slot 0x1
+    chỉ đọc slot 0x2
+    chỉ đọc slot 0x3
+0x0000bFF46984e3725691FA540a8C7589300D8282 BuilderDeposit
+    chỉ đọc slot 0x0
+    chỉ đọc slot 0x1
+    chỉ đọc slot 0x2
+    chỉ đọc slot 0x3
+0x0000F90827F1C53a10cb7A02335B175320002935 HistoryStorage
+    ghi slot 0x1: [0] -> 0x51e22fdd...
+0x000F3df6D732807Ef1319fB7B8bB8522d0Beac02 BeaconRoots
+    ghi slot 0x14: [0] -> 0x14
+    chỉ đọc slot 0x2013
+0x72665d3e94Cb4f374b7728F1ab21A3115C4D50Eb Token
+    ghi slot 0x458e90c3...: [2] -> 0x14
+    ghi slot 0xa667ca84...: [1] -> 0x1e
+    ghi slot 0xdd42ad56...: [1] -> 0x3ca [2] -> 0x3b6
+0x9d8A62f656a8d1615C1294fd71e9CFb3E4855A4F Alice
+    số dư [1] -> 99997743049407908200
+    số dư [2] -> 99997634090818271248
+    số dư [3] -> 99997617830422427241
+    nonce [1] -> 2
+    nonce [2] -> 3
+    nonce [3] -> 4
+0xb595B18c88b1f651cA387489067f855b5C8E6720 Bob
+    số dư [3] -> 100000000000000000007
+0xfEE0000000000000000000000000000000000000 người nhận phí
+    số dư [1] -> 2595566
+    số dư [2] -> 2736284
+    số dư [3] -> 2757284
+khối nguyên vẹn: <nil>
+sửa danh sách, giữ header: access list hash mismatch, computed: 07302766ec27a59edc7e7fdfd205692b69ae0dd40ca3a5eaee232ad816eec377, remote: b5282caa7e4ad89239faef94b5ad9113e3e9601f440f1bb82b27ba8fbb701cb1
+bỏ một tài khoản, cập nhật header: access list hash mismatch, local: b5282caa7e4ad89239faef94b5ad9113e3e9601f440f1bb82b27ba8fbb701cb1, remote: aa9bd880467407156ed9f42e71d1bac99b9ba3349e47e96482d7bee30b6a09cd

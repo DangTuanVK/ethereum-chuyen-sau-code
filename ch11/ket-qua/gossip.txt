@@ -1,0 +1,12 @@
+8000 nút, bản tin 100 KB, mỗi nút gửi 25 Mbit/s, độ trễ cạnh trung bình 100 ms
+bậc  3: 50% nút 1.18 s, 95% 1.39 s, 99% 1.46 s; 15 bước; mỗi nút nhận 1.92 bản
+bậc  4: 50% nút 1.03 s, 95% 1.20 s, 99% 1.25 s; 12 bước; mỗi nút nhận 2.56 bản
+bậc  6: 50% nút 0.96 s, 95% 1.11 s, 99% 1.15 s; 10 bước; mỗi nút nhận 3.79 bản
+bậc  8: 50% nút 0.90 s, 95% 1.05 s, 99% 1.09 s; 10 bước; mỗi nút nhận 5.06 bản
+bậc 12: 50% nút 0.91 s, 95% 1.06 s, 99% 1.11 s; 11 bước; mỗi nút nhận 7.55 bản
+bậc 25: 50% nút 0.92 s, 95% 1.09 s, 99% 1.14 s; 11 bước; mỗi nút nhận 15.72 bản
+bậc 50: 50% nút 0.98 s, 95% 1.19 s, 99% 1.24 s; 11 bước; mỗi nút nhận 31.50 bản
+số bước lý thuyết log(N)/log(D-1):
+  D = 4: 8.2
+  D = 8: 4.6
+  D = 50: 2.3

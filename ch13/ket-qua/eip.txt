@@ -1,0 +1,48 @@
+không có trường type: 365 Counter({'Moved': 365})
+số EIP trong kho: 990
+                   Draft    Review Last Call     Final    Living  Stagnant Withdrawn     Moved
+Core                 147         5        22        81         0       181        29         0
+ERC                    0         0         0         0         0         0         0       365
+Informational          5         2         3         6         1         6         1         0
+Interface              6         0         2        17         0        34         1         0
+Meta                   3         1         2        20         2        12         3         0
+Networking            10         0         5        14         0         2         2         0
+tổng                 171         8        34       138         3       235        36       365
+2780 | Last Call | 2020-07-11 | Resource-Based Intrinsic Transaction Gas
+7495 | Last Call | 2023-08-18 | SSZ ProgressiveContainer
+7688 | Last Call | 2024-04-15 | Forward Compatible Consensus Data Structures
+7708 | Last Call | 2024-05-17 | ETH Transfers Emit a Log
+7732 | Last Call | 2024-06-28 | Enshrined Proposer-Builder Separation
+7778 | Last Call | 2024-10-01 | Block Gas Accounting without Refunds
+7843 | Last Call | 2024-12-06 | SLOTNUM Opcode
+7916 | Last Call | 2025-03-24 | SSZ ProgressiveList
+7928 | Last Call | 2025-03-31 | Block-Level Access Lists
+7954 | Last Call | 2025-06-09 | Increase Maximum Contract Size
+7976 | Last Call | 2025-06-18 | Increase Calldata Floor Cost
+7981 | Last Call | 2024-12-27 | Increase Access List Cost
+7997 | Last Call | 2025-08-03 | Deterministic Factory Contract
+8024 | Last Call | 2025-08-16 | Backward Compatible SWAPN, DUPN, EXCHANGE
+8037 | Last Call | 2025-10-01 | State Creation Gas Cost Increase
+8038 | Last Call | 2025-10-03 | State-Access Gas Cost Update
+8045 | Last Call | 2025-10-16 | Exclude Slashed Validators from Proposing
+8061 | Last Call | 2025-10-17 | Increase Exit and Consolidation Churn
+8246 | Last Call | 2026-05-01 | Remove SELFDESTRUCT Burn
+8282 | Last Call | 2026-05-22 | Builder Execution Requests
+7975 | Last Call | 2025-06-16 | eth/70 - Partial Block Receipt Lists
+8070 | Last Call | 2025-10-29 | eth/72 - Sparse Blobpool
+8136 | Last Call | 2025-01-23 | Cell-Level Deltas for Data Column Broadcast
+8159 | Last Call | 2026-02-12 | eth/71 - Block Access List Exchange
+8189 | Last Call | 2026-03-06 | snap/2 - BAL-Based State Healing
+7904 | Last Call | 2025-02-05 | Compute Gas Cost Analysis
+8261 | Last Call | 2026-05-11 | Gas Limit Schedule
+7805 | Draft | 2024-11-01 | Fork-choice enforced Inclusion Lists (FOCIL)
+7864 | Draft | 2025-01-20 | Ethereum state using a unified binary tree
+8141 | Draft | 2026-01-29 | Frame Transaction
+7939 | Final | 2025-04-28 | Count leading zeros (CLZ) opcode
+7773 | Last Call | 2024-09-26 | Hardfork Meta - Glamsterdam
+8081 | Draft | 2025-11-11 | Hardfork Meta - Hegotá
+7723 | Last Call | 2024-06-12 | Network Upgrade Inclusion Stages
+London: 5 EIP, từ khi tạo tới khi kích hoạt: ngắn nhất 91, trung vị 142, dài nhất 845 ngày
+Cancun: 9 EIP, từ khi tạo tới khi kích hoạt: ngắn nhất 184, trung vị 354, dài nhất 2098 ngày
+Prague: 10 EIP, từ khi tạo tới khi kích hoạt: ngắn nhất 365, trung vị 616.0, dài nhất 1902 ngày
+Osaka: 9 EIP, từ khi tạo tới khi kích hoạt: ngắn nhất 190, trung vị 254, dài nhất 691 ngày

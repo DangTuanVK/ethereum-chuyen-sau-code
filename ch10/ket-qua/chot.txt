@@ -1,0 +1,16 @@
+bình thường:
+  cuối epoch 2: đích epoch 1 true  đích epoch 2 true  | biện minh 2, chốt 0
+  cuối epoch 3: đích epoch 2 true  đích epoch 3 true  | biện minh 3, chốt 2
+  cuối epoch 4: đích epoch 3 true  đích epoch 4 true  | biện minh 4, chốt 3
+  cuối epoch 5: đích epoch 4 true  đích epoch 5 true  | biện minh 5, chốt 4
+phiếu đến muộn, chỉ đủ sau một epoch:
+  cuối epoch 2: đích epoch 1 true  đích epoch 2 false | biện minh 1, chốt 0
+  cuối epoch 3: đích epoch 2 true  đích epoch 3 false | biện minh 2, chốt 0
+  cuối epoch 4: đích epoch 3 true  đích epoch 4 false | biện minh 3, chốt 1
+  cuối epoch 5: đích epoch 4 true  đích epoch 5 false | biện minh 4, chốt 2
+mất hai epoch:
+  cuối epoch 2: đích epoch 1 true  đích epoch 2 true  | biện minh 2, chốt 0
+  cuối epoch 3: đích epoch 2 true  đích epoch 3 false | biện minh 2, chốt 0
+  cuối epoch 4: đích epoch 3 false đích epoch 4 false | biện minh 2, chốt 0
+  cuối epoch 5: đích epoch 4 false đích epoch 5 true  | biện minh 5, chốt 0
+  cuối epoch 6: đích epoch 5 true  đích epoch 6 true  | biện minh 6, chốt 5

@@ -1,0 +1,13 @@
+giao dịch   0xa95681f67a48676224fe8aec7a9bf56f19c0b4d6099885dba63a0193b8485724
+loại/nonce  2 19661
+từ          0x3230fb3453D1522a64603516C84d6E6C00C3838e
+hợp đồng    0x57e114B691Db790C35207b2e685D4A43181e6061
+người nhận  0x0D48D1012B33500F7fBd0C620884c2b79B3387C1
+lượng token 59550205923350000000000
+gas         giới hạn 300000 đã dùng 34329
+giá (wei)   base fee 59581183 thực trả 5559581183
+khối        26618941 vị trí 0 lúc 04:28:35
+hash khối   0x44029bf6cab571797ab73cd400c74d29d0dcc0fd654cc27fe05d03413a1281fb
+slot/epoch  15859341 495604 vị trí trong epoch 13
+safe        lúc 04:42:08 (sau 813 giây), mốc ở khối 26618960, vẫn cùng hash: true
+finalized   lúc 04:48:29 (sau 1194 giây), mốc ở khối 26618960, vẫn cùng hash: true

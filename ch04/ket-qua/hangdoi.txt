@@ -1,0 +1,10 @@
+nonce kế tiếp                      nonce 0, phí 1/10 gwei: nhận [chạy được 1, chờ 0]
+bỏ cách một nonce                  nonce 2, phí 1/10 gwei: nhận [chạy được 1, chờ 1]
+lấp chỗ trống                      nonce 1, phí 1/10 gwei: nhận [chạy được 3, chờ 0]
+thay thế, chỉ tăng 9%              nonce 1, phí 1.09/10.9 gwei: replacement transaction underpriced [chạy được 3, chờ 0]
+thay thế, chỉ tăng phí ưu tiên     nonce 1, phí 2/10 gwei: replacement transaction underpriced [chạy được 3, chờ 0]
+thay thế, tăng cả hai mức 10%      nonce 1, phí 1.1/11 gwei: nhận [chạy được 3, chờ 0]
+phí ưu tiên lớn hơn phí tối đa     nonce 3, phí 3/2 gwei: max priority fee per gas higher than max fee per gas [chạy được 3, chờ 0]
+gas dưới mức nội tại               nonce 3, phí 1/10 gwei: intrinsic gas too low: have 20999, want 21000 [chạy được 3, chờ 0]
+gas trên trần EIP-7825             nonce 3, phí 1/10 gwei: transaction gas limit too high (cap: 16777216, tx: 16777217) [chạy được 3, chờ 0]
+danh sách chạy được: 3 giao dịch; base fee 875000000

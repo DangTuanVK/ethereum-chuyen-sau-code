@@ -1,0 +1,17 @@
+đúng chuẩn             direct  thành công, trả về 32 byte = 1
+đúng chuẩn             safe    thành công, trả về 0 byte
+không trả về gì        direct  hoàn tác, dữ liệu 0x
+không trả về gì        safe    thành công, trả về 0 byte
+trả về false           direct  thành công, trả về 32 byte = 0
+trả về false           safe    hoàn tác, dữ liệu 0x3204506f
+địa chỉ không có mã    direct  hoàn tác, dữ liệu 0x
+địa chỉ không có mã    safe    hoàn tác, dữ liệu 0x3204506f
+== ERC-721
+Alice tạo số 1                     gas  68112, nội tại 21204, khung trừ hoàn  46908, 4 chủ đề, trạng thái 1
+Alice tạo số 2                     gas  51012, nội tại 21204, khung trừ hoàn  29808, 4 chủ đề, trạng thái 1
+chuyển số 1 cho Bob (lần đầu)      gas  59567, nội tại 21940, khung trừ hoàn  37627, 4 chủ đề, trạng thái 1
+Alice cho phép Bob lấy số 2        gas  48236, nội tại 21572, khung trừ hoàn  26664, 4 chủ đề, trạng thái 1
+Bob lấy số 2                       gas  36371, nội tại 21940, khung trừ hoàn  14431, 4 chủ đề, trạng thái 1
+chủ số 2: true
+== thứ tự kế thừa: Cuoi > Phai > Trai > Goc
+kết quả trả về 96 byte: 0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000001843756f69203e2050686169203e2054726169203e20476f630000000000000000

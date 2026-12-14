@@ -1,0 +1,25 @@
+== giữ lại khối: khối trung thực bị loại (tỷ lệ phiếu của kẻ tấn công, số slot liên tiếp)
+beta  5%:  k=1 bị loại/giữ được  k=2 bị loại/giữ được  k=3 bị loại/giữ được  k=4 bị loại/giữ được  k=5 bị loại/giữ được  k=6 bị loại/giữ được  k=7 bị loại/giữ được  k=8 bị loại/giữ được  (không boost / boost 40%)
+beta 10%:  k=1 bị loại/giữ được  k=2 bị loại/giữ được  k=3 bị loại/giữ được  k=4 bị loại/giữ được  k=5 bị loại/bị loại  k=6 bị loại/bị loại  k=7 bị loại/bị loại  k=8 bị loại/bị loại  (không boost / boost 40%)
+beta 20%:  k=1 bị loại/giữ được  k=2 bị loại/giữ được  k=3 bị loại/bị loại  k=4 bị loại/bị loại  k=5 bị loại/bị loại  k=6 bị loại/bị loại  k=7 bị loại/bị loại  k=8 bị loại/bị loại  (không boost / boost 40%)
+beta 30%:  k=1 bị loại/giữ được  k=2 bị loại/bị loại  k=3 bị loại/bị loại  k=4 bị loại/bị loại  k=5 bị loại/bị loại  k=6 bị loại/bị loại  k=7 bị loại/bị loại  k=8 bị loại/bị loại  (không boost / boost 40%)
+== tấn công cân bằng: số slot kéo dài, 2001 lần chạy, dừng ở 7200 slot
+beta  0.5%, boost 0.0: trung vị     2, phân vị 90%    21
+beta  0.5%, boost 0.4: trung vị     1, phân vị 90%     1
+beta  1.0%, boost 0.0: trung vị  7200, phân vị 90%  7200
+beta  1.0%, boost 0.4: trung vị     1, phân vị 90%     1
+beta  5.0%, boost 0.0: trung vị  7200, phân vị 90%  7200
+beta  5.0%, boost 0.4: trung vị     1, phân vị 90%     1
+beta 10.0%, boost 0.0: trung vị  7200, phân vị 90%  7200
+beta 10.0%, boost 0.4: trung vị     1, phân vị 90%     1
+beta 20.0%, boost 0.0: trung vị  7200, phân vị 90%  7200
+beta 20.0%, boost 0.4: trung vị     1, phân vị 90%     2
+beta 30.0%, boost 0.0: trung vị  7200, phân vị 90%  7200
+beta 30.0%, boost 0.4: trung vị     1, phân vị 90%     2
+== chu kỳ chủ quan yếu (epoch, ngày)
+T =   1048576 ETH: hạn mức  128,  665 epoch, 3.0 ngày
+T =   4194304 ETH: hạn mức  128, 1894 epoch, 8.4 ngày
+T =   8388608 ETH: hạn mức  128, 3532 epoch, 15.7 ngày
+T =  33554432 ETH: hạn mức  512, 3532 epoch, 15.7 ngày
+T =  44372860 ETH: hạn mức  677, 3533 epoch, 15.7 ngày
+T = 100000000 ETH: hạn mức 1525, 3534 epoch, 15.7 ngày

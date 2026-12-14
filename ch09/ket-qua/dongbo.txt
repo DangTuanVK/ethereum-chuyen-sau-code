@@ -1,0 +1,3 @@
+slot 15861275: 494/512 thành viên ký gốc của khối trước 0x8640df4edc191ae6...
+chữ ký gộp hợp lệ: true (1.6 ms)
+dùng khóa của cả 512 thành viên: false

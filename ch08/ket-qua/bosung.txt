@@ -1,0 +1,45 @@
+== định giá tức thời: sàn 100 ETH và 100000 token, bên cho vay có 1000 ETH
+vay nhanh  50 ETH: lỗi execution reverted, thế chấp 0 ETH token, nợ 0 ETH, Carol lãi 0 ETH (công thức không phí: -12.5)
+vay nhanh 100 ETH: lỗi execution reverted, thế chấp 0 ETH token, nợ 0 ETH, Carol lãi 0 ETH (công thức không phí: 0.0)
+vay nhanh 110 ETH: lỗi <nil>, thế chấp 52306.004674012 ETH token, nợ 115.1535 ETH, Carol lãi 5.1535 ETH (công thức không phí: 5.5)
+CALL Carol -> DayGia: attack(address,uint256)
+  CALL DayGia -> VayNhanh: loan(uint256)
+    CALL VayNhanh -> DayGia: onLoan(), 150 ETH
+      CALL DayGia -> San: buy(uint256), 150 ETH
+        STATICCALL San -> Token: balanceOf(address)
+        CALL San -> Token: transfer(address,uint256)
+      CALL DayGia -> Token: approve(address,uint256)
+      CALL DayGia -> ChoVay: deposit(uint256)
+        CALL ChoVay -> Token: transferFrom(address,address,uint256)
+      STATICCALL DayGia -> ChoVay: limit(address)
+        STATICCALL ChoVay -> San: reserves()
+          STATICCALL San -> Token: balanceOf(address)
+      CALL DayGia -> ChoVay: borrow(uint256)
+        STATICCALL ChoVay -> San: reserves()
+          STATICCALL San -> Token: balanceOf(address)
+        CALL ChoVay -> DayGia: nhận ETH, 186.9375 ETH
+      CALL DayGia -> VayNhanh: nhận ETH, 150 ETH
+  CALL DayGia -> Carol: nhận ETH, 36.9375 ETH
+vay nhanh 150 ETH: lỗi <nil>, thế chấp 59927.870166299 ETH token, nợ 186.9375 ETH, Carol lãi 36.9375 ETH (công thức không phí: 37.5)
+vay nhanh 200 ETH: lỗi <nil>, thế chấp 66599.866399466 ETH token, nợ 299.1 ETH, Carol lãi 99.1 ETH (công thức không phí: 100.0)
+vay nhanh 300 ETH: lỗi <nil>, thế chấp 74943.623152092 ETH token, nợ 598.2 ETH, Carol lãi 298.2 ETH (công thức không phí: 300.0)
+== chữ ký biến đổi
+đánh dấu theo thông điệp = false: lần 1 <nil>; cùng chữ ký execution reverted; (r, n-s) <nil>; quỹ còn 3 ETH
+  s  = 278d9302d676ee2077d786a8afba787697d670447bce8ae0cd9b480e5639c4f9, v = 28
+  s' = d8726cfd298911df882879575045878822d86ca2337a155af237167e79fc7c48, v = 27
+  s <= n/2: true
+đánh dấu theo thông điệp = true: lần 1 <nil>; cùng chữ ký execution reverted; (r, n-s) execution reverted; quỹ còn 4 ETH
+== tái nhập qua hàm chỉ đọc
+Carol gửi  5 ETH: thanh lý trực tiếp execution reverted; tấn công execution reverted; giá đọc giữa chừng 0 ETH; lãi 0 ETH
+Carol gửi 10 ETH: thanh lý trực tiếp execution reverted; tấn công execution reverted; giá đọc giữa chừng 0 ETH; lãi 0 ETH
+Carol gửi 20 ETH: thanh lý trực tiếp execution reverted; tấn công <nil>; giá đọc giữa chừng 0.6 ETH; lãi 5 ETH
+Carol gửi 30 ETH: thanh lý trực tiếp execution reverted; tấn công <nil>; giá đọc giữa chừng 0.5 ETH; lãi 5 ETH
+Carol gửi 60 ETH: thanh lý trực tiếp execution reverted; tấn công <nil>; giá đọc giữa chừng 0.333333333 ETH; lãi 5 ETH
+== ép gửi ETH
+gửi thẳng 1 wei: execution reverted
+sau SELFDESTRUCT 1 wei, số dư 3000000000000000001 wei
+lượt 4: <nil>, số dư 4000000000000000001, người thắng 00000000
+lượt 5: <nil>, số dư 5000000000000000001, người thắng 00000000
+lượt 6: <nil>, số dư 6000000000000000001, người thắng 00000000
+lượt 7: execution reverted, số dư 6000000000000000001, người thắng 00000000
+lượt 8: execution reverted, số dư 6000000000000000001, người thắng 00000000

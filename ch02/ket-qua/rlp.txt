@@ -1,0 +1,11 @@
+("cat", (), 1024, 15) -> c983636174c08204000f, khớp Geth: true
+chuỗi     0 byte: phần đầu 80, khớp Geth: true
+chuỗi    55 byte: phần đầu b7, khớp Geth: true
+chuỗi    56 byte: phần đầu b838, khớp Geth: true
+chuỗi  1024 byte: phần đầu b90400, khớp Geth: true
+chuỗi 70000 byte: phần đầu ba011170, khớp Geth: true
+giải mã: 4 phần tử, dư 0 byte, lỗi <nil>, mã hóa lại khớp: true
+8105: ta RLP không hợp lệ; Geth: rlp: non-canonical size information for []uint8
+b803010203: ta RLP không hợp lệ; Geth: rlp: non-canonical size information for []uint8
+830102: ta RLP không hợp lệ; Geth: rlp: value size exceeds available input length
+b8: ta RLP không hợp lệ; Geth: rlp: value size exceeds available input length

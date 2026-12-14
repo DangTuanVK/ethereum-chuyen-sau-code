@@ -1,0 +1,4 @@
+khối 26618941: 61 giao dịch, 16 withdrawals
+gốc giao dịch  2485d90e0413ad64ab3cf6df25ad7e67564b9324258d83140979ebc7163466f6 khớp true (66 nút được băm, 28872 byte)
+gốc biên nhận  1fe30b82c19b878b6e393459a21f867eb150bec1bb9c47f95ff63ef89410b1b3 khớp true
+gốc withdrawals 3b67a84904d0f1fa73e8a99add57ca0493b1412c1cc42e2f1b120611993da76c khớp true

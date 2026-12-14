@@ -1,0 +1,27 @@
+== 1. Khóa ngẫu nhiên: 1 <= d < n: true; địa chỉ có 20 byte (đổi ở mỗi lần chạy)
+== 2. BIP-39
+entropy 00000000000000000000000000000000
+  cụm từ: abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about
+  khớp véc-tơ: true; hạt giống (mật khẩu phụ TREZOR) khớp: true
+entropy 7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f7f
+  cụm từ: legal winner thank year wave sausage worth useful legal winner thank yellow
+  khớp véc-tơ: true; hạt giống (mật khẩu phụ TREZOR) khớp: true
+  entropy 7f...7f: SHA-256 bắt đầu bằng 87dc, 4 bit kiểm tra là 1000
+  nhóm 1: 01111111011 = 1019 -> legal
+  nhóm 2: 11111011111 = 2015 -> winner
+  nhóm 12: 7 bit cuối của entropy nối 4 bit kiểm tra = 11111111000 = 2040 -> yellow
+== 3. BIP-32, véc-tơ kiểm thử 1 (hạt giống 000102...0f)
+m       khóa e8f32e72..., mã chuỗi 873dff81..., khớp chuỗi xprv của BIP-32: true
+m/0'    khóa edb2e14f..., mã chuỗi 47fdacbd..., khớp chuỗi xprv của BIP-32: true
+m/0'/1  khóa 3c6cb8d0..., mã chuỗi 2a785763..., khớp chuỗi xprv của BIP-32: true
+== 4. m/44'/60'/0'/0/i từ cụm từ legal winner ... yellow, không mật khẩu phụ
+hạt giống 878386efb788... (64 byte); khóa gốc 7e56ecf5..., mã chuỗi 598b4595...
+i = 0: khóa bí mật 33fa40f8..., địa chỉ 0x58A57ed9d8d624cBD12e2C467D34787555bB1b25
+i = 1: khóa bí mật 5e4f6a62..., địa chỉ 0x0D3eB21b6b21833A4939Cfff4810E9AE0758e12C
+i = 2: khóa bí mật d4650737..., địa chỉ 0xe42f4612e154153B68e241e8FDe337e0c4dD6bBD
+khóa cha m/44'/60'/0'/0 tính ngược từ khóa con 0 và (khóa công khai, mã chuỗi) của cha: khớp true
+mật khẩu phụ "a", i = 0: địa chỉ 0x6BDC47B5B4F382B929e3ef16CC99a101c851ddd1
+== 5. Tệp lưu khóa (keystore) của Geth
+nhẹ   N = 2^12, r = 8, p = 6: mã hóa   58 ms, giải mã   55 ms; khôi phục đúng khóa: true; mật khẩu sai: could not decrypt key with given password
+  {"cipher":"aes-128-ctr","ciphertext":"095a48ea...","cipherparams":{"iv":"3960c88e..."},"kdf":"scrypt","kdfparams":{"dklen":32,"n":4096,"p":6,"r":8,"salt":"8b2254c8..."},"mac":"0f51d8d5..."}
+chuẩn N = 2^18, r = 8, p = 1: mã hóa  729 ms, giải mã  724 ms; khôi phục đúng khóa: true; mật khẩu sai: could not decrypt key with given password

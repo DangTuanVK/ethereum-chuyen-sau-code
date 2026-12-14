@@ -1,0 +1,25 @@
+== gộp biến (ghi lần đầu, sau đó ghi lại)
+packed, lần đầu          khung  22482, nội tại  21204, sàn  21510, biên nhận  43686
+unpacked, lần đầu        khung  44554, nội tại  21204, sàn  21510, biên nhận  65758
+packed, ghi lại          khung   5382, nội tại  21204, sàn  21510, biên nhận  26586
+unpacked, ghi lại        khung  10354, nội tại  21204, sàn  21510, biên nhận  31558
+== cộng mảng 100 phần tử
+sumMemory                khung  26852, nội tại  35344, sàn  56860, biên nhận  62196
+sumCalldata              khung  18242, nội tại  35344, sàn  56860, biên nhận  56860
+sumUnchecked             khung  12021, nội tại  35344, sàn  56860, biên nhận  56860
+addEach (slot = 0)       khung  61343, nội tại  35344, sàn  56860, biên nhận  96687
+addEach (slot khác 0)    khung  44243, nội tại  35344, sàn  56860, biên nhận  79587
+addOnce (slot khác 0)    khung  23193, nội tại  35344, sàn  56860, biên nhận  58537
+== dữ liệu lỗi
+require, chuỗi           132 byte, 08c379a0 gas thực thi  440, UnpackRevert "x must be greater than one hundred" <nil>
+require, lỗi tùy biến     36 byte, 42128ec3 gas thực thi  364, UnpackRevert "" invalid data for unpacking
+require, không lý do       0 byte,          gas thực thi  306, UnpackRevert "" invalid data for unpacking
+assert                    36 byte, 4e487b71 gas thực thi  363, UnpackRevert "assert(false)" <nil>
+trừ ra số âm              36 byte, 4e487b71 gas thực thi  354, UnpackRevert "arithmetic underflow or overflow" <nil>
+chỉ số vượt mảng          36 byte, 4e487b71 gas thực thi  422, UnpackRevert "out-of-bounds access of an array or bytesN" <nil>
+== mức tối ưu của Token.sol
+                                       mã  2621 byte, triển khai  670729, chuyển lần đầu 52255, lần sau 35155
+--optimize --optimize-runs 1           mã  1293 byte, triển khai  381282, chuyển lần đầu 51564, lần sau 34464
+--optimize                             mã  1308 byte, triển khai  384522, chuyển lần đầu 51498, lần sau 34398
+--optimize --optimize-runs 1000000     mã  1577 byte, triển khai  441163, chuyển lần đầu 51416, lần sau 34316
+--optimize --via-ir                    mã  1151 byte, triển khai  350529, chuyển lần đầu 51227, lần sau 34127

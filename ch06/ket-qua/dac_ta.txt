@@ -1,0 +1,13 @@
+gốc trạng thái nguyên thủy khớp
+khối 1 hợp lệ theo đặc tả, hash 3d2793530e0baa5ee9342ed9b87b321442d9254336f579365abde6c077477665
+tăng gas_used 1 đơn vị           InvalidBlock tại state_transition: raise InvalidBlock( 96803 != 96804
+đổi state_root                   InvalidBlock tại state_transition: raise InvalidBlock 
+đổi receipt_root                 InvalidBlock tại state_transition: raise InvalidBlock 
+base fee tăng 1 wei              InvalidBlock tại validate_header: raise InvalidBlock 
+dấu thời gian bằng khối cha      InvalidBlock tại validate_header: raise InvalidBlock 
+gas_limit tăng 1/1024            InvalidBlock tại calculate_base_fee_per_gas: raise InvalidBlock 
+đổi chỗ hai giao dịch            InvalidBlock tại state_transition: raise InvalidBlock 
+bỏ withdrawal                    InvalidBlock tại state_transition: raise InvalidBlock 
+đổi người nhận phí               InvalidBlock tại state_transition: raise InvalidBlock 
+đổi extra_data                   chấp nhận, hash mới 0e76f70f276975c4
+khối 2 hợp lệ theo đặc tả, hash c3731c08f750ae8fb69ef1d4894c3fd00b7b797e530eeeccaf766586c31111c8

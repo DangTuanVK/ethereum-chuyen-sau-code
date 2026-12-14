@@ -1,0 +1,15 @@
+== chuỗi ghi trên một slot đã được đọc, gốc v0
+[1 2 1]: gas các lần ghi  3000, bộ đếm  2800, hiệu   200 <nil>
+[1 0 1]: gas các lần ghi  3000, bộ đếm  2800, hiệu   200 <nil>
+[1 2 0 3 1]: gas các lần ghi  3200, bộ đếm  2800, hiệu   400 <nil>
+[0 1 2 0]: gas các lần ghi 20200, bộ đếm 19900, hiệu   300 <nil>
+[1 2 1 2 1]: gas các lần ghi  6000, bộ đếm  5600, hiệu   400 <nil>
+[1 2 0]: gas các lần ghi  3000, bộ đếm  4800, hiệu -1800 <nil>
+== giới hạn gas: số khối để tăng từ 60 triệu
+61000000 17 khối, 0.056666666666666664 giờ
+90000000 416 khối, 1.3866666666666667 giờ
+120000000 711 khối, 2.37 giờ
+== requests_hash
+rỗng   0xe3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+bỏ qua 0xe3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
+một yêu cầu 0xfab2f777d6e196f334fb27495aa31c6fe5a2158af402f065ff5406eceb604aef true

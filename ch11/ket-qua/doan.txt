@@ -1,0 +1,7 @@
+20000 tài khoản, gốc 0x79743408b6
+đoạn     1 tài khoản: dữ liệu     110 byte, bằng chứng 1986 byte (5 nút), hợp lệ: true, còn tài khoản phía sau: true; bằng chứng riêng từng tài khoản khoảng 1986 byte
+đoạn   100 tài khoản: dữ liệu   11000 byte, bằng chứng 2843 byte (8 nút), hợp lệ: true, còn tài khoản phía sau: true; bằng chứng riêng từng tài khoản khoảng 192900 byte
+  bỏ bớt một tài khoản ở giữa: true
+  sửa một giá trị: true
+đoạn  1000 tài khoản: dữ liệu  109994 byte, bằng chứng 3329 byte (10 nút), hợp lệ: true, còn tài khoản phía sau: true; bằng chứng riêng từng tài khoản khoảng 1929000 byte
+đoạn 10000 tài khoản: dữ liệu 1099930 byte, bằng chứng 3361 byte (10 nút), hợp lệ: true, còn tài khoản phía sau: true; bằng chứng riêng từng tài khoản khoảng 19290000 byte

@@ -1,0 +1,46 @@
+# Chạy trong code/ (Geth v1.17.11). Hai lệnh, vì cờ -lan dùng chung cho mọi -ham.
+#
+# Lệnh 1: từ lệnh Commit tới StateDB.AddLog.
+# go run ./thuchanh/vet -ham 'core/state.(*StateDB).AddLog' -lan 15 ./ch07/nhatky
+# Số thứ tự lần gọi của AddLog thay đổi giữa các lần chạy (ước lượng gas, dựng khối và
+# goroutine nạp trước cũng gọi AddLog); nếu khung 1 không phải nhatky/main.go:66 thì thử
+# các giá trị -lan từ 13 tới 17.
+theo dõi core/state.(*StateDB).AddLog tại core/state/statedb.go:251
+
+Ngăn xếp tại core/state.(*StateDB).AddLog (từ ngoài vào trong):
+ 1. main.main                                                  nhatky/main.go:66
+ 2. ethclient/simulated.(*Backend).Commit                      ethclient/simulated/backend.go:172
+ 3. eth/catalyst.(*SimulatedBeacon).Commit                     eth/catalyst/simulated_beacon.go:365
+ 4. eth/catalyst.(*SimulatedBeacon).sealBlock                  eth/catalyst/simulated_beacon.go:298
+ 5. eth/catalyst.(*ConsensusAPI).newPayload                    eth/catalyst/api.go:1058
+ 6. core.(*BlockChain).InsertBlockWithoutSetHead               core/blockchain.go:2891
+ 7. core.(*BlockChain).insertChain                             core/blockchain.go:2105
+ 8. core.(*BlockChain).ProcessBlock                            core/blockchain.go:2415
+ 9. core.(*StateProcessor).Process                             core/state_processor.go:132
+10. core.applyTransactionWithEVM                               core/state_processor.go:292
+11. core.ApplyMessage                                          core/state_transition.go:406
+12. core.(*stateTransition).execute                            core/state_transition.go:777
+13. core.(*stateTransition).executeCall                        core/state_transition.go:935
+14. core/vm.(*EVM).Call                                        core/vm/evm.go:322
+15. core/vm.(*EVM).Run                                         core/vm/interpreter.go:136
+16. core/vm.(*EVM).execUntraced                                core/vm/interpreter_gen.go:838
+17. core/vm.newFrontierInstructionSet.makeLog.func7            core/vm/instructions.go:1116
+18. core/state.(*StateDB).AddLog                               core/state/statedb.go:251
+
+# Lệnh 2: nơi phát nhật ký và nơi nhận, của cùng lệnh Commit ở dòng 66.
+# go run ./thuchanh/vet -ham 'core.(*BlockChain).SetCanonical' \
+#   -ham 'eth/filters.(*EventSystem).handleLogs' -lan 5 ./ch07/nhatky
+theo dõi core.(*BlockChain).SetCanonical tại core/blockchain.go:2898
+theo dõi eth/filters.(*EventSystem).handleLogs tại eth/filters/filter_system.go:435
+
+Ngăn xếp tại core.(*BlockChain).SetCanonical (từ ngoài vào trong):
+ 1. main.main                                                  nhatky/main.go:66
+ 2. ethclient/simulated.(*Backend).Commit                      ethclient/simulated/backend.go:172
+ 3. eth/catalyst.(*SimulatedBeacon).Commit                     eth/catalyst/simulated_beacon.go:365
+ 4. eth/catalyst.(*SimulatedBeacon).sealBlock                  eth/catalyst/simulated_beacon.go:312
+ 5. eth/catalyst.(*ConsensusAPI).forkchoiceUpdated             eth/catalyst/api.go:357
+ 6. core.(*BlockChain).SetCanonical                            core/blockchain.go:2898
+
+Ngăn xếp tại eth/filters.(*EventSystem).handleLogs (từ ngoài vào trong):
+ 1. eth/filters.(*EventSystem).eventLoop                       eth/filters/filter_system.go:487
+ 2. eth/filters.(*EventSystem).handleLogs                      eth/filters/filter_system.go:435

@@ -1,0 +1,19 @@
+Token          không vi phạm sau 400 chuỗi, mỗi chuỗi 60 bước (3.0 giây)
+TokenTran      VI PHẠM ở chuỗi thứ 4, bước 48; rút gọn còn 1 bước (0.2 giây)
+   Alice: batchTransfer([Alice, Bob], 2^255.. (256 bit))
+   tổng số dư 2^256.. (257 bit), cần 1000
+QuyLoi         VI PHẠM ở chuỗi thứ 1, bước 22; rút gọn còn 2 bước (0.0 giây)
+   Bob: deposit, 4 ETH
+   Carol: TaiNhap.attack(1), 2 ETH
+   quỹ có 2 ETH, nợ 4 ETH
+QuyKhoaThieu   VI PHẠM ở chuỗi thứ 1, bước 3; rút gọn còn 1 bước (0.0 giây)
+   Bob: TaiNhapCheo.attack, 4 ETH
+   quỹ có 0 ETH, nợ 4 ETH
+QuyThuTu       không vi phạm sau 400 chuỗi, mỗi chuỗi 40 bước (3.0 giây)
+DauGia         VI PHẠM ở chuỗi thứ 1, bước 12; rút gọn còn 4 bước (0.0 giây)
+   Bob: open(100)
+   Carol: bid(0), 4 ETH
+   chờ 100 giây
+   Bob: close(0)
+   hợp đồng có 0 ETH, đang giữ hộ 4 ETH
+DauGiaDung     không vi phạm sau 400 chuỗi, mỗi chuỗi 60 bước (6.8 giây)

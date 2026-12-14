@@ -1,0 +1,7 @@
+{3 4} và {3 4}: cắt giảm được false
+{3 4} và {2 4}: cắt giảm được true
+{2 7} và {3 6}: cắt giảm được true
+{3 6} và {2 7}: cắt giảm được true
+{3 4} và {4 5}: cắt giảm được false
+{3 5} và {4 6}: cắt giảm được false
+100000 dãy, mỗi dãy 12 phiếu ngẫu nhiên: quy tắc đầy đủ ký 706857, quy tắc hai số ký 255209, cặp mâu thuẫn lọt qua quy tắc hai số: 0

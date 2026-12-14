@@ -1,0 +1,14 @@
+hạt giống 3a889e02e8e8666714e9fea89bedca391774bed647052bee7243aa734dfb65d7
+vòng 0: trục 5, byte nguồn 01111011; vị trí mới của 0..7: [5 4 3 2 1 0 6 7]
+vòng 1: trục 7, byte nguồn 01001010; vị trí mới của 0..7: [5 4 3 2 6 0 1 7]
+vòng 2: trục 3, byte nguồn 10011000; vị trí mới của 0..7: [5 7 0 2 6 3 1 4]
+sau 90 vòng, n = 8: [1 7 2 6 3 4 0 5]
+n =    1: là hoán vị, hai cách tính trùng nhau, sha256 af5570f5a181
+n =    2: là hoán vị, hai cách tính trùng nhau, sha256 4cbbd8ca5215
+n =  255: là hoán vị, hai cách tính trùng nhau, sha256 3f596aeb78a6
+n =  256: là hoán vị, hai cách tính trùng nhau, sha256 681c7941fbee
+n =  257: là hoán vị, hai cách tính trùng nhau, sha256 ac14dc981cce
+n = 1000: là hoán vị, hai cách tính trùng nhau, sha256 dde6effc5ada
+epoch 495664: 719129 validator hoạt động, 64 ủy ban mỗi slot, cỡ 351 đến 352
+ủy ban tính lại trùng với nút: 2048/2048 (xáo trộn mất 988 ms)
+validator đầu tiên của ủy ban 0, slot đầu: 1507710 2306428 1544592

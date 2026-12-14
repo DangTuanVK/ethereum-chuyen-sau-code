@@ -1,0 +1,24 @@
+$ go run ./thuchanh/vet -ham 'core.flushAlloc' -ham 'core.(*BlockChain).loadLastState' ./ch01/lantheo
+theo dõi core.flushAlloc tại core/genesis.go:168
+theo dõi core.(*BlockChain).loadLastState tại core/blockchain.go:640
+mã số chuỗi 1337, khối mới nhất 0, hash 0x8b26867e7f25c456569d494c2daab8e580b7ee0a625426d8e900b1d59ef14102
+
+Ngăn xếp tại core.flushAlloc (từ ngoài vào trong):
+ 1. main.main                                                  lantheo/main.go:13
+ 2. ethbook/mang.New                                           mang/mang.go:48
+ 3. ethclient/simulated.NewBackend                             ethclient/simulated/backend.go:111
+ 4. ethclient/simulated.newWithNode                            ethclient/simulated/backend.go:121
+ 5. eth.New                                                    eth/backend.go:294
+ 6. core.NewBlockChain                                         core/blockchain.go:412
+ 7. core.SetupGenesisBlockWithOverride                         core/genesis.go:339
+ 8. core.(*Genesis).Commit                                     core/genesis.go:576
+ 9. core.flushAlloc                                            core/genesis.go:168
+
+Ngăn xếp tại core.(*BlockChain).loadLastState (từ ngoài vào trong):
+ 1. main.main                                                  lantheo/main.go:13
+ 2. ethbook/mang.New                                           mang/mang.go:48
+ 3. ethclient/simulated.NewBackend                             ethclient/simulated/backend.go:111
+ 4. ethclient/simulated.newWithNode                            ethclient/simulated/backend.go:121
+ 5. eth.New                                                    eth/backend.go:294
+ 6. core.NewBlockChain                                         core/blockchain.go:481
+ 7. core.(*BlockChain).loadLastState                           core/blockchain.go:640

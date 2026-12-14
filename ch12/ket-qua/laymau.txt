@@ -1,0 +1,28 @@
+giấu 65 cột (còn 63, không khôi phục được):
+   1 mẫu: 4.922e-01 (xấp xỉ 2^-1.0)
+   2 mẫu: 2.403e-01 (xấp xỉ 2^-2.1)
+   4 mẫu: 5.584e-02 (xấp xỉ 2^-4.2)
+   8 mẫu: 2.709e-03 (xấp xỉ 2^-8.5)
+  12 mẫu: 1.125e-04 (xấp xỉ 2^-13.1)
+  16 mẫu: 3.925e-06 (xấp xỉ 2^-18.0)
+  20 mẫu: 1.127e-07 (xấp xỉ 2^-23.1)
+  30 mẫu: 5.582e-12 (xấp xỉ 2^-37.4)
+  75 mẫu: 0
+8 mẫu: xác suất bị lừa 0.2709%
+  mạng  100 nút: kỳ vọng 0.3 nút bị lừa; P[từ 2% số nút trở lên] = 3.05e-02
+  mạng 1000 nút: kỳ vọng 2.7 nút bị lừa; P[từ 2% số nút trở lên] = 1.23e-11
+  mạng 8000 nút: kỳ vọng 21.7 nút bị lừa; P[từ 2% số nút trở lên] = 1.58e-81
+không có mã xóa, giấu 1 trong 64 cột dữ liệu gốc:
+   8 mẫu trên 64: xác suất không phát hiện 0.875
+  32 mẫu trên 64: xác suất không phát hiện 0.500
+  64 mẫu trên 64: xác suất không phát hiện 0.000
+số nút đủ để có ít nhất 64 cột khác nhau, mỗi nút giữ 4 nhóm:
+  16 nút: 0.00%
+  20 nút: 12.75%
+  24 nút: 92.71%
+  28 nút: 99.96%
+  32 nút: 100.00%
+  40 nút: 100.00%
+  200 nút: kỳ vọng 0.2236 cột không ai giữ
+  300 nút: kỳ vọng 0.0093 cột không ai giữ
+  400 nút: kỳ vọng 0.0004 cột không ai giữ

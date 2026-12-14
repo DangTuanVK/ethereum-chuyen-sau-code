@@ -1,0 +1,11 @@
+phiếu 3->4 : 
+phiếu 4->5 : 
+phiếu 5->6 : 
+phiếu 3->5 : kép
+phiếu 4->7 : bao phiếu cũ
+phiếu 7->11: 
+phiếu 8->10: bị phiếu cũ bao
+Min: [4 4 4 5 6 10 10 10 1073741824 1073741824 1073741824 1073741824] 
+Max: [0 0 0 0 5 7 7 0 11 11 11 0]
+108592 phiếu ngẫu nhiên: 0 kết quả khác so sánh từng cặp
+4095 phiếu liên tiếp: trung bình 1.0 ô được ghi mỗi phiếu, 80ns mỗi phiếu

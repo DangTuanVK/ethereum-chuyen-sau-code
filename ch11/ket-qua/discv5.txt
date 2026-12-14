@@ -1,0 +1,20 @@
+bản ghi ENR của A: 191 byte, seq 1797241441056
+== A gửi PING tới B lần đầu
+ 0.07 ms  A -> B   91 byte  flag 0  nonce 123bec1d  authdata  32  bản tin  20
+ 0.20 ms  B -> A   63 byte  flag 1  nonce 123bec1d  authdata  24  bản tin   0
+ 0.46 ms  A -> B  344 byte  flag 2  nonce 00000001  authdata 271  bản tin  34
+ 0.74 ms  B -> A  113 byte  flag 0  nonce 00000001  authdata  32  bản tin  42
+   kết quả: <nil>
+== A gửi PING lần hai
+ 0.05 ms  A -> B  105 byte  flag 0  nonce 00000002  authdata  32  bản tin  34
+ 0.16 ms  B -> A  113 byte  flag 0  nonce 00000002  authdata  32  bản tin  42
+   kết quả: <nil>
+== B gửi PING tới A
+ 0.04 ms  B -> A  105 byte  flag 0  nonce 00000003  authdata  32  bản tin  34
+ 0.15 ms  A -> B  113 byte  flag 0  nonce 00000003  authdata  32  bản tin  42
+   kết quả: <nil>
+== A hỏi bản ghi của B (FINDNODE khoảng cách 0)
+ 0.06 ms  A -> B  100 byte  flag 0  nonce 00000004  authdata  32  bản tin  29
+ 0.20 ms  B -> A  242 byte  flag 0  nonce 00000004  authdata  32  bản tin 171
+   bản ghi nhận được: seq 1797241441058, cổng UDP 44535
+   kết quả: <nil>

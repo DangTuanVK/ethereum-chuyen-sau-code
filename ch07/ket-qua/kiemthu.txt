@@ -1,0 +1,24 @@
+=== RUN   TestBuyMovesTokens
+--- PASS: TestBuyMovesTokens (0.04s)
+=== RUN   TestBuyRejects
+=== RUN   TestBuyRejects/trả_thiếu
+=== RUN   TestBuyRejects/không_trả
+=== RUN   TestBuyRejects/mua_hai_lần
+=== RUN   TestBuyRejects/tạm_dừng
+--- PASS: TestBuyRejects (0.09s)
+    --- PASS: TestBuyRejects/trả_thiếu (0.02s)
+    --- PASS: TestBuyRejects/không_trả (0.02s)
+    --- PASS: TestBuyRejects/mua_hai_lần (0.03s)
+    --- PASS: TestBuyRejects/tạm_dừng (0.02s)
+=== RUN   TestBuyUnknownID
+--- PASS: TestBuyUnknownID (0.02s)
+=== RUN   TestFeeSplit
+    shop_test.go:142: giá 0: phí 0, người bán 0
+    shop_test.go:142: giá 1: phí 0, người bán 1
+    shop_test.go:142: giá 99: phí 0, người bán 99
+    shop_test.go:142: giá 100: phí 1, người bán 99
+    shop_test.go:142: giá 101: phí 1, người bán 100
+    shop_test.go:142: giá 12345: phí 123, người bán 12222
+--- PASS: TestFeeSplit (0.16s)
+PASS
+ok  	ethbook/ch07/kiemthu	0.345s

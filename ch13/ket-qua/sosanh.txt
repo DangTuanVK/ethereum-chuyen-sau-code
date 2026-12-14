@@ -1,0 +1,16 @@
+Osaka: chuyển ETH phát ra 0 sự kiện
+  giới hạn 21000 tới tài khoản mới: trạng thái 1, gas 21000, số dư người nhận 1
+Amsterdam: chuyển ETH phát ra 1 sự kiện
+  địa chỉ 0xffffFFFfFFffffffffffffffFfFFFfffFFFfFFfE chủ đề [0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef 0x0000000000000000000000009d8a62f656a8d1615c1294fd71e9cfb3e4855a4f 0x000000000000000000000000a100000000000000000000000000000000000001] dữ liệu 0000000000000000000000000000000000000000000000000000000000000001
+  giới hạn 21000 tới tài khoản mới: trạng thái 0, gas 21000, số dư người nhận 0
+giao dịch                          Osaka | Amsterdam  thực thi trạng thái   byte
+triển khai Token                  384534 |   2454860    119744   2380680 1556.0
+chuyển ETH tới Bob (đã có)         21000 |     21000     21000         0    0.0
+chuyển ETH tới tài khoản mới       21000 |    204600     21000    183600  120.0
+chuyển lại tới tài khoản đó        21000 |     21000     21000         0    0.0
+token: người nhận mới              51498 |    140718     42798     97920   64.0
+token: người nhận đã có            34398 |     42798     42798         0    0.0
+token: chuyển hết, xóa slot        46722 |    129126     42822     97920   64.0
+approve: slot mới                  46091 |    128011     30091     97920   64.0
+approve: về 0                      24179 |     24064     30079         0    0.0
+dữ liệu giao dịch triển khai: 1496 byte; mã khi chạy: 1308 byte

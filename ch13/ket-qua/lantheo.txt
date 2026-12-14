@@ -1,0 +1,39 @@
+# Chạy trong thư mục code/ (Geth v1.17.11). Ba lần chạy riêng, vì công cụ vet
+# báo lỗi cú pháp khi theo dõi hai hàm cùng nằm trong một tệp (eips.go).
+
+$ go run ./thuchanh/vet -ham 'core/vm.opCLZ' -lan 2 ./ch13/clz
+
+Ngăn xếp tại core/vm.opCLZ (từ ngoài vào trong):
+ 1. main.main                                                  clz/main.go:64
+ 2. main.main.func1                                            clz/main.go:50
+ 3. core/vm/runtime.Call                                       core/vm/runtime/runtime.go:224
+ 4. core/vm.(*EVM).Call                                        core/vm/evm.go:322
+ 5. core/vm.(*EVM).Run                                         core/vm/interpreter.go:136
+ 6. core/vm.(*EVM).execUntraced                                core/vm/interpreter_gen.go:838
+ 7. core/vm.opCLZ                                              core/vm/eips.go:289
+
+$ go run ./thuchanh/vet -ham 'core/vm.opCLZ' ./ch13/clz
+
+Ngăn xếp tại core/vm.opCLZ (từ ngoài vào trong):
+ 1. main.main                                                  clz/main.go:32
+ 2. core/vm/runtime.Execute                                    core/vm/runtime/runtime.go:151
+ 3. core/vm.(*EVM).Call                                        core/vm/evm.go:322
+ 4. core/vm.(*EVM).Run                                         core/vm/interpreter.go:136
+ 5. core/vm.(*EVM).execUntraced                                core/vm/interpreter_gen.go:838
+ 6. core/vm.opCLZ                                              core/vm/eips.go:289
+
+$ go run ./thuchanh/vet -ham 'core/vm.NewEVM' -lan 5 ./ch13/clz
+
+Ngăn xếp tại core/vm.NewEVM (từ ngoài vào trong):
+ 1. main.main                                                  clz/main.go:64
+ 2. main.main.func1                                            clz/main.go:50
+ 3. core/vm/runtime.Call                                       core/vm/runtime/runtime.go:207
+ 4. core/vm/runtime.NewEnv                                     core/vm/runtime/env.go:47
+ 5. core/vm.NewEVM                                             core/vm/evm.go:147
+
+$ go run ./thuchanh/vet -ham 'core/vm.enable7939' ./ch13/clz
+
+Ngăn xếp tại core/vm.enable7939 (từ ngoài vào trong):
+ 1. core/vm.init                                               core/vm/jump_table.go:68
+ 2. core/vm.newOsakaInstructionSet                             core/vm/jump_table.go:109
+ 3. core/vm.enable7939                                         core/vm/eips.go:306

@@ -1,0 +1,40 @@
+# Chạy trong code/, sau khi nạp ethereum-tools/env.sh.
+# Lệnh 1: đường thường, lớp đồng thuận mô phỏng đặt đầu chuỗi mới qua forkchoiceUpdated.
+# go run ./thuchanh/vet -ham 'core.(*BlockChain).writeHeadBlock' -lan 3 ./ch10/doinhanh
+
+Ngăn xếp tại core.(*BlockChain).writeHeadBlock (từ ngoài vào trong):
+ 1. main.main                                                  doinhanh/main.go:41
+ 2. ethbook/mang.(*Net).Send                                   mang/mang.go:67
+ 3. ethclient/simulated.(*Backend).Commit                      ethclient/simulated/backend.go:172
+ 4. eth/catalyst.(*SimulatedBeacon).Commit                     eth/catalyst/simulated_beacon.go:365
+ 5. eth/catalyst.(*SimulatedBeacon).sealBlock                  eth/catalyst/simulated_beacon.go:312
+ 6. eth/catalyst.(*ConsensusAPI).forkchoiceUpdated             eth/catalyst/api.go:357
+ 7. core.(*BlockChain).SetCanonical                            core/blockchain.go:2918
+ 8. core.(*BlockChain).writeHeadBlock                          core/blockchain.go:1378
+
+# Lệnh 2: đổi nhánh, và hàm reset của hàng đợi giao dịch ở goroutine khác.
+# go run ./thuchanh/vet -ham 'core.(*BlockChain).reorg' \
+#   -ham 'core/txpool/legacypool.(*LegacyPool).reset' -lan 2 ./ch10/doinhanh
+
+Ngăn xếp tại core/txpool/legacypool.(*LegacyPool).reset (từ ngoài vào trong):
+ 1. core/txpool/legacypool.(*LegacyPool).runReorg              core/txpool/legacypool/legacypool.go:1236
+ 2. core/txpool/legacypool.(*LegacyPool).reset                 core/txpool/legacypool/legacypool.go:1303
+
+Ngăn xếp tại core.(*BlockChain).reorg (từ ngoài vào trong):
+ 1. main.main                                                  doinhanh/main.go:44
+ 2. ethclient/simulated.(*Backend).Fork                        ethclient/simulated/backend.go:193
+ 3. eth/catalyst.(*SimulatedBeacon).Fork                       eth/catalyst/simulated_beacon.go:388
+ 4. core.(*BlockChain).SetCanonical                            core/blockchain.go:2914
+ 5. core.(*BlockChain).reorg                                   core/blockchain.go:2694
+
+# Với -lan 1, reorg được gọi trong bước dựng mạng thử:
+# go run ./thuchanh/vet -ham 'core.(*BlockChain).reorg' ./ch10/doinhanh
+
+Ngăn xếp tại core.(*BlockChain).reorg (từ ngoài vào trong):
+ 1. main.main                                                  doinhanh/main.go:19
+ 2. ethbook/mang.New                                           mang/mang.go:48
+ 3. ethclient/simulated.NewBackend                             ethclient/simulated/backend.go:111
+ 4. ethclient/simulated.newWithNode                            ethclient/simulated/backend.go:141
+ 5. eth/catalyst.(*SimulatedBeacon).Fork                       eth/catalyst/simulated_beacon.go:388
+ 6. core.(*BlockChain).SetCanonical                            core/blockchain.go:2914
+ 7. core.(*BlockChain).reorg                                   core/blockchain.go:2694

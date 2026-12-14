@@ -1,0 +1,16 @@
+Frontier      khối        0 thời điểm          0: hash fc64ec04, kế tiếp 1150000
+Homestead     khối  1150000 thời điểm          0: hash 97c2c34c, kế tiếp 1920000
+DAO           khối  1920000 thời điểm          0: hash 91d1f948, kế tiếp 2463000
+London        khối 12965000 thời điểm          0: hash b715077d, kế tiếp 13773000
+Gray Glacier  khối 15050000 thời điểm          0: hash f0afd0e3, kế tiếp 1681338455
+Shanghai      khối 17034870 thời điểm 1681338455: hash dce96c2d, kế tiếp 1710338135
+Cancun        khối 19426587 thời điểm 1710338135: hash 9f3d2254, kế tiếp 1746612311
+Prague        khối 22431084 thời điểm 1746612311: hash c376cf8b, kế tiếp 1764798551
+Osaka         khối 23935694 thời điểm 1764798551: hash 5167e2a6, kế tiếp 1765290071
+BPO1          khối 23975778 thời điểm 1765290071: hash cba2a1c0, kế tiếp 1767747671
+BPO2          khối 24180000 thời điểm 1767747671: hash 07c9462e, kế tiếp 0
+tự tính: CRC32(khối gốc) = fc64ec04, thêm 1150000 -> 97c2c34c, thêm 1920000 -> 91d1f948
+cùng trạng thái                    07c9462e/0: <nil>
+nút đang đồng bộ, dừng ở Cancun    9f3d2254/1746612311: <nil>
+nút không nâng cấp từ Prague       c376cf8b/0: remote needs update
+mạng Sepolia                       6c1d9423/0: local incompatible or needs update

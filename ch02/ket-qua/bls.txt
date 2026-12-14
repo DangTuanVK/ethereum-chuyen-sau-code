@@ -1,0 +1,6 @@
+khóa công khai 48 byte, chữ ký gộp 96 byte: a67f1add544b5696...
+ba khóa, cùng thông điệp: true
+thiếu một khóa: false
+chữ ký giả dưới tên {nạn nhân, kẻ tấn công}: true
+bằng chứng sở hữu khóa của kẻ tấn công: false
+512 chữ ký: từng cái 524ms, gộp 1.72ms (true)

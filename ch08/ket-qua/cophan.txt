@@ -1,0 +1,12 @@
+phần ảo    0, Bob gửi  5 ETH: nhận    0 cổ phần, Bob lãi -5 ETH          Carol lãi 5 ETH
+phần ảo    0, Bob gửi 10 ETH: nhận    0 cổ phần, Bob lãi -10 ETH         Carol lãi 10 ETH
+phần ảo    0, Bob gửi 15 ETH: nhận    1 cổ phần, Bob lãi -2.5 ETH        Carol lãi 2.5 ETH
+phần ảo    0, Bob gửi 25 ETH: nhận    2 cổ phần, Bob lãi -1.666666667 ETH Carol lãi 1.666666667 ETH
+phần ảo    1, Bob gửi  5 ETH: nhận    0 cổ phần, Bob lãi -5 ETH          Carol lãi -2.5 ETH
+phần ảo    1, Bob gửi 10 ETH: nhận    1 cổ phần, Bob lãi -3.333333333 ETH Carol lãi -3.333333333 ETH
+phần ảo    1, Bob gửi 15 ETH: nhận    2 cổ phần, Bob lãi -2.5 ETH        Carol lãi -3.75 ETH
+phần ảo    1, Bob gửi 25 ETH: nhận    4 cổ phần, Bob lãi -1.666666667 ETH Carol lãi -4.166666667 ETH
+phần ảo 1000, Bob gửi  5 ETH: nhận  999 cổ phần, Bob lãi -0.003334445 ETH Carol lãi -4.998332778 ETH
+phần ảo 1000, Bob gửi 10 ETH: nhận 1999 cổ phần, Bob lãi -0.002500625 ETH Carol lãi -4.998749687 ETH
+phần ảo 1000, Bob gửi 15 ETH: nhận 2999 cổ phần, Bob lãi -0.0020004 ETH  Carol lãi -4.9989998 ETH
+phần ảo 1000, Bob gửi 25 ETH: nhận 4999 cổ phần, Bob lãi -0.001428776 ETH Carol lãi -4.999285612 ETH

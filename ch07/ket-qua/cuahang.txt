@@ -1,0 +1,19 @@
+triển khai Token 0x72665d3e94Cb4f374b7728F1ab21A3115C4D50Eb gas 384522
+triển khai Shop  0x20bB3edD03cDB25B85F5e7e5F107c801869cC3AE gas 566382 mã 2376 byte
+ban đầu            token: Alice 1000, Bob 0, Shop 0 | ETH trong Shop 0 | chờ rút: Alice 0
+lỗi "execution reverted", dữ liệu 68 byte 2a1b2dd8
+   giải mã theo ABI của Token: &{Have:+0 Want:+70}
+approve gas 46091 allowance 70
+list gas 127164 sự kiện 2
+   0 từ 0x20bB3edD03cDB25B85F5e7e5F107c801869cC3AE: 3 chủ đề, 96 byte dữ liệu
+   1 từ 0x72665d3e94Cb4f374b7728F1ab21A3115C4D50Eb: 3 chủ đề, 32 byte dữ liệu
+sau list           token: Alice 930, Bob 0, Shop 70 | ETH trong Shop 0 | chờ rút: Alice 0
+lỗi "execution reverted", dữ liệu 68 byte 0dd32d1c
+   giải mã theo ABI của Shop: *hopdong.ShopWrongPayment &{Sent:+5 Price:+1000000000000000}
+buy gas 79287 sự kiện 2
+sau buy            token: Alice 930, Bob 70, Shop 0 | ETH trong Shop 1000000000000000 | chờ rút: Alice 1000000000000000
+lỗi "execution reverted", dữ liệu 36 byte 245aecd3
+   giải mã theo ABI của Shop: *hopdong.ShopNotOwner &{Caller:0xb595B18c88b1f651cA387489067f855b5C8E6720}
+withdraw gas 28431
+sau withdraw       token: Alice 930, Bob 70, Shop 0 | ETH trong Shop 0 | chờ rút: Alice 0
+sự kiện Sold: đơn 0, người mua 0xb595B18c88b1f651cA387489067f855b5C8E6720, khối 5

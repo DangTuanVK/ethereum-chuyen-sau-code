@@ -1,0 +1,9 @@
+lô: 126970 byte dữ liệu, versioned hash 0x0183ef8eca...
+giao dịch loại 3: trạng thái 1, 166588 gas thực thi, 131072 blob gas, giá blob 1 wei, 137889 byte khi truyền, 479 byte trong khối
+y sai: giao dịch loại 3: trạng thái 0, 394268 gas thực thi, 131072 blob gas, giá blob 1 wei, 137889 byte khi truyền, 479 byte trong khối
+đổi gốc nhưng giữ bằng chứng cũ: giao dịch loại 3: trạng thái 0, 394263 gas thực thi, 131072 blob gas, giá blob 1 wei, 137889 byte khi truyền, 479 byte trong khối
+rút trước khi hết 7 ngày:          trạng thái 0,  28278 gas, Carol nhận 0 ETH
+khai số tiền lớn hơn:              trạng thái 0,  33705 gas, Carol nhận 0 ETH
+Carol khai vị trí của Bob:         trạng thái 0,  33715 gas, Carol nhận 0 ETH
+rút đúng, sau 7 ngày:              trạng thái 1,  88377 gas, Carol nhận 3 ETH
+rút lần hai:                       trạng thái 0,  30541 gas, Carol nhận 0 ETH

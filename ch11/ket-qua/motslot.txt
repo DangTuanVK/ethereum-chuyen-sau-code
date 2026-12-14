@@ -1,0 +1,11 @@
+    0.0 ms  lớp đồng thuận của A: validator của nút được chọn đề xuất slot kế tiếp
+    2.8 ms  A: forkchoiceUpdated kèm thuộc tính trả về VALID, payloadId 0x03815b41200b72cd
+  309.2 ms  10 giao dịch nữa tới hàng đợi của A
+ 2611.8 ms  A: getPayload trả về khối 1, 20 giao dịch, gas 420000, 2927 byte, giá trị khối 420000000000000 wei
+ 2611.8 ms  lớp đồng thuận của A: đặt payload vào khối beacon, ký và phát đi (không mô phỏng)
+ 2614.2 ms  B: newPayload trả về VALID
+ 2616.5 ms  B: forkchoiceUpdated trả về VALID, đầu chuỗi của B là khối 1
+ 2621.7 ms  A: newPayload và forkchoiceUpdated cho chính khối của mình, đầu chuỗi của A là khối 1
+hash khối ở hai nút trùng nhau: true; stateRoot 0x16ca6237
+số dư của địa chỉ nhận phí ở nút B: 420000000000000 wei; bằng giá trị khối: true
+base fee 875000000 wei; phí ưu tiên mỗi giao dịch: 21000 x 1 gwei = 21000000000000 wei

@@ -1,0 +1,40 @@
+== thời điểm kích hoạt (giây Unix, UTC)
+  mainnet  Shanghai   1681338455  2023-04-12 22:27:35  epoch 194048, slot đầu epoch: true
+  mainnet  Cancun     1710338135  2024-03-13 13:55:35  epoch 269568, slot đầu epoch: true
+  mainnet  Prague     1746612311  2025-05-07 10:05:11  epoch 364032, slot đầu epoch: true
+  mainnet  Osaka      1764798551  2025-12-03 21:49:11  epoch 411392, slot đầu epoch: true
+  mainnet  BPO1       1765290071  2025-12-09 14:21:11  epoch 412672, slot đầu epoch: true
+  mainnet  BPO2       1767747671  2026-01-07 01:01:11  epoch 419072, slot đầu epoch: true
+  mainnet  Amsterdam  chưa đặt
+  mainnet  BPO3       chưa đặt
+  mainnet  Bogota     chưa đặt
+  sepolia  Shanghai   1677557088  2023-02-28 04:04:48  epoch 56832, slot đầu epoch: true
+  sepolia  Cancun     1706655072  2024-01-30 22:51:12  epoch 132608, slot đầu epoch: true
+  sepolia  Prague     1741159776  2025-03-05 07:29:36  epoch 222464, slot đầu epoch: true
+  sepolia  Osaka      1760427360  2025-10-14 07:36:00  epoch 272640, slot đầu epoch: true
+  sepolia  BPO1       1761017184  2025-10-21 03:26:24  epoch 274176, slot đầu epoch: true
+  sepolia  BPO2       1761607008  2025-10-27 23:16:48  epoch 275712, slot đầu epoch: true
+  sepolia  Amsterdam  1791294816  2026-10-06 13:53:36  epoch 353024, slot đầu epoch: true
+  sepolia  BPO3       chưa đặt
+  sepolia  Bogota     chưa đặt
+  hoodi    Shanghai   từ khối gốc
+  hoodi    Cancun     từ khối gốc
+  hoodi    Prague     1742999832  2025-03-26 14:37:12  epoch 2048, slot đầu epoch: true
+  hoodi    Osaka      1761677592  2025-10-28 18:53:12  epoch 50688, slot đầu epoch: true
+  hoodi    BPO1       1762365720  2025-11-05 18:02:00  epoch 52480, slot đầu epoch: true
+  hoodi    BPO2       1762955544  2025-11-12 13:52:24  epoch 54016, slot đầu epoch: true
+  hoodi    Amsterdam  1797361944  2026-12-15 19:12:24  epoch 143616, slot đầu epoch: true
+  hoodi    BPO3       chưa đặt
+  hoodi    Bogota     chưa đặt
+== quy tắc áp dụng cho một khối chỉ phụ thuộc số khối và thời gian trong header
+  thời gian 1799999988: Osaka true, Amsterdam false, nhánh mới nhất BPO2
+  thời gian 1800000000: Osaka true, Amsterdam true, nhánh mới nhất Amsterdam
+  chưa cập nhật, thời gian 1799999988: hash e6f201fb, next 0
+  chưa cập nhật, thời gian 1800000000: hash e6f201fb, next 0
+  đã cập nhật  , thời gian 1799999988: hash e6f201fb, next 1800000000
+  đã cập nhật  , thời gian 1800000000: hash bef8377c, next 0
+== thứ tự nhánh được kiểm tra khi khởi động
+  Amsterdam trước Osaka: unsupported fork ordering: bpo2 enabled at timestamp 1767747671, but amsterdam enabled at timestamp 1764798550
+  mainnet: <nil>
+  dời Amsterdam khi đầu chuỗi đã qua: mismatching Amsterdam fork timestamp in database (have timestamp 1800000000, want timestamp 1800001000, rewindto timestamp 1799999999)
+  dời Amsterdam khi đầu chuỗi chưa tới: <nil>

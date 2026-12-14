@@ -1,0 +1,8 @@
+nhánh cũ, sau khi chuyển 50 token  đầu chuỗi 2 (0xf78ca0ef...), Bob có  50 token, giao dịch: trong khối 2 (0xf78ca0ef...), trong hàng đợi: false
+quay về khối cha                   đầu chuỗi 1 (0xa4340921...), Bob có   0 token, giao dịch: chưa có biên nhận, trong hàng đợi: true
+nhánh mới, khối thứ nhất           đầu chuỗi 2 (0xbdac106e...), Bob có  50 token, giao dịch: trong khối 2 (0xbdac106e...), trong hàng đợi: false
+nhánh mới, khối thứ hai            đầu chuỗi 3 (0x1278974b...), Bob có  50 token, giao dịch: trong khối 2 (0xbdac106e...), trong hàng đợi: false
+sự kiện Transfer: khối 2 (0xf78ca0ef...), bị hủy: false
+sự kiện Transfer: khối 2 (0xf78ca0ef...), bị hủy: true
+sự kiện Transfer: khối 1 (0xa4340921...), bị hủy: false
+sự kiện Transfer: khối 2 (0xbdac106e...), bị hủy: false

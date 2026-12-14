@@ -1,0 +1,105 @@
+== 1. số có dấu: kết quả của từng lệnh
+DIV(-7, 2)           7ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc = 57896044618658097711785492504343953926634992332820282019728792003956564819964 <nil>
+SDIV(-7, 2)          fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffd = -3 (có dấu) <nil>
+MOD(-7, 4)           0000000000000000000000000000000000000000000000000000000000000001 = 1 <nil>
+SMOD(-7, 4)          fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffd = -3 (có dấu) <nil>
+SHR(1, -7)           7ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc = 57896044618658097711785492504343953926634992332820282019728792003956564819964 <nil>
+SAR(1, -7)           fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc = -4 (có dấu) <nil>
+LT(-1, 1)            0000000000000000000000000000000000000000000000000000000000000000 = 0 <nil>
+SLT(-1, 1)           0000000000000000000000000000000000000000000000000000000000000001 = 1 <nil>
+ADD(-1, 1)           0000000000000000000000000000000000000000000000000000000000000000 = 0 <nil>
+DIV(5, 0)            0000000000000000000000000000000000000000000000000000000000000000 = 0 <nil>
+ADDMOD(-1, 2, 3)     0000000000000000000000000000000000000000000000000000000000000002 = 2 <nil>
+CLZ(0)               0000000000000000000000000000000000000000000000000000000000000100 = 256 <nil>
+CLZ(1)               00000000000000000000000000000000000000000000000000000000000000ff = 255 <nil>
+CLZ(1000)            00000000000000000000000000000000000000000000000000000000000000f6 = 246 <nil>
+SIGNEXTEND(0, 0xf9)  fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff9 = -7 (có dấu) <nil>
+BYTE(31, 0x1234)     0000000000000000000000000000000000000000000000000000000000000034 = 52 <nil>
+== 2. phí bộ nhớ: MSTORE8 ở byte cuối của đoạn dài S
+      32 byte,      1 từ: tuyến tính       3, bậc hai         0, tổng         3, đo được         3 <nil>
+    1024 byte,     32 từ: tuyến tính      96, bậc hai         2, tổng        98, đo được        98 <nil>
+   10240 byte,    320 từ: tuyến tính     960, bậc hai       200, tổng      1160, đo được      1160 <nil>
+   22528 byte,    704 từ: tuyến tính    2112, bậc hai       968, tổng      3080, đo được      3080 <nil>
+  102400 byte,   3200 từ: tuyến tính    9600, bậc hai     20000, tổng     29600, đo được     29600 <nil>
+ 1048576 byte,  32768 từ: tuyến tính   98304, bậc hai   2097152, tổng   2195456, đo được   2195456 <nil>
+ 4194304 byte, 131072 từ: tuyến tính  393216, bậc hai  33554432, tổng  33947648, đo được  33947648 <nil>
+bộ nhớ lớn nhất trong một giao dịch 91859 từ = 2939488 byte
+== 3. khóa chống gọi lại
+SSTORE 0->1->0: gas khung 22209 hoàn 19900 <nil>
+TSTORE 0->1->0: gas khung 209 hoàn 0 <nil>
+== 4. đích nhảy nằm trong dữ liệu
+600456605b00       gas 1000 lỗi invalid jump destination | máy ảo nhỏ: dừng bất thường
+6004565b5b00       gas   12 lỗi <nil> | máy ảo nhỏ: <nil>
+600456615b5b5b00   gas 1000 lỗi invalid jump destination | máy ảo nhỏ: dừng bất thường
+600656615b5b5b00   gas   12 lỗi <nil> | máy ảo nhỏ: <nil>
+== 5. đoạn phân phối của token
+  1 000 PUSH1        80         cao 0
+  2 002 PUSH1        40         cao 1
+  3 004 MSTORE                  cao 2
+  4 005 CALLVALUE               cao 0
+  5 006 DUP1                    cao 1
+  6 007 ISZERO                  cao 2
+  7 008 PUSH2        000f       cao 2
+  8 00b JUMPI                   cao 3
+  9 00f JUMPDEST                cao 1
+ 10 010 POP                     cao 1
+ 11 011 PUSH1        04         cao 0
+ 12 013 CALLDATASIZE            cao 1
+ 13 014 LT                      cao 2
+ 14 015 PUSH2        0090       cao 1
+ 15 018 JUMPI                   cao 2
+ 16 019 PUSH0                   cao 0
+ 17 01a CALLDATALOAD            cao 1
+ 18 01b PUSH1        e0         cao 1
+ 19 01d SHR                     cao 2
+ 20 01e DUP1                    cao 1
+ 21 01f PUSH4        313ce567   cao 2
+ 22 024 GT                      cao 3
+ 23 025 PUSH2        0063       cao 2
+ 24 028 JUMPI                   cao 3
+ 25 029 DUP1                    cao 1
+ 26 02a PUSH4        313ce567   cao 2
+ 27 02f EQ                      cao 3
+ 28 030 PUSH2        011f       cao 2
+ 29 033 JUMPI                   cao 3
+ 30 034 DUP1                    cao 1
+ 31 035 PUSH4        70a08231   cao 2
+ 32 03a EQ                      cao 3
+ 33 03b PUSH2        0138       cao 2
+ 34 03e JUMPI                   cao 3
+ 35 03f DUP1                    cao 1
+ 36 040 PUSH4        95d89b41   cao 2
+ 37 045 EQ                      cao 3
+ 38 046 PUSH2        0157       cao 2
+ 39 049 JUMPI                   cao 3
+ 40 04a DUP1                    cao 1
+ 41 04b PUSH4        a9059cbb   cao 2
+ 42 050 EQ                      cao 3
+ 43 051 PUSH2        0179       cao 2
+ 44 054 JUMPI                   cao 3
+ 45 179 JUMPDEST                cao 1
+ 46 17a PUSH2        00e6       cao 1
+ 47 17d PUSH2        0187       cao 2
+ 48 180 CALLDATASIZE            cao 3
+ 49 181 PUSH1        04         cao 4
+ 50 183 PUSH2        03f9       cao 5
+ 51 186 JUMP                    cao 6
+ 52 3f9 JUMPDEST                cao 5
+ 53 3fa PUSH0                   cao 5
+ 54 3fb PUSH0                   cao 6
+ 55 3fc PUSH1        40         cao 7
+ 56 3fe DUP4                    cao 8
+ 57 3ff DUP6                    cao 9
+ 58 400 SUB                     cao 10
+ 59 401 SLT                     cao 9
+ 60 402 ISZERO                  cao 8
+ 61 403 PUSH2        040a       cao 8
+ 62 406 JUMPI                   cao 9
+== 6. hợp đồng tiền biên dịch
+ECRECOVER    vào  128 byte, gas   3000, ra 0000000000000000000000009d8a62f656a8d1615c1294fd71e9cfb3e4855a4f <nil>
+ECRECOVER'   vào  128 byte, gas   3000, ra 000000000000000000000000af2496ec3f4a5e845e6f8f480e4e3301e6eb3a95 <nil>
+SHA256       vào    3 byte, gas     72, ra ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad <nil>
+IDENTITY     vào    3 byte, gas     18, ra 616263 <nil>
+MODEXP       vào   99 byte, gas    500, ra 05 <nil>
+P256VERIFY   vào  160 byte, gas   6900, ra 0000000000000000000000000000000000000000000000000000000000000001 <nil>
+P256VERIFY'  vào  160 byte, gas   6900, ra  <nil>

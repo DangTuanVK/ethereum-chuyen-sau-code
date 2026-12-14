@@ -1,0 +1,37 @@
+# Chạy trong code/ (Geth v1.17.11):
+# go run ./thuchanh/vet -lan 2 \
+#   -ham 'core/txpool/legacypool.(*LegacyPool).Add' \
+#   -ham 'core/txpool/legacypool.(*LegacyPool).runReorg' \
+#   -ham 'eth/protocols/eth.(*Peer).SendTransactions' \
+#   -ham 'eth/protocols/eth.(*Peer).AsyncSendTransactions' ./ch11/luongphat
+theo dõi core/txpool/legacypool.(*LegacyPool).Add tại core/txpool/legacypool/legacypool.go:907
+theo dõi core/txpool/legacypool.(*LegacyPool).runReorg tại core/txpool/legacypool/legacypool.go:1203
+theo dõi eth/protocols/eth.(*Peer).SendTransactions tại eth/protocols/eth/peer.go:168
+theo dõi eth/protocols/eth.(*Peer).AsyncSendTransactions tại eth/protocols/eth/peer.go:181
+
+Ngăn xếp tại core/txpool/legacypool.(*LegacyPool).runReorg (từ ngoài vào trong):
+ 1. core/txpool/legacypool.(*LegacyPool).runReorg              core/txpool/legacypool/legacypool.go:1203
+
+Ngăn xếp tại core/txpool/legacypool.(*LegacyPool).Add (từ ngoài vào trong):
+ 1. p2p.(*Peer).startProtocols.func1                           p2p/peer.go:478
+ 2. eth/protocols/eth.MakeProtocols.func1                      eth/protocols/eth/handler.go:148
+ 3. eth.(*ethHandler).RunPeer                                  eth/handler_eth.go:42
+ 4. eth.(*handler).runEthPeer                                  eth/handler.go:434
+ 5. eth/protocols/eth.MakeProtocols.func1.1                    eth/protocols/eth/handler.go:149
+ 6. eth/protocols/eth.Handle                                   eth/protocols/eth/handler.go:192
+ 7. eth/protocols/eth.handleMessage                            eth/protocols/eth/handler.go:306
+ 8. eth/protocols/eth.handleTransactions                       eth/protocols/eth/handlers.go:690
+ 9. eth.(*ethHandler).Handle                                   eth/handler_eth.go:86
+10. eth/fetcher.(*TxFetcher).Enqueue                           eth/fetcher/tx_fetcher.go:413
+11. eth.newHandler.func2                                       eth/handler.go:238
+12. core/txpool.(*TxPool).Add                                  core/txpool/txpool.go:353
+13. core/txpool/legacypool.(*LegacyPool).Add                   core/txpool/legacypool/legacypool.go:907
+
+Ngăn xếp tại eth/protocols/eth.(*Peer).AsyncSendTransactions (từ ngoài vào trong):
+ 1. eth.(*handler).txBroadcastLoop                             eth/handler.go:615
+ 2. eth.(*handler).BroadcastTransactions                       eth/handler.go:599
+ 3. eth/protocols/eth.(*Peer).AsyncSendTransactions            eth/protocols/eth/peer.go:181
+
+Ngăn xếp tại eth/protocols/eth.(*Peer).SendTransactions (từ ngoài vào trong):
+ 1. eth/protocols/eth.(*Peer).broadcastTransactions.func1      eth/protocols/eth/broadcast.go:63
+ 2. eth/protocols/eth.(*Peer).SendTransactions                 eth/protocols/eth/peer.go:168

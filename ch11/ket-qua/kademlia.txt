@@ -1,0 +1,26 @@
+bảng của nút 14:
+  khoảng cách logarit 8: [150 131]
+  khoảng cách logarit 7: [77 102]
+  khoảng cách logarit 6: [61 49]
+  khoảng cách logarit 5: [27]
+  khoảng cách logarit 4: [3]
+nút 14 tìm nút 221:
+  vòng 1: gần nhất đã biết 150 (khoảng cách 75), hỏi [150]
+  vòng 2: gần nhất đã biết 221 (khoảng cách 0), hỏi [221]
+  vòng 2: gần nhất đã biết 221 (khoảng cách 0), hỏi [198]
+1 3 true
+N =    100: trung bình 0.43 vòng (nhiều nhất 1), 15.9 truy vấn, bảng 55 mục, không tìm thấy 0/2000
+N =   1000: trung bình 0.95 vòng (nhiều nhất 2), 17.8 truy vấn, bảng 109 mục, không tìm thấy 0/2000
+N =  10000: trung bình 1.54 vòng (nhiều nhất 3), 19.3 truy vấn, bảng 163 mục, không tìm thấy 0/2000
+N = 100000: trung bình 2.02 vòng (nhiều nhất 3), 20.9 truy vấn, bảng 216 mục, không tìm thấy 0/2000
+nút không trả lời, N = 10000:
+  k =  4,  0% hỏng: 2.45 vòng, 11.0 truy vấn, thất bại 0.0%
+  k =  4, 10% hỏng: 2.56 vòng, 11.4 truy vấn, thất bại 0.0%
+  k =  4, 30% hỏng: 2.90 vòng, 12.3 truy vấn, thất bại 2.3%
+  k =  4, 50% hỏng: 3.43 vòng, 12.6 truy vấn, thất bại 20.5%
+  k =  4, 70% hỏng: 3.44 vòng, 10.2 truy vấn, thất bại 62.5%
+  k = 16,  0% hỏng: 1.54 vòng, 19.2 truy vấn, thất bại 0.0%
+  k = 16, 10% hỏng: 1.57 vòng, 19.5 truy vấn, thất bại 0.0%
+  k = 16, 30% hỏng: 1.70 vòng, 20.0 truy vấn, thất bại 0.0%
+  k = 16, 50% hỏng: 2.09 vòng, 21.4 truy vấn, thất bại 0.0%
+  k = 16, 70% hỏng: 3.38 vòng, 25.1 truy vấn, thất bại 0.9%

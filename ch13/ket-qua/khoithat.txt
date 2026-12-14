@@ -1,0 +1,22 @@
+trạng thái trước: 144 tài khoản, 164 slot
+trạng thái trước: 144 tài khoản, 164 slot
+  gd      Osaka  Amsterdam   thực thi trạng thái    tỷ lệ
+   0      34329      42729      42729          0     1.24
+   1      34459      42859      42859          0     1.24
+   2      44089      52889      52889          0     1.20
+   3      21000     204600      21000     183600     9.74
+   4      21000      21000      21000          0     1.00
+   5      43867      52667      52667          0     1.20
+   6      48897     130917      32997      97920     2.68
+   7      21000      15000      15000          0     0.71
+  50     371469    1623191     221711    1401480     4.37
+tổng Osaka 3336401 (header ghi 3336401 ); tổng biên nhận Amsterdam 7566738
+chiều thực thi 3377860 chiều trạng thái 4276350 =  2795 byte; gas của khối 4276350 ; biên nhận đổi trạng thái: 0
+tỷ lệ phí gas Amsterdam/Osaka: nhỏ nhất 0.71, trung vị 1.07, lớn nhất 9.74; 43 giao dịch không tạo trạng thái
+danh sách: 154 tài khoản (38 chỉ bị chạm), 81 slot ghi với 81 giá trị, 92 slot chỉ đọc, 147 số dư, 68 nonce, 3 mã
+12422 byte RLP, nén snappy 11777 byte; 327 mục địa chỉ và slot, mức trần 30000
+giao dịch không phụ thuộc giao dịch trước: 59/61
+đường phụ thuộc dài nhất 600984 gas trên tổng 3377860: tăng tốc tối đa 5.62 lần nếu không có danh sách
+giao dịch lớn nhất 600984 gas: tăng tốc tối đa 5.62 lần khi có danh sách
+  xung đột nhiều nhất ở 0x0D0707963952f2fBA59dD06f2b425ace40b492Fe 1
+  xung đột nhiều nhất ở 0xf37393e75729204F2a071B7ACb02136ba83d2438 1
