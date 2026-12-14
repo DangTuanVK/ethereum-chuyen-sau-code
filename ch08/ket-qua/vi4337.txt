@@ -1,0 +1,45 @@
+== tạo ví bằng thao tác đầu tiên
+địa chỉ tính trước: 0xAb98Fc8EE017B0E54F7FE061a5112375D59209bc mã: 0 byte
+userOpHash khớp EntryPoint: true
+gói 1: trạng thái 1, gas giao dịch 879668, gas mỗi thao tác 879668, Bob lời 20867 gwei
+  UserOperationEvent: thành công=true, gas tính cho thao tác 892141, phí 1492598 gwei, trả hộ false
+  mã ví: 3323 byte; Carol có 100000000000000000 wei; giao dịch của Alice: 0
+== thao tác bị từ chối khi chạy thử
+đúng: chấp nhận
+ký bằng khóa của Bob: từ chối, thao tác 0: AA24 signature error
+đổi người nhận sau khi ký: từ chối, thao tác 0: AA24 signature error
+phát lại thao tác đầu: từ chối, thao tác 0: AA25 invalid account nonce
+gas xác minh 10000: từ chối, thao tác 0: AA26 over verificationGasLimit
+gói hai thao tác, thao tác sau sai: từ chối, thao tác 1: AA25 invalid account nonce
+== chuyển ETH: so với giao dịch thường
+chuyển tiền: trạng thái 1, gas giao dịch 78638, gas mỗi thao tác 78638, Bob lời 25279 gwei
+  UserOperationEvent: thành công=true, gas tính cho thao tác 94523, phí 150422 gwei, trả hộ false
+giao dịch thường của Alice: 21000
+== lời gọi bên trong thất bại
+gửi 100 ETH không có: trạng thái 1, gas giao dịch 78804, gas mỗi thao tác 78804, Bob lời 23061 gwei
+  UserOperationEvent: thành công=false, gas tính cho thao tác 94676, phí 137563 gwei, trả hộ false
+== khóa phiên: Carol nhận tối đa 0,01 ETH mỗi lần, trong một giờ
+đặt khóa phiên: trạng thái 1, gas giao dịch 115986, gas mỗi thao tác 115986, Bob lời 15363 gwei
+  UserOperationEvent: thành công=true, gas tính cho thao tác 126987, phí 177339 gwei, trả hộ false
+0,01 ETH: chấp nhận
+0,02 ETH: từ chối, thao tác 0: AA24 signature error
+gửi cho Bob: từ chối, thao tác 0: AA24 signature error
+sau hai giờ: từ chối, thao tác 0: AA22 expired or not due
+== trả phí bằng token
+trả hộ: trạng thái 1, gas giao dịch 157258, gas mỗi thao tác 157258, Bob lời 21118 gwei
+  UserOperationEvent: thành công=true, gas tính cho thao tác 176112, phí 197268 gwei, trả hộ true
+  ETH của ví: 0; token của ví 10000 -> 9263 (500 chuyển cho Carol); đặt cọc của bên trả hộ giảm 197268 gwei
+== gom nhiều ví vào một gói
+ 1 thao tác: trạng thái 1, gas giao dịch 95726, gas mỗi thao tác 95726, Bob lời 17021 gwei
+  UserOperationEvent: thành công=true, gas tính cho thao tác 111623, phí 119520 gwei, trả hộ false
+ 2 thao tác: trạng thái 1, gas giao dịch 158095, gas mỗi thao tác 79047, Bob lời 64580 gwei
+ 5 thao tác: trạng thái 1, gas giao dịch 345196, gas mỗi thao tác 69039, Bob lời 204285 gwei
+10 thao tác: trạng thái 1, gas giao dịch 657070, gas mỗi thao tác 65707, Bob lời 438211 gwei
+20 thao tác: trạng thái 1, gas giao dịch 1280822, gas mỗi thao tác 64041, Bob lời 907361 gwei
+== nonce hai chiều
+khóa 7 và 8, cùng số thứ tự 0: 129127208515966861312 147573952589676412928
+gửi khóa 8 trước khóa 7: chấp nhận
+== ERC-1271
+chữ ký trên h: ffffffff
+chữ ký gắn với ví 1, hỏi ví 1: 1626ba7e
+chữ ký gắn với ví 1, hỏi ví 2: ffffffff

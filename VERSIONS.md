@@ -12,6 +12,11 @@ Ghi ngày 13/12/2026. Mọi trích dẫn mã và số dòng trong sách lấy th
 | [devp2p](https://github.com/ethereum/devp2p) | nhánh mặc định | `9a2eb4d5b9f652063eb28e55753fb877a311e07d` | 11/12/2026 |
 | [execution-apis](https://github.com/ethereum/execution-apis) | nhánh mặc định | `ea956d3f4e433b6896d5d7b23fd0e6f96aef424c` | 05/12/2026 |
 | [ERCs](https://github.com/ethereum/ERCs) | nhánh mặc định | `5e3b94f9487900962002d7daa7b3310e799a78e3` | 11/12/2026 |
+| [account-abstraction](https://github.com/eth-infinitism/account-abstraction) | nhánh mặc định (v0.9.0) | `1c6b669d0eea734e09a87e095ba15e076151718a` | 17/12/2025 |
+| [builder-specs](https://github.com/ethereum/builder-specs) | nhánh mặc định | `4dc458ecd9febd1ec5b8e2f45a325aac1d493a8e` | 02/12/2026 |
+| [beacon-APIs](https://github.com/ethereum/beacon-APIs) | nhánh mặc định | `64763d44e4ed09eef432c5b94d9688a444064b13` | 10/12/2026 |
+| [mev-boost](https://github.com/PBS-Foundation/mev-boost) | nhánh mặc định | `6a98df38ed7e3ab36f775c2f307802ebf1e23b91` | 09/12/2026 |
+| [optimism](https://github.com/ethereum-optimism/optimism) | nhánh mặc định | `167f6701be3ef3d4539e3d92870c945778751080` | 11/12/2026 |
 
 go-ethereum dùng bản phát hành v1.17.11 (phát hành ngày 03/12/2026), mới nhất lúc ghi. Các repo còn lại dùng commit mới nhất của nhánh mặc định.
 
@@ -36,11 +41,21 @@ git -C devp2p checkout 9a2eb4d5b9f652063eb28e55753fb877a311e07d
 git -C execution-apis checkout ea956d3f4e433b6896d5d7b23fd0e6f96aef424c
 [ -d ERCs ] || git clone --filter=blob:none https://github.com/ethereum/ERCs.git
 git -C ERCs checkout 5e3b94f9487900962002d7daa7b3310e799a78e3
+[ -d account-abstraction ] || git clone --filter=blob:none https://github.com/eth-infinitism/account-abstraction.git
+git -C account-abstraction checkout 1c6b669d0eea734e09a87e095ba15e076151718a
+[ -d builder-specs ] || git clone --filter=blob:none https://github.com/ethereum/builder-specs.git
+git -C builder-specs checkout 4dc458ecd9febd1ec5b8e2f45a325aac1d493a8e
+[ -d beacon-APIs ] || git clone --filter=blob:none https://github.com/ethereum/beacon-APIs.git
+git -C beacon-APIs checkout 64763d44e4ed09eef432c5b94d9688a444064b13
+[ -d mev-boost ] || git clone --filter=blob:none https://github.com/PBS-Foundation/mev-boost.git
+git -C mev-boost checkout 6a98df38ed7e3ab36f775c2f307802ebf1e23b91
+[ -d optimism ] || git clone --filter=blob:none https://github.com/ethereum-optimism/optimism.git
+git -C optimism checkout 167f6701be3ef3d4539e3d92870c945778751080
 ```
 
 ## Công cụ chạy ví dụ
 
-Đặt ở `../../ethereum-tools/` (khoảng 2,5 GB). Chạy `source env.sh` trong thư mục đó trước khi dùng.
+Đặt ngoài thư mục sách, ở `../../ethereum-tools/` (khoảng 2,5 GB). Chạy `source env.sh` trong thư mục đó trước khi dùng.
 
 | Công cụ | Phiên bản | Nguồn |
 |---|---|---|

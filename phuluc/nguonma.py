@@ -21,6 +21,8 @@ REPOS = {
     "cons": (f"{E}/consensus-specs", ["specs/**/*.md"], ("specs/_features/",)),
     "sach": ("code", ["**/*.go", "**/*.sol", "**/*.py"], ("thuchanh/",)),
 }
+# Các kho chỉ dùng qua bảng TAY hoặc \\nguonalg, không dò tự động.
+KHAC = {"aa": f"{E}/account-abstraction", "boost": f"{E}/mev-boost", "bspec": f"{E}/builder-specs", "op": f"{E}/optimism"}
 LANG_REPOS = {"go": ("geth", "sach"), "python": ("exec", "cons", "sach"), "solidity": ("sach",)}
 
 
@@ -121,11 +123,18 @@ TAY = {
     (8, 'typedData.HashStruct("EIP712Domain"'): [("geth", "signer/core/apitypes/types.go", 'typedData.HashStruct("EIP712Domain"', 0)],
     (8, "func digest(domain"): [("sach", "ch08/chuky/main.go", "func digest(domain", 0)],
     (8, "struct Phien {"): [("sach", "hopdong/DauGia.sol", "struct Phien {", 0)],
+    (8, "_iterateValidationPhase(ops, opInfos"): [("aa", "contracts/core/EntryPoint.sol", "function handleOps(", 0)],
+    (8, "func (t *erc7562Tracer) storeUsedOpcode("): [("geth", "eth/tracers/native/erc7562.go", ") handleGasObserved(", 0)],
+    (8, "function validateUserOp(PackedUserOperation calldata op"): [("sach", "hopdong/ViThongMinh.sol", "function validateUserOp(PackedUserOperation calldata op, bytes32 opHash", 0)],
+    (9, "relay.PublicKey.String() != bidInfo.pubkey"): [("boost", "server/get_header.go", "if relay.PublicKey.String() != bidInfo.pubkey", 0)],
     (11, "maxReplacements = 10"): [("geth", "p2p/discover/table.go", "bucketSize      = 16", -1)],
     (11, '"engine_getPayloadV5"'): [("sach", "ch11/nut/nut.go", "r := n.Fcu(head", 0)],
     (12, "func BlobToCommitment("): [("geth", "crypto/kzg4844/kzg4844.go", "func BlobToCommitment(", 0)],
     (12, "func Step("): [("sach", "ch12/rollup/main.go", "func Step(", 0)],
     (12, "function submit("): [("sach", "hopdong/RollupNho.sol", "function submit(", 0)],
+    (12, "Filter out batches that were included too late"): [("op", "op-node/rollup/derive/batches.go", "Filter out batches that were included too late", 0)],
+    (12, "outputRootClaim.raw() != Hashing.hashOutputRootProof"): [("op", "packages/contracts-bedrock/src/L1/OptimismPortal2.sol", "outputRootClaim.raw() != Hashing.hashOutputRootProof", 0)],
+    (12, "func derive(ev types.Log) depositTx {"): [("sach", "ch12/cau/main.go", "func derive(ev types.Log) depositTx {", 0)],
     (13, "func (c *ChainConfig) IsAmsterdam("): [("geth", "params/config.go", "func (c *ChainConfig) IsAmsterdam(", 0)],
     (13, "type AccountAccess struct"): [("geth", "core/types/bal/bal_encoding.go", "type AccountAccess struct", 0)],
 }
@@ -140,7 +149,7 @@ def manual(ch, block):
         da_dung.add((c, mark))
         res = []
         for repo, f, m, d in srcs:
-            for n, line in enumerate(open(f"{REPOS[repo][0]}/{f}", encoding="utf8"), 1):
+            for n, line in enumerate(open(f"{REPOS[repo][0] if repo in REPOS else KHAC[repo]}/{f}", encoding="utf8"), 1):
                 if m in line:
                     res.append((repo, f, n + d))
                     break
@@ -196,6 +205,7 @@ for ch in range(1, 14):
 ROOTS = {k: v[0] for k, v in REPOS.items()}
 ROOTS["eips"] = f"{E}/EIPs"
 ROOTS["ssz"] = f"{E}/ssz-specs"
+ROOTS.update(KHAC)
 for k in TAY:
     if k not in da_dung:
         print(f"ánh xạ tay không dùng tới: {k}", file=sys.stderr)

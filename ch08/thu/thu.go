@@ -158,3 +158,19 @@ func Show(v *big.Int) string {
 }
 
 var _ = vm.CALL
+
+// TraceRaw chạy một giao dịch với công cụ theo vết có tên cho trước và trả về kết quả JSON;
+// trạng thái được khôi phục sau khi chạy.
+func (e *E) TraceRaw(tracer string, from, to common.Address, value *big.Int, data []byte) json.RawMessage {
+	t := mang.Must(tracers.DefaultDirectory.New(tracer, new(tracers.Context), json.RawMessage("{}"), params.MainnetChainConfig))
+	if value == nil {
+		value = new(big.Int)
+	}
+	snap := e.State.Snapshot()
+	ret, _, err := runtime.Call(to, data, e.config(from, value, t.Hooks))
+	if err != nil {
+		panic(fmt.Sprintf("%v %x", err, ret))
+	}
+	e.State.RevertToSnapshot(snap)
+	return mang.Must(t.GetResult())
+}

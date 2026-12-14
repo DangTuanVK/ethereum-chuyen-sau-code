@@ -1,0 +1,30 @@
+== nạp: từ sự kiện trên lớp 1 tới giao dịch trên lớp 2
+L1 khối 26630273 (18:20:23), nhật ký 599 -> L2 giao dịch 0x5f604bd29dc6d67f69dad42ab7923ba36589ba06ba077cf1b3844bb246d0949b
+   loại 0x7e, trạng thái 1, khối L2 160836864 (18:21:45), vị trí 1, chậm hơn khối L1 82 giây
+L1 khối 26630287 (18:23:11), nhật ký 708 -> L2 giao dịch 0x4181e3ba964220835a8de7943c0fd184ee2105c48f0d1bb57847769ad6d036fc
+   loại 0x7e, trạng thái 1, khối L2 160836947 (18:24:31), vị trí 1, chậm hơn khối L1 80 giây
+L1 khối 26630292 (18:24:11), nhật ký 802 -> L2 giao dịch 0xfccd4bcbc24690a18b86c281c35e11119d560ee4a894bc602d59567610f820f9
+   loại 0x7e, trạng thái 1, khối L2 160836977 (18:25:31), vị trí 1, chậm hơn khối L1 80 giây
+trong 100 khối L1: 4 sự kiện, 4 giao dịch suy dẫn có trên L2
+== lô: từ blob tới các khối lớp 2
+L1 khối 26630315, giao dịch 0xf7d95bc30741c6aa71d74eae74fed8838a358a0243f553324f6fee59a80de95a, 5 blob, người gửi 0x6887246668a3b87F54DeB3b94Ba47a6f63F32985
+5 blob, 624534 byte; kênh 77eac271d550d3b2673a0c1f6e9b7765 gồm 5 khung, đầy đủ ở khối L1 26630315
+lô dải 1: khối L2 160836961..160837067 (107 khối), 4397 giao dịch người dùng, gốc L1 cuối 26630307
+   khối cha khớp: true; gốc L1 khớp: true; khối L2 cuối 18:28:31, khối L1 chứa lô sau gốc 8 khối
+nén brotli: 1565560 byte -> 624414 byte; 1 lô, 107 khối L2, 4397 giao dịch, 142.0 byte blob mỗi giao dịch
+== rút: kiểm lại bằng chứng của một lệnh rút
+hash lệnh rút 0xabd0b7e0bdc9a580a71a0618287a1c1050118ab422a1a9a01c8562bbf6e2e57a, trùng sự kiện WithdrawalProven: true
+trò chơi số 0, loại 9, tạo lúc 2026-12-14 15:22:11, rootClaim 0xa0c491085ebfa8e2f6ff0cb0759db48254f44c4af6a530b48139ae1ae98b68e1
+siêu gốc của 2 chuỗi tại thời điểm 14:57:43, tính lại trùng rootClaim: true
+   chuỗi 10: gốc đầu ra 0xc4efec6a6f866b66...
+   chuỗi 130: gốc đầu ra 0x56419b46b6d928e0...
+gốc đầu ra tính lại từ bốn thành phần trùng với giá trị trong trò chơi: true
+khối L2 160830743: gốc trạng thái trùng true, hash trùng true, gốc lưu trữ của hợp đồng nhắn tin trùng true
+bằng chứng 6 nút, 2212 byte: giá trị 0x01, lỗi <nil>; gas 389282
+đổi một bit của khóa: giá trị 0x, có lỗi: false
+chờ sau khi chứng minh: 604800 giây; chờ sau khi trò chơi kết thúc: 302400 giây
+đồng hồ tối đa của mỗi bên trong trò chơi: 302400 giây
+lệnh rút 0x6ef8f30977... hoàn tất ở khối L1 26628453, 7.25 ngày sau khi chứng minh
+lệnh rút 0x6c0eb81567... hoàn tất ở khối L1 26628033, 511.57 ngày sau khi chứng minh
+lệnh rút 0x443adcb99f... hoàn tất ở khối L1 26627985, 43.80 ngày sau khi chứng minh
+lệnh rút 0x88f0953856... hoàn tất ở khối L1 26627985, 43.80 ngày sau khi chứng minh

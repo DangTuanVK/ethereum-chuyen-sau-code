@@ -14,3 +14,7 @@ done
 # DauGia dùng chung mã gói dữ liệu với DauGiaDung, nên chỉ sinh phần bytecode.
 echo "[]" > out/rong.abi
 abigen --v2 --abi out/rong.abi --bin out/DauGia.bin --pkg hopdong --type DauGia --out DauGia.go
+
+# Các hợp đồng của ViThongMinh.sol dùng chung kiểu PackedUserOperation, nên sinh vào một tệp.
+solc --optimize --combined-json abi,bin ViThongMinh.sol > out/ViThongMinh.json
+abigen --v2 --combined-json out/ViThongMinh.json --pkg hopdong --out ViThongMinh.go

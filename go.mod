@@ -3,6 +3,7 @@ module ethbook
 go 1.26.12
 
 require (
+	github.com/andybalholm/brotli v1.3.0
 	github.com/consensys/gnark-crypto v0.18.1
 	github.com/ethereum/go-ethereum v1.17.11
 	github.com/golang/snappy v1.0.1-0.20260716114414-9ae09f520e93

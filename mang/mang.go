@@ -42,9 +42,15 @@ type Net struct {
 }
 
 // New tạo mạng có Alice và Bob, mỗi người 100 ETH, áp dụng đúng quy tắc Osaka.
-func New() *Net {
+func New() *Net { return NewWith(nil) }
+
+// NewWith tạo mạng như New, kèm các tài khoản có sẵn trong khối gốc.
+func NewWith(extra types.GenesisAlloc) *Net {
 	eth100 := new(big.Int).Mul(big.NewInt(100), big.NewInt(params.Ether))
 	alloc := types.GenesisAlloc{Alice: {Balance: eth100}, Bob: {Balance: eth100}}
+	for a, acc := range extra {
+		alloc[a] = acc
+	}
 	b := simulated.NewBackend(alloc, func(_ *node.Config, c *ethconfig.Config) {
 		g := *c.Genesis
 		conf := *g.Config

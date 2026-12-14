@@ -1,0 +1,22 @@
+== bên xếp thứ tự bình thường, nhưng không nhận giao dịch của Alice
+  41 khối L2; các khối có giao dịch:
+    khối 6, thời điểm 12, gốc L1 1, xác định ở L1 2 (trễ 12 s), tự sinh false: [Bob1]
+    khối 12, thời điểm 24, gốc L1 2, xác định ở L1 3 (trễ 12 s), tự sinh false: [Bob2]
+    khối 18, thời điểm 36, gốc L1 3, xác định ở L1 4 (trễ 12 s), tự sinh false: [Alice gửi qua L1 Bob3]
+    khối 24, thời điểm 48, gốc L1 4, xác định ở L1 5 (trễ 12 s), tự sinh false: [Bob4]
+    khối 30, thời điểm 60, gốc L1 5, xác định ở L1 6 (trễ 12 s), tự sinh false: [Bob5]
+    khối 36, thời điểm 72, gốc L1 6, xác định ở L1 7 (trễ 12 s), tự sinh false: [Bob6]
+== lô nhảy từ gốc 2 sang gốc 4 để tránh lệnh nạp ở gốc 3
+  L1 5: loại lô (gốc 4, thời điểm 36): bỏ qua một gốc
+  17 khối L2; các khối có giao dịch:
+    khối 6, thời điểm 12, gốc L1 1, xác định ở L1 2 (trễ 12 s), tự sinh false: [Bob1]
+    khối 12, thời điểm 24, gốc L1 2, xác định ở L1 3 (trễ 12 s), tự sinh false: [Bob2]
+== bên xếp thứ tự dừng sau gốc 2; Alice nạp ở khối L1 số 3 và số 5
+  L1 14: loại lô (gốc 3, thời điểm 36): sai thời điểm
+  59 khối L2; các khối có giao dịch:
+    khối 6, thời điểm 12, gốc L1 1, xác định ở L1 2 (trễ 12 s), tự sinh false: [Bob1]
+    khối 12, thời điểm 24, gốc L1 2, xác định ở L1 3 (trễ 12 s), tự sinh false: [Bob2]
+    khối 18, thời điểm 36, gốc L1 3, xác định ở L1 13 (trễ 120 s), tự sinh true: [Alice rút 3 ETH]
+    khối 30, thời điểm 60, gốc L1 5, xác định ở L1 15 (trễ 120 s), tự sinh true: [Alice rút 1 ETH]
+  số khối tự sinh: 42 ; khối cuối: thời điểm 118 gốc 9
+với W = 3600 khối, lệnh nạp được xác định chậm nhất sau 12 giờ

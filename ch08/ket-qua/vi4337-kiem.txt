@@ -1,0 +1,9 @@
+== ví dùng chữ ký của chủ
+  được   ví đọc một slot của ví (lưu trữ của ví)
+== ví, phí trả bằng token
+  CẦN CỌC bên trả hộ ghi một slot của token (gắn với bên trả hộ)
+  được   bên trả hộ ghi một slot của token (gắn với ví)
+  được   ví đọc một slot của ví (lưu trữ của ví)
+== ví đọc đồng hồ khi xác minh
+  CẤM    ví dùng TIMESTAMP
+  được   ví đọc một slot của ViDocGio (lưu trữ của ví)

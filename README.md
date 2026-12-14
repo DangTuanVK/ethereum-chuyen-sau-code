@@ -43,6 +43,11 @@ Một số chương trình cần thêm công cụ hoặc dữ liệu:
 - **Nút Geth cục bộ** (các chương trình dùng gói `ch11/nut`) cần chương trình `geth` trong `PATH`.
 - **Dữ liệu mạng chính**: các chương trình của Chương 1 và một số chương khác nhận địa chỉ
   RPC ở tham số đầu; một số ví dụ của Chương 9 cần tệp dữ liệu tải từ nút beacon.
+- **Dữ liệu công khai đọc trực tiếp**: `ch08/vi4337` (lấy mã EntryPoint v0.9 từ mạng chính,
+  đối chiếu hash), `ch09/mevboost` (API dữ liệu của các relay), `ch09/nhiemvu` (Beacon API),
+  `ch12/cau` (OP Mainnet). Có thể đổi địa chỉ nút bằng các biến môi trường `RPC`, `RPC2`,
+  `BEACON`. Dữ liệu blob chỉ tồn tại khoảng 18 ngày, nên `ch12/cau lo` cần đổi số khối khi
+  chạy lại sau thời gian này.
 - **Biên dịch lại hợp đồng** (`hopdong/sinhma.sh`) cần `solc` 0.9.0 và `abigen`.
 
 Cách dựng đầy đủ môi trường, gồm thư mục `ethereum-tools`, nằm ở phụ lục "Cài đặt môi trường và chạy lại các ví dụ" của sách.

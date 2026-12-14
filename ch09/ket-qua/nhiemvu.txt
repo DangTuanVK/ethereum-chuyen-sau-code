@@ -1,0 +1,13 @@
+giờ của nút lệch -259.2 s so với máy này
+  ATTESTATION_DUE_BPS = 3333
+  AGGREGATE_DUE_BPS = 6667
+  PROPOSER_REORG_CUTOFF_BPS = 1667
+  SLOT_DURATION_MS = 12000
+  FULU_FORK_VERSION = 0x06000000
+[slot 15870893 +6.2 s] epoch 495965: validator 2367707 chứng thực ở slot 15870894, ủy ban 11 trong 64, vị trí 133 trong 349
+[slot 15870893 +6.5 s] người đề xuất của slot này: validator 2292517
+[slot 15870894 +4.2 s] dữ liệu: đầu chuỗi 0x95f35b01b3..., source epoch 495964, target epoch 495965 0x854a78d591...
+  giá trị được ký: 0xe8315e70385238b54a215fb2e67291518c398825a229e32cd0d30c54cd93928e
+[slot 15870895 +6.2 s] khối 15870895 chứa phiếu ở bit 3837 + 133 = 3970; dữ liệu trùng: true; khoảng cách đưa vào: 1 slot
+thưởng chứng thực ở epoch 495963 của validator 2367707 (gwei): head 135850, target 252476, source 135951, rò rỉ 0
+  mức lý tưởng với số dư 2048000000000 gwei: head 135850, target 252476, source 135951

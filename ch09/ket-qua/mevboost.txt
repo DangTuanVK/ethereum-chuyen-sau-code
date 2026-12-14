@@ -1,0 +1,17 @@
+slot 15870080..15870719: 640 slot, 640 có khối, 596 khối có trong dữ liệu của ít nhất một relay
+  relay.ultrasound.money              517 khối
+  titanrelay.xyz                      487 khối
+  bloxroute.regulated.blxrbdn.com     156 khối
+  boost-relay.flashbots.net            25 khối
+  agnostic-relay.net                   21 khối
+  aestus.live                         325 khối
+giá thắng (ETH): trung vị 0.0092, phân vị 90 0.0216, lớn nhất 0.6230, trung bình 0.0153
+khối có giao dịch cuối mang đúng giá thắng: 490, trong đó gửi thẳng cho người đề xuất: 7
+số relay cùng công bố một khối: map[1:99 2:169 3:242 4:66 5:16 6:4]
+địa chỉ nhận phí của khối (bên dựng khối): 11
+  0x4838B106FCe9647Bdf1E7877BF73cE8B0BAD5f97  355 khối, 59.6%  "Titan (titanbuilder.xyz)"
+  0x396343362be2A4dA1cE0C1C210945346fb82Aa49  122 khối, 20.5%  "✨ Quasar (quasar.win) ✨"
+  0xdadB0d80178819F2319190D340ce9A924f783711   57 khối, 9.6%  "BuilderNet"
+  0x85C2E985A4fb5c3fF25eE27Ee424abd851E4cB33   30 khối, 5.0%  "bombora.build 🌊"
+  0xFB74767C1ce1aadA0a0E114441173b57f8C1571b   16 khối, 2.7%  "Eureka (eurekabuilder.xyz)"
+  0xDa5dB751929A72bEF2E7A0a81aE87834f27e4FcB    7 khối, 1.2%  "Zeus (zeusbuilder.xyz)"
