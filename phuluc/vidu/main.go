@@ -1,4 +1,4 @@
-// Gas của đoạn mã ví dụ trong Phụ lục D, theo quy tắc Osaka.
+// Gas của đoạn mã ví dụ trong phụ lục về lệnh EVM, theo quy tắc Osaka.
 package main
 
 import (

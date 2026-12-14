@@ -1,4 +1,4 @@
-"""Sinh bảng tra ngược của Phụ lục F: từ hàm hoặc kiểu của Geth tới tệp định nghĩa và mục
+"""Sinh bảng tra ngược của phụ lục tra từ mã về sách: từ hàm hoặc kiểu của Geth tới tệp định nghĩa và mục
 của sách nhắc tới. Chạy từ thư mục gốc của sách:
 
     python3 code/phuluc/tranguoc.py > chapters/phuluc-f/bang.tex

@@ -1,4 +1,4 @@
-// Các cấu trúc Go dùng trong sách, gói trong một chương trình nhỏ (Phụ lục C).
+// Các cấu trúc Go dùng trong sách, gói trong một chương trình nhỏ (phụ lục về Go).
 package main
 
 import (

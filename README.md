@@ -19,7 +19,7 @@ chNN/ket-qua/      kết quả chạy thật (lantheo.txt: ngăn xếp của m�
 hopdong/           hợp đồng Solidity dùng chung, bytecode và mã Go sinh bởi abigen
 mang/              mạng thử trong bộ nhớ theo quy tắc Osaka, tài khoản Alice, Bob, Carol
 phuluc/            chương trình của các phụ lục
-thuchanh/vet/      in ngăn xếp lời gọi tại một hàm của Geth, không sửa mã Geth (Phụ lục E)
+thuchanh/vet/      in ngăn xếp lời gọi tại một hàm của Geth, không sửa mã Geth
 VERSIONS.md        phiên bản Geth, các kho đặc tả và công cụ dùng trong sách
 ```
 
@@ -45,7 +45,7 @@ Một số chương trình cần thêm công cụ hoặc dữ liệu:
   RPC ở tham số đầu; một số ví dụ của Chương 9 cần tệp dữ liệu tải từ nút beacon.
 - **Biên dịch lại hợp đồng** (`hopdong/sinhma.sh`) cần `solc` 0.9.0 và `abigen`.
 
-Cách dựng đầy đủ môi trường, gồm thư mục `ethereum-tools`, nằm ở Phụ lục B của sách.
+Cách dựng đầy đủ môi trường, gồm thư mục `ethereum-tools`, nằm ở phụ lục "Cài đặt môi trường và chạy lại các ví dụ" của sách.
 
 Hai chương trình `phuluc/nguonma.py` và `phuluc/tranguoc.py` đọc tệp LaTeX của sách để gắn
 số dòng mã; chúng không chạy được nếu chỉ có kho này.
