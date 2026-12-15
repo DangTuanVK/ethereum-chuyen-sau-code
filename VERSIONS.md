@@ -19,12 +19,17 @@ Ghi ngày 13/12/2026. Mọi trích dẫn mã và số dòng trong sách lấy th
 | [optimism](https://github.com/ethereum-optimism/optimism) | nhánh mặc định | `167f6701be3ef3d4539e3d92870c945778751080` | 11/12/2026 |
 | [openzeppelin-contracts](https://github.com/OpenZeppelin/openzeppelin-contracts) | `v5.7.0` | `cab19933c33c2ad1d4c7a84864a3601dddfd16f3` | 29/07/2026 |
 | [snarkjs](https://github.com/iden3/snarkjs) | `v0.8.0` | `f4f9035fdc5468148c67a88b0cc7ae5517d60fca` | 10/12/2026 |
+| [lido-core](https://github.com/lidofinance/core) | `v4.1.0` | `1440c830eb1d0916a436468a71cd73bc8b8deffb` | 07/10/2026 |
+| [rocketpool](https://github.com/rocket-pool/rocketpool) | `v1.4` | `fb7d9c428dc3dddc3fbd3e634e3cb365655df89e` | 09/02/2026 |
+| [charon](https://github.com/ObolNetwork/charon) | `v1.11.5` | `9739afe05864630ceb1499aa0c59e01c9c701b41` | 11/12/2026 |
+| [eigenlayer-contracts](https://github.com/Layr-Labs/eigenlayer-contracts) | `v1.13.0` | `ef8f97992241338cb88335b9d74295e33321b780` | 24/06/2026 |
+| [chainlink-evm](https://github.com/smartcontractkit/chainlink-evm) | `contracts-v2.0.0` (sparse) | `e162754ee3348c8c44a691669f710a06761dd67f` | 20/11/2026 |
 
 go-ethereum dùng bản phát hành v1.17.11 (phát hành ngày 03/12/2026), mới nhất lúc ghi. Các repo còn lại dùng commit mới nhất của nhánh mặc định.
 
 ## Lấy lại đúng các phiên bản này
 
-Chạy trong một thư mục tên `code-ethereum`, đặt cạnh thư mục `code` (xem README):
+Chạy trong thư mục chứa file này:
 
 ```bash
 [ -d go-ethereum ] || git clone https://github.com/ethereum/go-ethereum.git
@@ -57,6 +62,17 @@ git -C optimism checkout 167f6701be3ef3d4539e3d92870c945778751080
 git -C openzeppelin-contracts checkout v5.7.0
 [ -d snarkjs ] || git clone --filter=blob:none https://github.com/iden3/snarkjs.git
 git -C snarkjs checkout v0.8.0
+[ -d lido-core ] || git clone --filter=blob:none https://github.com/lidofinance/core.git lido-core
+git -C lido-core checkout v4.1.0
+[ -d rocketpool ] || git clone --filter=blob:none https://github.com/rocket-pool/rocketpool.git
+git -C rocketpool checkout v1.4
+[ -d charon ] || git clone --filter=blob:none https://github.com/ObolNetwork/charon.git
+git -C charon checkout v1.11.5
+[ -d eigenlayer-contracts ] || git clone --filter=blob:none https://github.com/Layr-Labs/eigenlayer-contracts.git
+git -C eigenlayer-contracts checkout v1.13.0
+[ -d chainlink-evm ] || git clone --filter=blob:none --no-checkout https://github.com/smartcontractkit/chainlink-evm.git
+git -C chainlink-evm sparse-checkout set --no-cone 'contracts/src/v0.8/shared/interfaces/*' 'contracts/src/v0.8/data-feeds/*'
+git -C chainlink-evm checkout contracts-v2.0.0
 ```
 
 ## Công cụ chạy ví dụ

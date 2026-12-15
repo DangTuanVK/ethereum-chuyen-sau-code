@@ -1,0 +1,16 @@
+F_17: f(1..4) = 10 2 15 15
+  λ_1 = 3  λ_2 = 14  λ_3 = 1  -> f(0) = 5 với [1 2 3]
+  λ_2 = 6  λ_3 = 9  λ_4 = 3  -> f(0) = 5 với [2 3 4]
+khóa công khai 8bb0ddec2417..., 4 phần khóa, ngưỡng 3; ký 4 phần: 1.924ms
+  nút 1: phần khóa công khai b515539df6a4..., chữ ký thành phần hợp lệ với phần khóa: true
+  nút 2: phần khóa công khai aa792d4622f7..., chữ ký thành phần hợp lệ với phần khóa: true
+  nút 3: phần khóa công khai 981c01b7f4ee..., chữ ký thành phần hợp lệ với phần khóa: true
+  nút 4: phần khóa công khai b375349eecad..., chữ ký thành phần hợp lệ với phần khóa: true
+  ghép [1 2 3]: trùng chữ ký của khóa gốc true, hợp lệ với khóa công khai true (681µs)
+  ghép [1 2 4]: trùng chữ ký của khóa gốc true, hợp lệ với khóa công khai true (694µs)
+  ghép [1 3 4]: trùng chữ ký của khóa gốc true, hợp lệ với khóa công khai true (692µs)
+  ghép [2 3 4]: trùng chữ ký của khóa gốc true, hợp lệ với khóa công khai true (674µs)
+  ghép [1 2 3 4]: trùng chữ ký của khóa gốc true, hợp lệ với khóa công khai true (885µs)
+  ghép [1 2] (dưới ngưỡng): hợp lệ false
+  nút 3 ký thông điệp khác: chữ ký ghép hợp lệ false; kiểm tra từng phần: true true false
+  nội suy khóa công khai từ nút 2, 3, 4 trùng khóa gốc: true

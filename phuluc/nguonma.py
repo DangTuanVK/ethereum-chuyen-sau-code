@@ -23,7 +23,8 @@ REPOS = {
 }
 # Các kho chỉ dùng qua bảng TAY hoặc \\nguonalg, không dò tự động.
 KHAC = {"aa": f"{E}/account-abstraction", "boost": f"{E}/mev-boost", "bspec": f"{E}/builder-specs", "op": f"{E}/optimism",
-        "oz": f"{E}/openzeppelin-contracts", "snark": f"{E}/snarkjs"}
+        "oz": f"{E}/openzeppelin-contracts", "snark": f"{E}/snarkjs",
+        "lido": f"{E}/lido-core", "rpl": f"{E}/rocketpool", "charon": f"{E}/charon", "eigen": f"{E}/eigenlayer-contracts", "chainlink": f"{E}/chainlink-evm"}
 LANG_REPOS = {"go": ("geth", "sach"), "python": ("exec", "cons", "sach"), "solidity": ("sach",)}
 
 
@@ -97,6 +98,11 @@ TAY = {
     (7, "address previousOwner = _update("): [("oz", "contracts/token/ERC721/ERC721.sol", "function transferFrom(", 0), ("oz", "contracts/token/ERC721/ERC721.sol", "function _update(", 0)],
     (8, "revert ERC2612InvalidSigner("): [("oz", "contracts/token/ERC20/extensions/ERC20Permit.sol", "function permit(", 0)],
     (12, "function checkField(v)"): [("snark", "templates/verifier_groth16_bn128.sol.ejs", "function checkField(v)", 0)],
+    (9, "return getPooledEthByShares(_sharesOf(_account));"): [("lido", "contracts/0.4.24/StETH.sol", "function balanceOf(", 0), ("lido", "contracts/0.4.24/StETH.sol", "function getPooledEthByShares(", 0)],
+    (9, "uint256 wstETHAmount = stETH.getSharesByPooledEth(_stETHAmount);"): [("lido", "contracts/0.6.12/WstETH.sol", "function wrap(", 0)],
+    (8, "returns (uint80 roundId, int256 answer, uint256 startedAt, uint256 updatedAt, uint80 answeredInRound);"): [("chainlink", "contracts/src/v0.8/shared/interfaces/AggregatorV3Interface.sol", "interface AggregatorV3Interface", 0)],
+    (8, "return assets.mulDiv(totalSupply() + 10 ** _decimalsOffset(), totalAssets() + 1, rounding);"): [("oz", "contracts/token/ERC20/extensions/ERC4626.sol", "function _convertToShares(", 0), ("oz", "contracts/token/ERC20/extensions/ERC4626.sol", "function _convertToAssets(", 0)],
+    (9, "if err := complete.Recover(rawSigns, rawIDs); err != nil {"): [("charon", "tbls/herumi.go", "func (Herumi) ThresholdAggregate(", 0)],
     (6, "blockAccessList.Merge(PreExecution("): [("geth", "core/state_processor.go", "blockAccessList.Merge(PreExecution(", 0)],
     (12, "scaledExcess := parentBlobGasUsed"): [("geth", "consensus/misc/eip4844/eip4844.go", "excessBlobGas = parentExcessBlobGas + parentBlobGasUsed", -1)],
     (4, "func (tx *LegacyTx) sigHash("): [("geth", "core/types/tx_dynamic_fee.go", ") sigHash(", 0), ("geth", "core/types/tx_legacy.go", ") sigHash(", 0)],

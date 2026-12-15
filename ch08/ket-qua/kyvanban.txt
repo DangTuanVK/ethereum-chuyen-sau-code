@@ -1,0 +1,8 @@
+văn bản 48 byte; dữ liệu được băm 76 byte, bắt đầu bằng 19457468
+hash EIP-191: c96e67b3bc7ddac538149763a0bb1f4ba7bc2678e645f9d88007821dd7df36a1
+Keccak của văn bản gốc: 058ce0e774f79506b4357dea903b1dd436216d3087972ce3d699277c5c3d39bd
+chữ ký 65 byte; khôi phục được địa chỉ Alice: true
+cùng chữ ký trên văn bản nonce 8 cho địa chỉ Alice: false
+giải mã thành giao dịch: transaction type not supported
+giá trị RLP đầu tiên: loại Byte, nội dung 19, còn lại 75 byte, lỗi <nil>
+giải mã thành một giá trị RLP duy nhất: rlp: input contains more than one value

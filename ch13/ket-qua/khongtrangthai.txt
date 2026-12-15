@@ -1,0 +1,22 @@
+   1000 tài khoản,  40 giao dịch, khối   6717 byte: bằng chứng   1 header, 5 mã (2406 byte),    77 nút cây (  15185 byte), RLP   18392 byte
+    chạy lại không cần trạng thái: lỗi <nil>; gốc trạng thái trùng true, gốc biên nhận trùng true
+    bỏ từng nút trong 77 nút: 15 lần chạy lỗi, 62 lần ra gốc sai, 0 lần không ảnh hưởng
+       3 lần: could not apply tx 0 [0x0c814031ac4f498ac8d36631272be66a8702da71a1a93f8f38ac04dfc95ff617]: nonce too
+       3 lần: failed to process consolidation queue: empty system contract: no code at 0x0000BBdDc7CE488642fb579F8
+       3 lần: failed to process withdrawal queue: empty system contract: no code at 0x00000961Ef480Eb55e80D19ad835
+       5 lần: invalid gas used
+       1 lần: missing trie node 2d95ee692baf7e63c2805767dba1b2675df09d841478a809511983b845c09695
+    bỏ mã của hợp đồng token (1308 byte): lỗi invalid gas used (remote: 1449960 local: 868600)
+    thêm một nút thừa: lỗi <nil>, gốc trùng true
+   1000 tài khoản, 100 giao dịch, khối  15867 byte: bằng chứng   1 header, 5 mã (2406 byte),   137 nút cây (  23676 byte), RLP   27006 byte
+    chạy lại không cần trạng thái: lỗi <nil>; gốc trạng thái trùng true, gốc biên nhận trùng true
+  10000 tài khoản, 100 giao dịch, khối  15862 byte: bằng chứng   1 header, 5 mã (2406 byte),   191 nút cây (  47525 byte), RLP   51010 byte
+    chạy lại không cần trạng thái: lỗi <nil>; gốc trạng thái trùng true, gốc biên nhận trùng true
+ 100000 tài khoản, 100 giao dịch, khối  15865 byte: bằng chứng   1 header, 5 mã (2406 byte),   243 nút cây (  71674 byte), RLP   75319 byte
+    chạy lại không cần trạng thái: lỗi <nil>; gốc trạng thái trùng true, gốc biên nhận trùng true
+ 100000 tài khoản,  20 giao dịch, khối   3665 byte: bằng chứng   1 header, 5 mã (2406 byte),    89 nút cây (  27575 byte), RLP   30838 byte
+    chạy lại không cần trạng thái: lỗi <nil>; gốc trạng thái trùng true, gốc biên nhận trùng true
+ 100000 tài khoản, 200 giao dịch, khối  31188 byte: bằng chứng   1 header, 5 mã (2406 byte),   420 nút cây ( 118326 byte), RLP  122403 byte
+    chạy lại không cần trạng thái: lỗi <nil>; gốc trạng thái trùng true, gốc biên nhận trùng true
+ 100000 tài khoản, 400 giao dịch, khối  62032 byte: bằng chứng   1 header, 5 mã (2406 byte),   750 nút cây ( 208023 byte), RLP  212913 byte
+    chạy lại không cần trạng thái: lỗi <nil>; gốc trạng thái trùng true, gốc biên nhận trùng true
