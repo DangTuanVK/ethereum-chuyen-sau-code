@@ -98,6 +98,7 @@ TAY = {
     (7, "address previousOwner = _update("): [("oz", "contracts/token/ERC721/ERC721.sol", "function transferFrom(", 0), ("oz", "contracts/token/ERC721/ERC721.sol", "function _update(", 0)],
     (8, "revert ERC2612InvalidSigner("): [("oz", "contracts/token/ERC20/extensions/ERC20Permit.sol", "function permit(", 0)],
     (12, "function checkField(v)"): [("snark", "templates/verifier_groth16_bn128.sol.ejs", "function checkField(v)", 0)],
+    (11, "Accounts []*AccountData // dãy tài khoản liên tiếp"): [("geth", "eth/protocols/snap/protocol.go", "type GetAccountRangePacket struct", 0), ("geth", "eth/protocols/snap/protocol.go", "type AccountRangePacket struct", 0)],
     (9, "return getPooledEthByShares(_sharesOf(_account));"): [("lido", "contracts/0.4.24/StETH.sol", "function balanceOf(", 0), ("lido", "contracts/0.4.24/StETH.sol", "function getPooledEthByShares(", 0)],
     (9, "uint256 wstETHAmount = stETH.getSharesByPooledEth(_stETHAmount);"): [("lido", "contracts/0.6.12/WstETH.sol", "function wrap(", 0)],
     (8, "returns (uint80 roundId, int256 answer, uint256 startedAt, uint256 updatedAt, uint80 answeredInRound);"): [("chainlink", "contracts/src/v0.8/shared/interfaces/AggregatorV3Interface.sol", "interface AggregatorV3Interface", 0)],
