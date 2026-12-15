@@ -22,7 +22,8 @@ REPOS = {
     "sach": ("code", ["**/*.go", "**/*.sol", "**/*.py"], ("thuchanh/",)),
 }
 # Các kho chỉ dùng qua bảng TAY hoặc \\nguonalg, không dò tự động.
-KHAC = {"aa": f"{E}/account-abstraction", "boost": f"{E}/mev-boost", "bspec": f"{E}/builder-specs", "op": f"{E}/optimism"}
+KHAC = {"aa": f"{E}/account-abstraction", "boost": f"{E}/mev-boost", "bspec": f"{E}/builder-specs", "op": f"{E}/optimism",
+        "oz": f"{E}/openzeppelin-contracts", "snark": f"{E}/snarkjs"}
 LANG_REPOS = {"go": ("geth", "sach"), "python": ("exec", "cons", "sach"), "solidity": ("sach",)}
 
 
@@ -91,6 +92,10 @@ def locate(block, lang):
 # Khối bị rút gọn, ngắt dòng lại, hoặc có dòng đầu quá ngắn để dò tự động:
 # (chương, đoạn văn bản có trong khối) -> [(kho, tệp, dấu hiệu, độ dời so với dòng chứa dấu hiệu)].
 TAY = {
+    (7, "success := call(gas(), token"): [("oz", "contracts/token/ERC20/utils/SafeERC20.sol", "function _safeTransfer(", 0)],
+    (7, "address previousOwner = _update("): [("oz", "contracts/token/ERC721/ERC721.sol", "function transferFrom(", 0), ("oz", "contracts/token/ERC721/ERC721.sol", "function _update(", 0)],
+    (8, "revert ERC2612InvalidSigner("): [("oz", "contracts/token/ERC20/extensions/ERC20Permit.sol", "function permit(", 0)],
+    (12, "function checkField(v)"): [("snark", "templates/verifier_groth16_bn128.sol.ejs", "function checkField(v)", 0)],
     (6, "blockAccessList.Merge(PreExecution("): [("geth", "core/state_processor.go", "blockAccessList.Merge(PreExecution(", 0)],
     (12, "scaledExcess := parentBlobGasUsed"): [("geth", "consensus/misc/eip4844/eip4844.go", "excessBlobGas = parentExcessBlobGas + parentBlobGasUsed", -1)],
     (4, "func (tx *LegacyTx) sigHash("): [("geth", "core/types/tx_dynamic_fee.go", ") sigHash(", 0), ("geth", "core/types/tx_legacy.go", ") sigHash(", 0)],

@@ -17,6 +17,8 @@ Ghi ngày 13/12/2026. Mọi trích dẫn mã và số dòng trong sách lấy th
 | [beacon-APIs](https://github.com/ethereum/beacon-APIs) | nhánh mặc định | `64763d44e4ed09eef432c5b94d9688a444064b13` | 10/12/2026 |
 | [mev-boost](https://github.com/PBS-Foundation/mev-boost) | nhánh mặc định | `6a98df38ed7e3ab36f775c2f307802ebf1e23b91` | 09/12/2026 |
 | [optimism](https://github.com/ethereum-optimism/optimism) | nhánh mặc định | `167f6701be3ef3d4539e3d92870c945778751080` | 11/12/2026 |
+| [openzeppelin-contracts](https://github.com/OpenZeppelin/openzeppelin-contracts) | `v5.7.0` | `cab19933c33c2ad1d4c7a84864a3601dddfd16f3` | 29/07/2026 |
+| [snarkjs](https://github.com/iden3/snarkjs) | `v0.8.0` | `f4f9035fdc5468148c67a88b0cc7ae5517d60fca` | 10/12/2026 |
 
 go-ethereum dùng bản phát hành v1.17.11 (phát hành ngày 03/12/2026), mới nhất lúc ghi. Các repo còn lại dùng commit mới nhất của nhánh mặc định.
 
@@ -51,6 +53,10 @@ git -C beacon-APIs checkout 64763d44e4ed09eef432c5b94d9688a444064b13
 git -C mev-boost checkout 6a98df38ed7e3ab36f775c2f307802ebf1e23b91
 [ -d optimism ] || git clone --filter=blob:none https://github.com/ethereum-optimism/optimism.git
 git -C optimism checkout 167f6701be3ef3d4539e3d92870c945778751080
+[ -d openzeppelin-contracts ] || git clone --filter=blob:none https://github.com/OpenZeppelin/openzeppelin-contracts.git
+git -C openzeppelin-contracts checkout v5.7.0
+[ -d snarkjs ] || git clone --filter=blob:none https://github.com/iden3/snarkjs.git
+git -C snarkjs checkout v0.8.0
 ```
 
 ## Công cụ chạy ví dụ

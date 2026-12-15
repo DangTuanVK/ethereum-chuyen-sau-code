@@ -4,20 +4,24 @@
 package main
 
 import (
+	"bytes"
 	"context"
 	"crypto/sha256"
 	"fmt"
 	"math/big"
+	"os"
 	"time"
 
 	"ethbook/hopdong"
 	"ethbook/mang"
+	"ethbook/thuvien"
 
 	"github.com/consensys/gnark-crypto/ecc/bn254"
 	"github.com/consensys/gnark-crypto/ecc/bn254/fr"
 	"github.com/ethereum/go-ethereum"
 	"github.com/ethereum/go-ethereum/common"
 	"github.com/ethereum/go-ethereum/core/types"
+	"github.com/ethereum/go-ethereum/crypto"
 )
 
 var ctx = context.Background()
@@ -330,6 +334,26 @@ func main() {
 		// Đầu vào y + r cho cùng điểm L, nếu hợp đồng không chặn.
 		_, err6 := call(addr, c.PackVerify(b1(p.a), b2(p.b), b1(p.c), new(big.Int).Add(yb, R)))
 		fmt.Printf("đầu vào y + r: lỗi %v\n", err6)
+		// Hợp đồng do mẫu của snarkjs sinh ra, với cùng khóa kiểm tra và cùng bằng chứng.
+		if _, e := os.Stat(thuvien.Dir + "/snarkjs"); e == nil {
+			var ks [18]string
+			for i := range k {
+				ks[i] = k[i].String()
+			}
+			d := send(nil, thuvien.Groth16(ks))
+			sel := crypto.Keccak256([]byte("verifyProof(uint256[2],uint256[2][2],uint256[2],uint256[1])"))[:4]
+			as := func(data []byte) []byte { return append(bytes.Clone(sel), data[4:]...) } // bố trí tham số giống nhau
+			fmt.Printf("snarkjs: triển khai %d gas, mã chạy %d byte\n", d.GasUsed, len(mang.Must(n.CodeAt(ctx, d.ContractAddress, nil))))
+			for _, x := range []struct {
+				name string
+				data []byte
+			}{{"bằng chứng đúng", data}, {"đầu vào y + 1", c.PackVerify(b1(p.a), b2(p.b), b1(p.c), new(big.Int).Add(yb, big.NewInt(1)))},
+				{"C không nằm trên đường cong", c.PackVerify(b1(p.a), b2(p.b), off, yb)},
+				{"đầu vào y + r", c.PackVerify(b1(p.a), b2(p.b), b1(p.c), new(big.Int).Add(yb, R))}} {
+				ok, err := call(d.ContractAddress, as(x.data))
+				fmt.Printf("snarkjs, %s: %v (lỗi %v), giao dịch dùng %d gas\n", x.name, ok, err, send(&d.ContractAddress, as(x.data)).GasUsed)
+			}
+		}
 		fmt.Printf("gas của ba hợp đồng tiền biên dịch: nhân 6000 + cộng 150 + ghép cặp (45000 + 4*34000) = %d\n", 6000+150+45000+4*34000)
 	}
 }

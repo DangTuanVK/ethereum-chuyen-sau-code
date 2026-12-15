@@ -8,12 +8,17 @@ bằng chứng thứ hai, cùng nhân chứng: khác bằng chứng đầu: true
 C thay bằng C + G: false (lỗi <nil>)
 C không nằm trên đường cong: lỗi execution reverted: pairing
 đầu vào y + r: lỗi execution reverted: input
+snarkjs: triển khai 345590 gas, mã chạy 1352 byte
+snarkjs, bằng chứng đúng: true (lỗi <nil>), giao dịch dùng 214210 gas
+snarkjs, đầu vào y + 1: false (lỗi <nil>), giao dịch dùng 214210 gas
+snarkjs, C không nằm trên đường cong: false (lỗi <nil>), giao dịch dùng 2953698 gas
+snarkjs, đầu vào y + r: false (lỗi <nil>), giao dịch dùng 32590 gas
 gas của ba hợp đồng tiền biên dịch: nhân 6000 + cộng 150 + ghép cặp (45000 + 4*34000) = 187150
 == N = 64 ràng buộc
-thiết lập 27 ms, tạo bằng chứng 29 ms, kiểm tra bằng Go 1.1 ms: true
+thiết lập 31 ms, tạo bằng chứng 31 ms, kiểm tra bằng Go 1.1 ms: true
 triển khai hợp đồng: 507990 gas, mã chạy 2043 byte
 verify trên chuỗi: true (lỗi <nil>); giao dịch dùng 217409 gas; dữ liệu gọi 292 byte (0 byte 0)
 == N = 256 ràng buộc
-thiết lập 126 ms, tạo bằng chứng 131 ms, kiểm tra bằng Go 1.0 ms: true
+thiết lập 142 ms, tạo bằng chứng 151 ms, kiểm tra bằng Go 1.1 ms: true
 triển khai hợp đồng: 507990 gas, mã chạy 2043 byte
 verify trên chuỗi: true (lỗi <nil>); giao dịch dùng 217385 gas; dữ liệu gọi 292 byte (2 byte 0)

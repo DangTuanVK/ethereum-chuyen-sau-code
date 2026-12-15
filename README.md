@@ -48,6 +48,9 @@ Một số chương trình cần thêm công cụ hoặc dữ liệu:
   `ch12/cau` (OP Mainnet). Có thể đổi địa chỉ nút bằng các biến môi trường `RPC`, `RPC2`,
   `BEACON`. Dữ liệu blob chỉ tồn tại khoảng 18 ngày, nên `ch12/cau lo` cần đổi số khối khi
   chạy lại sau thời gian này.
+- **Hợp đồng của thư viện ngoài**: `ch07/thuvien` và phần cuối của `ch12/groth16` biên dịch mã của
+  OpenZeppelin và mẫu của snarkjs từ `../code-ethereum/`, cần `solc` 0.9.0 trong `PATH`. Gói
+  `thuvien/` chỉ đổi dòng `pragma` trong bản sao tạm; mã của hai thư viện không nằm trong kho này.
 - **Biên dịch lại hợp đồng** (`hopdong/sinhma.sh`) cần `solc` 0.9.0 và `abigen`.
 
 Cách dựng đầy đủ môi trường, gồm thư mục `ethereum-tools`, nằm ở phụ lục "Cài đặt môi trường và chạy lại các ví dụ" của sách.

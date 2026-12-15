@@ -1,0 +1,11 @@
+== safeTransfer
+đúng chuẩn           OpenZeppelin: thành công true; hàm safe của sách: true
+không trả về gì      OpenZeppelin: thành công true; hàm safe của sách: true
+trả về false         OpenZeppelin: thành công false; hàm safe của sách: false
+địa chỉ không có mã  OpenZeppelin: thành công false; hàm safe của sách: false
+== ERC-721, Alice chuyển số 1 trong hai đơn vị cho Bob
+OpenZeppelin   trạng thái 1, khung 37926 gas
+Nft của sách   trạng thái 1, khung 37627 gas
+== permit: Alice cho phép Bob, chữ ký EIP-712
+OpenZeppelin   trạng thái 1, hạn mức 70, khung 51461 gas; phát lại bị từ chối: true; chủ là địa chỉ 0 bị từ chối: true
+GiayPhep       trạng thái 1, hạn mức 70, khung 49406 gas; phát lại bị từ chối: true; chủ là địa chỉ 0 bị từ chối: true

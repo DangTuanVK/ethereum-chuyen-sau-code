@@ -14,7 +14,7 @@ import re, sys
 
 E = "code-ethereum/"
 R = {"geth": "go-ethereum", "exec": "execution-specs", "cons": "consensus-specs", "aa": "account-abstraction",
-     "boost": "mev-boost", "op": "optimism"}
+     "boost": "mev-boost", "op": "optimism", "oz": "openzeppelin-contracts", "snark": "snarkjs"}
 
 
 def strip(line, lang):
