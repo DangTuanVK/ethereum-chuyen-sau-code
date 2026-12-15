@@ -70,7 +70,15 @@ def check(block, lang, refs):
     at = srcs[0][1][int(refs[0][2]) - 1]
     marked, first, fresh = False, True, False
     mark = "# ..." if lang == "python" else "// ..."
+    doc = False
     for line in block:
+        if lang == "python" and line.strip().startswith('"""'):  # chuỗi tài liệu: bỏ qua như phía nguồn
+            doc = not doc if line.strip().count('"""') == 1 else doc
+            out.append(line)
+            continue
+        if doc:
+            out.append(line)
+            continue
         if not line.strip():
             out.append(line)
             fresh = True

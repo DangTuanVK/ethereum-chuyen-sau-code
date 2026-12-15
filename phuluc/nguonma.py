@@ -92,6 +92,7 @@ def locate(block, lang):
 # Khối bị rút gọn, ngắt dòng lại, hoặc có dòng đầu quá ngắn để dò tự động:
 # (chương, đoạn văn bản có trong khối) -> [(kho, tệp, dấu hiệu, độ dời so với dòng chứa dấu hiệu)].
 TAY = {
+    (4, "BlobFeeCap *uint256.Int"): [("geth", "core/types/tx_blob.go", "type BlobTx struct", 0), ("geth", "core/types/tx_setcode.go", "type SetCodeTx struct", 0), ("geth", "core/types/tx_setcode.go", "type SetCodeAuthorization struct", 0)],
     (7, "success := call(gas(), token"): [("oz", "contracts/token/ERC20/utils/SafeERC20.sol", "function _safeTransfer(", 0)],
     (7, "address previousOwner = _update("): [("oz", "contracts/token/ERC721/ERC721.sol", "function transferFrom(", 0), ("oz", "contracts/token/ERC721/ERC721.sol", "function _update(", 0)],
     (8, "revert ERC2612InvalidSigner("): [("oz", "contracts/token/ERC20/extensions/ERC20Permit.sol", "function permit(", 0)],
@@ -232,7 +233,7 @@ ROOTS.update(KHAC)
 for k in TAY:
     if k not in da_dung:
         print(f"ánh xạ tay không dùng tới: {k}", file=sys.stderr)
-alg = re.compile(r"\\nguonalg\{(\w+)\}\{([^}]*)\}\{([^}]*)\}\{(\d+)\}")
+alg = re.compile(r"\\(nguonalg|nguondn)\{(\w+)\}\{([^}]*)\}\{([^}]*)\}\{(\d+)\}")
 nalg = 0
 for ch in range(1, 14):
     path = f"chapters/ch{ch}/main.tex"
@@ -240,14 +241,14 @@ for ch in range(1, 14):
 
     def fix(m):
         global nalg
-        repo, f, mark, old = m.groups()
+        cmd, repo, f, mark, old = m.groups()
         key = mark.replace("\\_", "_")
         for n, line in enumerate(open(f"{ROOTS[repo]}/{f}", encoding="utf8"), 1):
             if key in line:
                 nalg += 1
                 if str(n) != old:
                     print(f"ch{ch}: {f} {mark}: dòng {old} -> {n}", file=sys.stderr)
-                return "\\nguonalg{" + repo + "}{" + f + "}{" + mark + "}{" + str(n) + "}"
+                return "\\" + cmd + "{" + repo + "}{" + f + "}{" + mark + "}{" + str(n) + "}"
         print(f"không tìm được dấu hiệu: ch{ch} {f} {mark}", file=sys.stderr)
         return m.group(0)
 
