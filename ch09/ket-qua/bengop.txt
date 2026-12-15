@@ -1,0 +1,5 @@
+ủy ban 349, modulo 21, 320 slot (111680 chữ ký)
+số bên gộp mỗi slot: trung bình 16.90 (lý thuyết 16.62), độ lệch chuẩn 4.09 (lý thuyết 3.98), ít nhất 7, nhiều nhất 31
+xác suất một ủy ban không có bên gộp: 4.03e-08
+mỗi validator được chọn trung bình 15.5 lần, nhiều nhất 26, chưa lần nào: 0
+ký hai lần cho cùng kết quả: true; kiểm tra bằng khóa công khai: true; dùng chữ ký của slot sau: false

@@ -52,7 +52,7 @@ Một số chương trình cần thêm công cụ hoặc dữ liệu:
 
 Cách dựng đầy đủ môi trường, gồm thư mục `ethereum-tools`, nằm ở phụ lục "Cài đặt môi trường và chạy lại các ví dụ" của sách.
 
-Hai chương trình `phuluc/nguonma.py` và `phuluc/tranguoc.py` đọc tệp LaTeX của sách để gắn
+Ba chương trình `phuluc/nguonma.py`, `phuluc/kiemtrich.py` và `phuluc/tranguoc.py` đọc tệp LaTeX của sách để gắn
 số dòng mã; chúng không chạy được nếu chỉ có kho này.
 
 ## Giấy phép

@@ -68,8 +68,8 @@ def locate(block, lang):
     for repo in LANG_REPOS[lang]:
         idx = index[repo]
         per_file = collections.Counter()
-        for s in set(sig):
-            for f in {f for f, _ in idx.get(s, [])}:
+        for s in sorted(set(sig)):  # thứ tự cố định, để các lần chạy cho cùng kết quả
+            for f in sorted({f for f, _ in idx.get(s, [])}, key=lambda f: ("osaka" not in f, f)):
                 per_file[f] += 1
         for f, cnt in per_file.most_common(3):
             # vị trí bắt đầu: lần xuất hiện của dòng khớp đầu tiên có nhiều dòng sau đó nằm gần nhất
@@ -91,12 +91,34 @@ def locate(block, lang):
 # Khối bị rút gọn, ngắt dòng lại, hoặc có dòng đầu quá ngắn để dò tự động:
 # (chương, đoạn văn bản có trong khối) -> [(kho, tệp, dấu hiệu, độ dời so với dòng chứa dấu hiệu)].
 TAY = {
+    (6, "blockAccessList.Merge(PreExecution("): [("geth", "core/state_processor.go", "blockAccessList.Merge(PreExecution(", 0)],
+    (12, "scaledExcess := parentBlobGasUsed"): [("geth", "consensus/misc/eip4844/eip4844.go", "excessBlobGas = parentExcessBlobGas + parentBlobGasUsed", -1)],
+    (4, "func (tx *LegacyTx) sigHash("): [("geth", "core/types/tx_dynamic_fee.go", ") sigHash(", 0), ("geth", "core/types/tx_legacy.go", ") sigHash(", 0)],
+    (7, "ret = append(ret, packNum("): [("geth", "accounts/abi/argument.go", "func (arguments Arguments) Pack(", 0)],
+    (7, "case logs := <-matchedLogs:"): [("geth", "eth/filters/api.go", "func (api *FilterAPI) Logs(", 0)],
+    (6, "gasLimit, gasBudget := systemCallGasBudget(evm)"): [("geth", "core/state_processor.go", "func ProcessBeaconBlockRoot(", 0)],
+    (2, "func (d *state) padAndPermute() {"): [("geth", "crypto/keccak/sha3.go", "func (d *state) Write(p []byte)", 0),
+                                              ("geth", "crypto/keccak/sha3.go", "func (d *state) padAndPermute() {", 0)],
+    (2, "func (f *Fork) computeDomain("): [("geth", "beacon/types/header.go", "func (h *Header) Hash() common.Hash {", 0),
+                                         ("geth", "beacon/params/config.go", "func (f *Fork) computeDomain(", 0)],
+    (3, "Otherwise branch out at the index where they differ."): [("geth", "trie/trie.go", "matchlen := prefixLen(key, n.Key)", -1)],
+    (3, "rn, err := t.resolveAndTrack(n, prefix)"): [("geth", "trie/trie.go", "dirty, nn, err := t.insert(n.Children[key[0]]", -1)],
+    (3, "func (h *hasher) encodeShortNode("): [("geth", "trie/hasher.go", "func (h *hasher) encodeShortNode(", 0),
+                                             ("geth", "trie/node_enc.go", "func (n *fullnodeEncoder) encode(", 0)],
+    (6, "func (obj *Header) EncodeRLP("): [("geth", "core/types/gen_header_rlp.go", "func (obj *Header) EncodeRLP(", 0)],
+    (6, "func NewEVMBlockContext("): [("geth", "core/evm.go", "func NewEVMBlockContext(", 0)],
+    (6, "func (st *stateTransition) buyGas() error {"): [("geth", "core/state_transition.go", "func (st *stateTransition) buyGas() error {", 0)],
+    (7, "function _doProxyCall() internal {"): [("op", "packages/contracts-bedrock/src/universal/Proxy.sol", "function _doProxyCall() internal {", 0)],
+    (8, "// SimpleAccount.sol"): [("aa", "contracts/core/BaseAccount.sol", "function validateUserOp(", 0),
+                                 ("aa", "contracts/accounts/SimpleAccount.sol", "function _validateSignature(", 0)],
+    (11, "func (c *SimulatedBeacon) sealBlock("): [("geth", "eth/catalyst/simulated_beacon.go", "func (c *SimulatedBeacon) sealBlock(", 0)],
+    (12, "func unmarshalDepositVersion0("): [("op", "op-node/rollup/derive/deposit_log.go", "func unmarshalDepositVersion0(", 0),
+                                           ("op", "op-node/rollup/derive/deposit_source.go", "func (dep *UserDepositSource) SourceHash(", 0)],
     (1, "pool.newHeadSub = chain"): [("geth", "core/txpool/txpool.go", "pool.newHeadSub = chain", 0),
                                      ("geth", "core/blockchain.go", "chainHeadFeed.Send(ChainHeadEvent{Header: block", 0)],
     (2, "var DefaultBaseDerivationPath"): [("geth", "accounts/hd.go", "var DefaultBaseDerivationPath", 0)],
     (2, "msgdata   = (*C.uchar)"): [("geth", "crypto/secp256k1/secp256.go", "msgdata   = (*C.uchar)", -1)],
     (2, "case b < 0x80:"): [("geth", "rlp/decode.go", "case b < 0x80:", -1)],
-    (2, "func container("): [("sach", "ch02/chukykhoi/main.go", "func container(", 0)],
     (3, "fullNode struct {"): [("geth", "trie/node.go", "fullNode struct {", -1)],
     (4, "func suitableCallbacks("): [("geth", "rpc/service.go", "func suitableCallbacks(", 0)],
     (4, "func (h *handler) handleCall("): [("geth", "rpc/handler.go", "func (h *handler) handleCall(", 0)],
@@ -106,13 +128,11 @@ TAY = {
     (5, "op = contract.GetOp(pc)"): [("geth", "core/vm/interpreter.go", "op = contract.GetOp(pc)", -7)],
     (5, "SstoreSentryGasEIP2200"): [("geth", "core/vm/operations_acl.go", "func makeGasSStoreFunc(", 2)],
     (6, "func bloomFilter("): [("geth", "eth/filters/filter.go", "func bloomFilter(", 0)],
-    (6, "f := []any{h.ParentHash"): [("sach", "ch06/hashkhoi/main.go", "f := []any{h.ParentHash", 0)],
     (7, "contract BoDem {"): [("sach", "hopdong/UyNhiem.sol", "contract BoDem {", 0)],
     (7, "uint64 constant E = 7;"): [("sach", "hopdong/BoTri.sol", "uint8 a = 0x11;", 0)],
     (7, "contract Cuoi is Trai, Phai"): [("sach", "hopdong/KeThua.sol", "contract Goc", 0)],
     (7, "contract Shop is Owned {"): [("sach", "hopdong/Shop.sol", "contract Shop is Owned {", 0)],
     (7, "event Listed(uint256 indexed id, address indexed seller,\n"): [("sach", "hopdong/Shop.sol", "event Listed(", 0)],
-    (7, "func (arguments Arguments) Pack("): [("geth", "accounts/abi/argument.go", "func (arguments Arguments) Pack(", 0)],
     (7, "basefeeWiggleMultiplier"): [("geth", "accounts/abi/bind/v2/base.go", "func (c *BoundContract) createDynamicTx(", 0)],
     (7, "case ev := <-es.logsCh:"): [("geth", "eth/filters/filter_system.go", "case ev := <-es.txsCh:", -2)],
     (7, "alice := bind.NewKeyedTransactor("): [("sach", "ch07/cuahang/main.go", "bind.NewKeyedTransactor(mang.AliceKey", 0)],
@@ -121,21 +141,18 @@ TAY = {
     (8, "func (t *callTracer) OnEnter("): [("geth", "eth/tracers/native/call.go", "func (t *callTracer) OnEnter(", 0)],
     (8, "func (e *E) Call(from"): [("sach", "ch08/thu/thu.go", "func (e *E) Call(from", 0)],
     (8, 'typedData.HashStruct("EIP712Domain"'): [("geth", "signer/core/apitypes/types.go", 'typedData.HashStruct("EIP712Domain"', 0)],
-    (8, "func digest(domain"): [("sach", "ch08/chuky/main.go", "func digest(domain", 0)],
     (8, "struct Phien {"): [("sach", "hopdong/DauGia.sol", "struct Phien {", 0)],
     (8, "_iterateValidationPhase(ops, opInfos"): [("aa", "contracts/core/EntryPoint.sol", "function handleOps(", 0)],
     (8, "func (t *erc7562Tracer) storeUsedOpcode("): [("geth", "eth/tracers/native/erc7562.go", ") handleGasObserved(", 0)],
-    (8, "function validateUserOp(PackedUserOperation calldata op"): [("sach", "hopdong/ViThongMinh.sol", "function validateUserOp(PackedUserOperation calldata op, bytes32 opHash", 0)],
     (9, "relay.PublicKey.String() != bidInfo.pubkey"): [("boost", "server/get_header.go", "if relay.PublicKey.String() != bidInfo.pubkey", 0)],
     (11, "maxReplacements = 10"): [("geth", "p2p/discover/table.go", "bucketSize      = 16", -1)],
-    (11, '"engine_getPayloadV5"'): [("sach", "ch11/nut/nut.go", "r := n.Fcu(head", 0)],
     (12, "func BlobToCommitment("): [("geth", "crypto/kzg4844/kzg4844.go", "func BlobToCommitment(", 0)],
     (12, "func Step("): [("sach", "ch12/rollup/main.go", "func Step(", 0)],
     (12, "function submit("): [("sach", "hopdong/RollupNho.sol", "function submit(", 0)],
     (12, "Filter out batches that were included too late"): [("op", "op-node/rollup/derive/batches.go", "Filter out batches that were included too late", 0)],
     (12, "outputRootClaim.raw() != Hashing.hashOutputRootProof"): [("op", "packages/contracts-bedrock/src/L1/OptimismPortal2.sol", "outputRootClaim.raw() != Hashing.hashOutputRootProof", 0)],
-    (12, "func derive(ev types.Log) depositTx {"): [("sach", "ch12/cau/main.go", "func derive(ev types.Log) depositTx {", 0)],
     (13, "func (c *ChainConfig) IsAmsterdam("): [("geth", "params/config.go", "func (c *ChainConfig) IsAmsterdam(", 0)],
+    (13, "def count_leading_zeros("): [("exec", "src/ethereum/forks/osaka/vm/instructions/bitwise.py", "def count_leading_zeros(", 0)],
     (13, "type AccountAccess struct"): [("geth", "core/types/bal/bal_encoding.go", "type AccountAccess struct", 0)],
 }
 da_dung = set()
@@ -160,7 +177,7 @@ def manual(ch, block):
 
 
 begin = re.compile(r"\\begin\{minted\}(?:\[[^\]]*\])?\{(\w+)\}")
-tag = re.compile(r"^\\nguonma\{[^}]*\}\{[^}]*\}\{\d+\}\n", re.M)
+tag = re.compile(r"^\\nguonma(?:tiep)?\{[^}]*\}\{[^}]*\}\{\d+\}\n", re.M)
 total = found = 0
 missing = []
 for ch in range(1, 14):
@@ -183,8 +200,9 @@ for ch in range(1, 14):
         tay = manual(ch, lines[i + 1:j])
         if tay:
             found += 1
-            for repo, f, start in tay:
-                out.append(f"\\nguonma{{{repo}}}{{{f}}}{{{start}}}")
+            for thu_tu, (repo, f, start) in enumerate(tay):
+                lenh = "nguonmatiep" if thu_tu else "nguonma"
+                out.append(f"\\{lenh}{{{repo}}}{{{f}}}{{{start}}}")
                 if CHECK:
                     print(f"ch{ch}:{i + 1:5d} {repo:4} {f}:{start}  (ánh xạ tay)")
             i = j + 1
