@@ -6,8 +6,8 @@ import (
 	"math/big"
 	"time"
 
+	"github.com/ethereum/go-ethereum/core"
 	"github.com/ethereum/go-ethereum/core/forkid"
-	"github.com/ethereum/go-ethereum/core/types"
 	"github.com/ethereum/go-ethereum/params"
 )
 
@@ -46,7 +46,7 @@ func main() {
 		fmt.Printf("  thời gian %d: Osaka %v, Amsterdam %v, nhánh mới nhất %v\n", t, r.IsOsaka, r.IsAmsterdam, c.LatestFork(t))
 	}
 	// Trước thời điểm nâng cấp hai nút chỉ khác trường next; sau đó khác cả hash.
-	g := types.NewBlockWithHeader(&types.Header{Number: new(big.Int)})
+	g := core.DefaultGenesisBlock().ToBlock() // khối gốc của mạng chính, hash d4e56740...
 	for _, v := range []struct {
 		name string
 		c    *params.ChainConfig

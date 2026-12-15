@@ -157,7 +157,6 @@ TAY = {
     (8, "struct Phien {"): [("sach", "hopdong/DauGia.sol", "struct Phien {", 0)],
     (8, "_iterateValidationPhase(ops, opInfos"): [("aa", "contracts/core/EntryPoint.sol", "function handleOps(", 0)],
     (8, "func (t *erc7562Tracer) storeUsedOpcode("): [("geth", "eth/tracers/native/erc7562.go", ") handleGasObserved(", 0)],
-    (9, "relay.PublicKey.String() != bidInfo.pubkey"): [("boost", "server/get_header.go", "if relay.PublicKey.String() != bidInfo.pubkey", 0)],
     (11, "maxReplacements = 10"): [("geth", "p2p/discover/table.go", "bucketSize      = 16", -1)],
     (12, "func BlobToCommitment("): [("geth", "crypto/kzg4844/kzg4844.go", "func BlobToCommitment(", 0)],
     (12, "func Step("): [("sach", "ch12/rollup/main.go", "func Step(", 0)],

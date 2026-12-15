@@ -29,10 +29,10 @@
 == quy tắc áp dụng cho một khối chỉ phụ thuộc số khối và thời gian trong header
   thời gian 1799999988: Osaka true, Amsterdam false, nhánh mới nhất BPO2
   thời gian 1800000000: Osaka true, Amsterdam true, nhánh mới nhất Amsterdam
-  chưa cập nhật, thời gian 1799999988: hash e6f201fb, next 0
-  chưa cập nhật, thời gian 1800000000: hash e6f201fb, next 0
-  đã cập nhật  , thời gian 1799999988: hash e6f201fb, next 1800000000
-  đã cập nhật  , thời gian 1800000000: hash bef8377c, next 0
+  chưa cập nhật, thời gian 1799999988: hash 07c9462e, next 0
+  chưa cập nhật, thời gian 1800000000: hash 07c9462e, next 0
+  đã cập nhật  , thời gian 1799999988: hash 07c9462e, next 1800000000
+  đã cập nhật  , thời gian 1800000000: hash 0aa01df2, next 0
 == thứ tự nhánh được kiểm tra khi khởi động
   Amsterdam trước Osaka: unsupported fork ordering: bpo2 enabled at timestamp 1767747671, but amsterdam enabled at timestamp 1764798550
   mainnet: <nil>
