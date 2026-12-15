@@ -51,6 +51,8 @@ Một số chương trình cần thêm công cụ hoặc dữ liệu:
 - **Hợp đồng của thư viện ngoài**: `ch07/thuvien` và phần cuối của `ch12/groth16` biên dịch mã của
   OpenZeppelin và mẫu của snarkjs từ `../code-ethereum/`, cần `solc` 0.9.0 trong `PATH`. Gói
   `thuvien/` chỉ đổi dòng `pragma` trong bản sao tạm; mã của hai thư viện không nằm trong kho này.
+- **Kiểm chứng mã nguồn** (`ch07/kiemchung`): cần `solc` 0.8.28 (đặt đường dẫn ở biến `SOLC`), thẻ
+  `v0.8.0` của `account-abstraction` và các thẻ `v5.x` của `openzeppelin-contracts` trong `../code-ethereum/`.
 - **Biên dịch lại hợp đồng** (`hopdong/sinhma.sh`) cần `solc` 0.9.0 và `abigen`.
 
 Cách dựng đầy đủ môi trường, gồm thư mục `ethereum-tools`, nằm ở phụ lục "Cài đặt môi trường và chạy lại các ví dụ" của sách.

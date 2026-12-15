@@ -1,0 +1,21 @@
+solc 0.8.28, SHA-256 khớp bản phát hành: true
+siêu dữ liệu: 0.8.28+commit.7893614a, 31 tệp nguồn, cấu hình {"enabled":true,"runs":1000000} true "cancun"
+mọi tệp khớp giá trị băm; nguồn: map[OpenZeppelin v5.1.0:14 account-abstraction v0.8.0:17]
+mã chạy: biên dịch 21738 byte, trên chuỗi 21738 byte
+  immutable _cachedDomainSeparator   1 chỗ, giá trị trên chuỗi 0x1cb06c861549b538545a86964847e07ba0bcd7699008fe569947aabf7d4dc16a
+  immutable _cachedChainId           1 chỗ, giá trị trên chuỗi 0x01
+  immutable _cachedThis              1 chỗ, giá trị trên chuỗi 0x4337084d9e255ff0702461cf8895ce9e3b5ff108
+  immutable _hashedName              1 chỗ, giá trị trên chuỗi 0x364da28a5c92bcc87fe97c8813a6c6b8a3a049b0ea0a328fcb0b4f0e00337586
+  immutable _hashedVersion           1 chỗ, giá trị trên chuỗi 0xc89efdaa54c0f20c7adf612882df0950f5a951637e0307cdcb4c672f298b8bc6
+  immutable _name                    1 chỗ, giá trị trên chuỗi 0x4552433433333700000000000000000000000000000000000000000000000007
+  immutable _version                 1 chỗ, giá trị trên chuỗi 0x3100000000000000000000000000000000000000000000000000000000000001
+  immutable _senderCreator           4 chỗ, giá trị trên chuỗi 0x449ed7c3e6fee6a97311d4b55475df59c44add33
+số byte khác trước khi điền immutable: 206; sau khi điền, mã chạy trùng: true
+phần siêu dữ liệu ở cuối mã: 53 byte, trùng bản biên dịch: true
+giao dịch triển khai gửi tới 0x4e59b44847b379578588920cA78FbF26c0B4956C, dữ liệu 24207 byte
+mã khởi tạo biên dịch (24175 byte) nằm ở vị trí 32, sau 32 byte muối 0x0a59dbff790c23c976a548690c27297883cc66b4c67024f9117b0238995e35e9; 0 byte còn lại sau mã
+địa chỉ CREATE2 tính lại trùng địa chỉ hợp đồng: true
+trong mã khởi tạo: 1168 byte đầu chạy constructor, mã chạy (chưa điền immutable) ở vị trí 1168
+mã khởi tạo của SenderCreator (1269 byte) nằm ở vị trí 22906; sau mã chạy còn 1269 byte
+thêm một dòng chú thích: phần trước siêu dữ liệu trùng: true; siêu dữ liệu trùng: false
+bộ tối ưu runs = 200: mã chạy 15866 byte, trùng: false
